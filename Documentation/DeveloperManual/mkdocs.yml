@@ -1,0 +1,45 @@
+site_name: Intraverse Developer Manual
+theme: readthedocs
+site_url: ""
+use_directory_urls: false
+plugins: [search]
+  #- search don't work with local websites
+copyright: © 2020-2025 Inetum.  All rights reserved.
+nav:
+  - Home: index.md
+  - Installation : installation/installation.md
+  - Getting Started :
+    - Create a component : getting-started/create-component.md
+    - Create a node : getting-started/create-node.md
+    - Mix component and node : getting-started/mix-component-and-node.md
+    - Create prefabs : getting-started/create-prefabs.md
+  - Use UMI3D SDK : 
+    - Introduction : umi3d-introduction/index.md
+    - Use with components and nodes : umi3d-introduction/umi3d-components-and-nodes.md
+  - How-to guides :
+    - Node :
+      - Modify anchors at runtime : "how-to-guides/nodes/modify-anchors-at-runtime.md"
+      - Define custom view : "how-to-guides/nodes/define-custom-view.md"
+      - Send transactions from nodes : "how-to-guides/nodes/send-transactions-from-nodes.md"
+      - Services : "how-to-guides/nodes/use-services.md"
+      - Define custom graph types : "how-to-guides/nodes/custom-graph-types.md"
+    - Component :
+      - Component Gizmo : "how-to-guides/components/component-gizmo.md"
+      - Component Action : "how-to-guides/components/component-action.md"
+    - Serialization :
+      - Support custom types : "how-to-guides/serialization/serialize-custom-types.md"
+      - Support custom types (UI): "how-to-guides/serialization/serialize-custom-types-ui.md"
+    - Other :
+      - Addon Start Up : "how-to-guides/other/addon-start-up.md"
+      - Logging : "how-to-guides/other/logging.md"
+      - Update SDK : "how-to-guides/other/update-sdk.md"
+  - Reference :
+    - Node Anchors Linking : reference/node-anchors-linking.md
+    - Serialization : reference/serialization.md
+    - InputField Factory : reference/input-field-factory.md
+    - Graph Object Converter : reference/graph-object-converter.md
+  - Cheat Sheets : 
+    - Component cheat sheet : cheatsheets/component-cheatsheet.md
+    - Node cheat sheet : cheatsheets/node-cheatsheet.md
+    - Prefab cheat sheet : cheatsheets/prefab-cheatsheet.md
+    - Questions & Answers : cheatsheets/questions-and-answers.md

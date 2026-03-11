@@ -1,0 +1,40 @@
+.itemIcon {
+    width: 62px;
+    height: 66px;
+    border-width: 1px;
+    border-radius: 3px;
+    border-color: rgb(103, 103, 103);
+    background-color: rgb(70, 70, 70);
+    background-image: url('/Assets/Sprites/Product.png');
+    -unity-background-image-tint-color: rgb(156, 156, 156);
+}
+
+.itemLabel {
+    -unity-text-align: lower-left;
+    padding-left: 0;
+    padding-right: 0;
+    color: rgb(255, 255, 255);
+}
+
+.item {
+    background-color: rgba(228, 228, 228, 0);
+    border-color: rgba(255, 255, 255, 0);
+    height: 84px;
+    width: 66px;
+    margin-left: 0;
+    margin-right: 12px;
+    margin-top: 0;
+    margin-bottom: 12px;
+    padding: 2px;
+    justify-content: flex-start;
+    align-items: stretch;
+    position: relative;
+    overflow: hidden;
+}
+
+.itemIconSelected {
+    border-color: rgb(199, 199, 199);
+    background-color: rgb(103, 103, 103);
+    background-image: url('/Assets/Sprites/Product.png');
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+}

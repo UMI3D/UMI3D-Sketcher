@@ -1,0 +1,5 @@
+<b>Intraverse 2.9.8.240723.2013 -  <i>23/07/2024 20:13</i></b>
+ 
+- [GraphObjectConverter.TryConvert][Modified] : converting vector3 from quaternion uses Quaternion.eulerAngles instead of Vector3(q.x, q.y, q.z) 
+Compatible with Loader 0.4.0 
+Compatible with UMI3D SDK 2.9.b.240712

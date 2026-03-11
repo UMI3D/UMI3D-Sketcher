@@ -1,0 +1,22 @@
+<b>Intraverse 2.11.13.260116.1546 -  <i>16/01/2026 15:46</i></b>
+ 
+Fixes :
+- [Graph Editor] fix remove graph option no longer available when creating a graph
+- [Graph Editor] fix python node
+- [Viewport] Fix 3d model loading
+- [Graph Editor] Add File variable type.
+- [Graph Editor] Add Files related nodes.
+
+Features :
+- [GraphEditor][SearchKnowledgeBaseNode] Add a force wait anchor, for waiting during async action calls. Typically used for RAG.
+ 
+Intraverse API :
+
+- [Class][Modified] Add KB documentation generation and method enhancements in GraphEditorDocumentationGenerator.
+- [Class][Modified] Fix compatibility checks for anchor types and arrays in ElementLinker and ListLinker
+- [Class][Modified] Output type is properly set in ListGetElementAtNode
+- [Class][Modified] Add ActionTask in AgentAction to handle action awaiting and string result.
+
+- [Dependency] Add OVR LipSync for experimental purposes 
+Compatible with Loader 0.6.0 
+Compatible with UMI3D SDK 2.9.b.250526

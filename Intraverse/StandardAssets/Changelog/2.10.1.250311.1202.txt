@@ -1,0 +1,28 @@
+<b>Intraverse 2.10.1.250311.1202 -  <i>11/03/2025 12:03</i></b>
+ 
+Known issues:
+
+	- [Graph Editor] Poor performance when a scenario has a lot of subgraphs.
+
+Features:
+
+	- [Graph Editor] Added "Utility/String/Is String Null Or Empty" node.
+	- [Graph Editor] Added "Object/Request/Send Upload Request" node to send an upload request.
+	- [Inspector/Graph Editor] Variables of type List are now displayed.
+	- [Inspector] Improved display of inspector fields.
+	- [Other] Scenario upload to the portal is now a bit faster.
+
+Fixes:
+
+	- [Main Menu] Removed project option "360" from the create new scenario button.
+	- [Graph Editor] Fixed deserialization error in Variables inspector when changing the List checkbox or the type value.
+	- [Graph Editor] Fixed issue where the Operation (Calculus) node was returning a float if two integers were provided as inputs.
+
+Intraverse SDK:
+
+	- [Documentation] Added "Questions & Answers" section with a "Common Mistakes" subsection.
+	- [CylinderGizmo.Draw][Added] Added cylinder gizmo as a utility method.
+	- [Addon] Fixed issue where the "Update save. Browse button" on addon scriptable object was not working in some cases.
+	- [Other] Updated UMI3D SDK to version 2.9.b.250311. 
+Compatible with Loader 0.5.0 
+Compatible with UMI3D SDK 2.9.b.250306

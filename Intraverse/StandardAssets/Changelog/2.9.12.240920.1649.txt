@@ -1,0 +1,6 @@
+<b>Intraverse 2.9.12.240920.1649 -  <i>20/09/2024 16:52</i></b>
+ 
+Fix :
+- prevent some errors when trying to launch server 
+Compatible with Loader 0.4.0 
+Compatible with UMI3D SDK 2.9.b.240826

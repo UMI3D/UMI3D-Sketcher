@@ -1,0 +1,5 @@
+<b>Intraverse 2.10.1.250314.1449 -  <i>14/03/2025 14:49</i></b>
+ 
+[Other] Fix cmd line parameters not correctly read  
+Compatible with Loader 0.5.0 
+Compatible with UMI3D SDK 2.9.b.250306

@@ -1,0 +1,6 @@
+<b>Intraverse 2.4.7.220425.1300  -  <i>25/04/2022 13:00</i></b>
+
++ Dreamtine has been renamed Intraverse : UI modifications
+
+
++ Fixed QWERTY keyboard support for camera movement 

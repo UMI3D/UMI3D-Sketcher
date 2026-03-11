@@ -1,0 +1,20 @@
+<b>Intraverse 2.11.8.251124.1022 -  <i>24/11/2025 10:25</i></b>
+ 
+Features :
+- [Graph Editor] Uploading a remote gaph already uploaded (in the same project) will update it instead of creating a new graph
+- [Graph Editor] Add Foreach, List Get Element At and List Length nodes to core nodes
+- [Graph Editor] Subgraphs must have the same type of their parent graph.
+
+Fixes :
+- [Graph Editor] Fix remote graph upload not recognized as remote graph
+- [Graph Editor] Change remote graph node color
+- [Component] Events created by basic interaction components were not available in the graph editor
+- [Graph Editor] remove errors when importing graphs
+- [Graph Editor] fix errors when importing graph with functions
+- [Graph Editor] Fix importing with graph dependencies with subgraphs
+
+Documentation
+- A user manual is provided with the release !
+- [Graph Editor] Update node documentation to add it to the user manual 
+Compatible with Loader 0.6.0 
+Compatible with UMI3D SDK 2.9.b.250526

@@ -1,0 +1,342 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="UI_DTM" src="project://database/Assets/Scripts/UI/UXML/UI_DTM.uxml?fileID=9197481963319205126&amp;guid=a978622f5fd4c21408f907b8a398aca6&amp;type=3#UI_DTM" />
+    <ui:Template name="UI_MainMenu" src="project://database/Assets/Scripts/UI/UXML/UI_MainMenu.uxml?fileID=9197481963319205126&amp;guid=dcdf307f26fdaea4e966efa002253a60&amp;type=3#UI_MainMenu" />
+    <ui:Template name="colorInput" src="project://database/Assets/Scripts/UI/UXML/Resources/CustomElements/colorInput.uxml?fileID=9197481963319205126&amp;guid=461dc0936232f3c4d96bfdbb6da78649&amp;type=3#colorInput" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/Main.uss?fileID=7433441132597879392&amp;guid=06c0d2f0575535049b3c8895b58971aa&amp;type=3#Main" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/Hierarchy/hierarchyItem.uss?fileID=7433441132597879392&amp;guid=e0264a8e2ae51cf4d878c0d841026642&amp;type=3#hierarchyItem" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/factoryTableEntry.uss?fileID=7433441132597879392&amp;guid=9e229b52872e0e947a93b92c43d85b06&amp;type=3#factoryTableEntry" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/Resources/Style/UI_DTM.uss?fileID=7433441132597879392&amp;guid=0230b64f16886934aad943e9966e0854&amp;type=3#UI_DTM" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/Resources/CustomElements/dropdownMenuStyle.uss?fileID=7433441132597879392&amp;guid=f4a680a5979696f479c8782ae4275fa0&amp;type=3#dropdownMenuStyle" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/changelogItem.uss?fileID=7433441132597879392&amp;guid=f57d08c8b952690498e059c316df2117&amp;type=3#changelogItem" />
+    <Style src="project://database/Assets/Scripts/UI/Inspector/InspectorField/inspector-field-style.uss?fileID=7433441132597879392&amp;guid=ca80918453e77bb48980edfe8dcbdb79&amp;type=3#inspector-field-style" />
+    <Style src="project://database/Assets/Scripts/GraphEditor/UXML/graph-editor-style.uss?fileID=7433441132597879392&amp;guid=b935b96b274db8e4faf52abc6eba07b9&amp;type=3#graph-editor-style" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/input-style.uss?fileID=7433441132597879392&amp;guid=9835e9728935de14181cf835a046daa0&amp;type=3#input-style" />
+    <ui:VisualElement name="root" style="flex-grow: 1;">
+        <ui:Instance template="UI_DTM" name="editorContainer" style="display: flex; flex-grow: 1;" />
+        <ui:Instance template="UI_MainMenu" name="main-menuContainer" style="flex-grow: 1;" />
+        <ui:VisualElement name="popUp" picking-mode="Ignore" class="light-carret" style="width: 100%; height: 100%; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0);">
+            <ui:VisualElement name="chooseScenarioNamePopUp" class="popUp" style="top: 1088px; left: -32px; width: 335px; height: auto;">
+                <ui:Button name="closeChooseScenarioNamePopUp" class="closeButton" style="width: 10px; height: 10px; left: 152px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;); display: flex; visibility: visible;" />
+                <ui:Label text="Choose a name for your scenario" name="labelChooseScenario" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                <ui:VisualElement name="spacing" style="height: 14px;" />
+                <ui:VisualElement name="scenarioNameContainer" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Name" style="-unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="scenarioNameInputField" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="spacing" style="height: 14px;" />
+                <ui:Label text="Name is already taken. Please choose another name." name="scenarioFailure" style="color: rgb(255, 0, 0); display: flex; width: 80%; -unity-text-align: upper-center; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; white-space: normal;" />
+                <ui:VisualElement name="spacingScenarioFailure" style="height: 14px;" />
+                <ui:Label text="Name is not conform." name="scenarioNamingError" style="color: rgb(255, 128, 0); display: flex; width: 80%; -unity-text-align: upper-center; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; white-space: normal;" />
+                <ui:VisualElement name="spacingScenarioNamingError" style="height: 14px;" />
+                <ui:VisualElement style="flex-direction: row;">
+                    <ui:Button text="Cancel" name="scenarioCancelPopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px; margin-bottom: 12px;" />
+                    <ui:VisualElement style="height: 1px; width: 30px;" />
+                    <ui:Button text="Ok" name="scenarioValidatePopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px; margin-bottom: 12px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="newLocalWarningPopUp" class="popUp" style="top: 1328px; left: -30px; width: 335px; height: auto;">
+                <ui:Button name="closeNewLocalWarningPopUp" class="closeButton" style="width: 10px; height: 10px; left: 152px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;); display: flex; visibility: visible;" />
+                <ui:Label text="This will create a local scenario on your computer." name="label1NewLocalWarning" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                <ui:Label text="It will not be linked to your projects." name="label2NewLocalWarning" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                <ui:Label text="Do you want to proceed ?" name="label3NewLocalWarning" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                <ui:VisualElement style="flex-direction: row; margin-top: 15px; margin-bottom: 15px;">
+                    <ui:Toggle name="newLocalWarningDoNotShowAgain" />
+                    <ui:Button text="Do not show this warning again." display-tooltip-when-elided="true" name="newLocalWarningDoNotShowAgainLabel" style="border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(228, 228, 228, 0); padding-left: 3px; padding-right: 3px; padding-top: 3px; padding-bottom: 3px; color: rgb(255, 255, 255);" />
+                </ui:VisualElement>
+                <ui:VisualElement style="flex-direction: row;">
+                    <ui:Button text="Cancel" name="newLocalWarningCancelPopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px; margin-bottom: 12px;" />
+                    <ui:VisualElement style="height: 1px; width: 30px;" />
+                    <ui:Button text="Ok" name="newLocalWarningValidatePopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px; margin-bottom: 12px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="AddonDownloadPopup" class="popUp" style="top: 1130.667px; left: 354px; width: 335px; height: 200px; flex-shrink: 0;">
+                <ui:Label text="Add-on download&#10;" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                <ui:VisualElement style="height: 14px; flex-grow: 1;" />
+                <ui:VisualElement style="flex-direction: row;">
+                    <ui:Label text="X" name="addon-to-download-count" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                    <ui:Label text="add-ons need to be downloaded to your computeur&#10;" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                </ui:VisualElement>
+                <ui:VisualElement style="flex-direction: row;">
+                    <ui:Label text="Size:" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                    <ui:Label text="XXX" name="addons-size" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                </ui:VisualElement>
+                <ui:VisualElement style="height: 14px; flex-grow: 1;" />
+                <ui:VisualElement style="flex-direction: row;">
+                    <ui:Button text="Cancel" name="addonDownloadCancelPopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px; margin-bottom: 12px;" />
+                    <ui:VisualElement style="height: 1px; width: 30px;" />
+                    <ui:Button text="Download" name="addonDownloadValidatePopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px; margin-bottom: 12px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="AddonDownload2Popup" class="popUp" style="top: 1135px; left: 746px; width: 335px; height: 200px; flex-shrink: 0;">
+                <ui:Label text="Add-on download&#10;" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                <ui:VisualElement style="height: 14px; flex-grow: 1;" />
+                <ui:VisualElement style="flex-direction: row;">
+                    <ui:Label text="Downloading" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                    <ui:Label text="[Addon Name]" name="addon-name" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                </ui:VisualElement>
+                <ui:VisualElement style="flex-direction: row;">
+                    <ui:Label text="Size:" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                    <ui:Label text="XXX" name="addon-size" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                    <ui:Label text="MB" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                </ui:VisualElement>
+                <ui:VisualElement style="height: 14px;" />
+                <ui:VisualElement name="loading-bar" style="height: 15px; width: 250px; overflow: hidden; border-left-color: rgb(255, 174, 3); border-right-color: rgb(255, 174, 3); border-top-color: rgb(255, 174, 3); border-bottom-color: rgb(255, 174, 3); border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px; border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px;">
+                    <ui:VisualElement name="loading-bar-inner" style="flex-shrink: 0; height: 100%; width: 20%; background-color: rgb(255, 174, 3);" />
+                </ui:VisualElement>
+                <ui:VisualElement style="flex-direction: row;">
+                    <ui:Label text="[Addon number]" name="addon-number" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                    <ui:Label text="/" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                    <ui:Label text="[Addon Total]" name="addon-total" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                </ui:VisualElement>
+                <ui:VisualElement style="height: 14px; flex-grow: 1;" />
+                <ui:VisualElement style="flex-direction: row;">
+                    <ui:Button text="Cancel" name="addonDownload2CancelPopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px; margin-bottom: 12px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="recuperateUnsavedLocalFilePopUp" class="popUp" style="top: 1521px; left: -30px; width: 335px; height: auto;">
+                <ui:Button name="closeRecuperateUnsavedLocalFilePopUp" class="closeButton" style="width: 10px; height: 10px; left: 152px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;); display: flex; visibility: visible;" />
+                <ui:Label text="It seems the application closed before a local scenario" name="label1RecuperateUnsavedLocalFile" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                <ui:Label text="could be saved." name="label2RecuperateUnsavedLocalFile" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                <ui:Label text="Do you want to restore the unsaved changed ?" name="label3RecuperateUnsavedLocalFile" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                <ui:VisualElement name="spacing" style="height: 14px;" />
+                <ui:VisualElement style="flex-direction: row;">
+                    <ui:Button text="Delete" name="recuperateUnsavedLocalFileDeletePopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px; margin-bottom: 12px;" />
+                    <ui:VisualElement style="height: 1px; width: 30px;" />
+                    <ui:Button text="Restore" name="recuperateUnsavedLocalFileRestorePopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px; margin-bottom: 12px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="closeProjectConfirmationPopUp" class="popUp" style="top: 1340px; left: 334px; width: 414px; height: auto;">
+                <ui:Button name="closeCloseProjectConfirmationPopUp" class="closeButton" style="width: 10px; height: 10px; left: 192px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;); display: flex; visibility: visible;" />
+                <ui:Label text="It seems there are unsaved changes made to the scenario." name="label1CloseProjectConfirmation" style="-unity-text-align: upper-center; color: rgb(255, 255, 255); display: flex;" />
+                <ui:Label text=" " name="spacing" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                <ui:Label text="Do you want to close the project without saving ?" name="labelLocalCloseProjectConfirmation" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                <ui:Label text="Do you want to close the project without saving ?" name="labelFactoryCloseProjectConfirmation" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                <ui:VisualElement name="spacing" style="height: 30px;" />
+                <ui:VisualElement style="flex-direction: row; align-items: center;">
+                    <ui:Button text="Cancel" name="closeProjectConfirmationCancelPopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 44px; margin-bottom: 12px; justify-content: center; width: 101px;" />
+                    <ui:VisualElement style="height: 1px; width: 30px;" />
+                    <ui:Button text="Close Project without saving" name="closeProjectConfirmationValidatePopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 44px; margin-bottom: 12px; white-space: normal; width: 101px;" />
+                    <ui:VisualElement style="height: 1px; width: 30px;" />
+                    <ui:Button text="Save and close" name="closeProjectConfirmationSaveAndClosePopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 44px; margin-bottom: 12px; white-space: normal; width: 101px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="closeDreamtimeConfirmationPopUp" class="popUp" style="top: 1519px; left: 334px; width: 414px; height: auto;">
+                <ui:Button name="closeCloseDreamtimeConfirmationPopUp" class="closeButton" style="width: 10px; height: 10px; left: 192px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;); display: flex; visibility: visible;" />
+                <ui:Label text="It seems there are unsaved changes made to the scenario." name="label1CloseDreamtimeConfirmation" style="-unity-text-align: upper-center; color: rgb(255, 255, 255); display: flex;" />
+                <ui:Label text=" " name="spacing" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                <ui:Label text="Do you want to close Sketcher without saving ?" name="labelLocalCloseDreamtimeConfirmation" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                <ui:Label text="Do you want to close Sketcher without saving ?" name="labelFactoryCloseDreamtimeConfirmation" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                <ui:VisualElement name="spacing" style="height: 30px;" />
+                <ui:VisualElement style="flex-direction: row; align-items: center;">
+                    <ui:Button text="Cancel" name="closeDreamtimeConfirmationCancelPopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 44px; margin-bottom: 12px; justify-content: center; width: 101px;" />
+                    <ui:VisualElement style="height: 1px; width: 30px;" />
+                    <ui:Button text="Close Sketcher without saving" name="closeDreamtimeConfirmationValidatePopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 44px; margin-bottom: 12px; white-space: normal; width: 101px;" />
+                    <ui:VisualElement style="height: 1px; width: 30px;" />
+                    <ui:Button text="Save and Close" name="closeDreamtimeConfirmationSaveAndClosePopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 44px; margin-bottom: 12px; white-space: normal; width: 101px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="deleteLocalSaveConfirmationPopUp" class="popUp" style="top: 1352px; left: 766px; width: 414px; height: auto;">
+                <ui:Button name="closeDeleteLocalSaveConfirmationPopUp" class="closeButton" style="width: 10px; height: 10px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;); display: flex; visibility: visible; left: 192px;" />
+                <ui:Label text="xxxxxxxxxxx" name="label1DeleteLocalSaveConfirmation" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                <ui:Label text="xxxxxxxxxxx" name="label2DeleteLocalSaveConfirmation" style="-unity-text-align: upper-center; color: rgb(255, 255, 255); -unity-font-style: bold-and-italic;" />
+                <ui:Label text="xxxxxxxxxxx" name="label3DeleteLocalSaveConfirmation" style="-unity-text-align: upper-center; color: rgb(255, 255, 255);" />
+                <ui:VisualElement name="spacing" style="height: 14px;" />
+                <ui:VisualElement style="flex-direction: row; align-items: center;">
+                    <ui:Button text="No" name="deleteLocalSaveConfirmationCancelPopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px; margin-bottom: 12px; justify-content: center;" />
+                    <ui:VisualElement style="height: 1px; width: 30px;" />
+                    <ui:Button text="Yes" name="deleteLocalSaveConfirmationValidatePopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px; margin-bottom: 12px; white-space: normal; width: 71px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="consolePopup" class="popUp" style="top: -594px; left: 1168px; width: 791px; height: 500px;">
+                <ui:Button name="closeConsolePopup" class="closeButton" style="width: 10px; height: 10px; left: 381px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;);" />
+                <ui:Label text="Console" name="labelConsole" style="-unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                <ui:VisualElement name="spacing" style="height: 33px;" />
+                <ui:VisualElement name="consoleHeader" style="width: 691px; flex-direction: row; justify-content: flex-start; align-items: center;">
+                    <ui:VisualElement style="flex-grow: 1; flex-direction: row; align-items: center;">
+                        <ui:Label text="Priority :" name="logPriority" style="color: rgb(255, 255, 255);" />
+                        <ui:Toggle label="High" name="logHighPriority" value="true" class="toogleInactive highPriorityActive" style="flex-direction: row-reverse; align-items: flex-end; justify-content: flex-start;" />
+                        <ui:Toggle label="Medium" name="logMediumPriority" value="true" class="toogleInactive mediumPriorityActive" style="flex-direction: row-reverse; align-items: center;" />
+                        <ui:Toggle label="Low" name="logLowPriority" value="true" class="toogleInactive lowPriorityActive" style="flex-direction: row-reverse; align-items: center;" />
+                        <ui:Toggle label="Comments" name="logComment" value="true" class="toogleInactive commentPriorityActive" style="flex-direction: row-reverse; align-items: center;" />
+                    </ui:VisualElement>
+                    <ui:Button text="Clear" parse-escape-sequences="true" display-tooltip-when-elided="true" name="clearConsoleButton" class="popUpButton" style="height: 32px;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="spacing" style="height: 21px;" />
+                <ui:VisualElement name="logContainer" style="width: 87%; height: 70%;">
+                    <ui:VisualElement name="consoleLogHeader" style="height: 20px; background-color: rgb(112, 111, 111); flex-direction: row; align-items: center;">
+                        <ui:Label text="Date of occurence" name="dateOfOccurence" style="color: rgb(255, 255, 255); margin-right: 0; width: 20%;" />
+                        <ui:Label text="Time" name="logTime" style="color: rgb(255, 255, 255); padding-left: 0; padding-right: 0; width: 20%;" />
+                        <ui:Label text="Description" name="logDescription" style="color: rgb(255, 255, 255); margin-left: 0; padding-left: 0; padding-right: 0; width: 60%;" />
+                    </ui:VisualElement>
+                    <ui:ListView focusable="True" name="consoleLogListView" item-height="40" style="flex-grow: 1; background-color: rgb(35, 35, 35); flex-wrap: no-wrap;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="errorPopUp" class="popUp" style="top: 1749px; left: 596px; width: 335px; height: auto; padding-bottom: 13px;">
+                <ui:Button name="closeErrorPopUp" class="closeButton" style="width: 10px; height: 10px; left: 152px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;);" />
+                <ui:Label text="Error : Loading failed" name="errorMessageLabel" style="-unity-font-style: bold; margin-bottom: 10px; color: rgb(255, 255, 255);" />
+                <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" style="width: 90%; max-height: 350px;">
+                    <ui:Label text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam venenatis non orci a efficitur.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam venenatis non orci a efficitur.  " name="errorMessage" class="selected-txt" style="white-space: normal;" />
+                </ui:ScrollView>
+                <ui:VisualElement name="spacing" style="height: 14px;" />
+                <ui:VisualElement name="buttons" style="flex-direction: row;">
+                    <ui:Button text="Copy to clipboard" name="copyErrorBtn" class="popUpButton" style="width: 130; margin-left: 0; margin-right: 20px; align-items: flex-start; height: 32px;" />
+                    <ui:Button text="Close" name="closeBtnErrorPopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="settingsPopup" class="popUp" style="top: 946px; left: -1128px; width: 600px; height: 500px;">
+                <ui:Button name="closeSettingsPopUp" class="closeButton" style="width: 28px; height: 28px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; right: -50%; align-items: center; justify-content: center; margin-left: 0; margin-right: 28px; margin-top: 0; margin-bottom: 0; background-image: none;">
+                    <ui:VisualElement style="background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;); width: 10px; height: 10px;" />
+                </ui:Button>
+                <ui:Label text="Settings" name="labelSettings" style="-unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255); margin-bottom: 15px;" />
+                <ui:VisualElement style="flex-grow: 1; flex-shrink: 1; flex-direction: row; padding-right: 15px; padding-bottom: 15px; padding-left: 15px; width: 100%; height: 100%;">
+                    <ui:ScrollView style="width: 120px; background-color: rgba(255, 255, 255, 0.05);">
+                        <ui:Button text="General" display-tooltip-when-elided="true" name="settings_menuButton_General" class="settingsMenuButton" />
+                        <ui:Button text="UMI3D" display-tooltip-when-elided="true" name="settings_menuButton_UMI3D" class="settingsMenuButton" />
+                        <ui:Button text="Version" display-tooltip-when-elided="true" name="settings_menuButton_Version" class="settingsMenuButton" />
+                    </ui:ScrollView>
+                    <ui:VisualElement name="spacing" style="width: 2px; background-color: rgb(152, 152, 152); margin-left: 10px; margin-right: 10px; margin-top: 10px; margin-bottom: 10px;" />
+                    <ui:VisualElement style="flex-grow: 1;">
+                        <ui:VisualElement style="flex-grow: 1; flex-shrink: 0;">
+                            <ui:VisualElement name="settings_container_General" style="flex-grow: 1; display: none;">
+                                <ui:Instance template="colorInput" name="settings_property_General_viewportBackgroundColor" />
+                                <ui:Instance template="colorInput" name="settings_property_General_viewportGridXColor" />
+                                <ui:Instance template="colorInput" name="settings_property_General_viewportGridZColor" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="settings_container_UMI3D" style="flex-grow: 1; display: flex;">
+                                <ui:Label text="Those settings only affects the default UMI3D server settings." display-tooltip-when-elided="true" style="color: rgb(255, 255, 255); margin-left: 3px; margin-right: 3px; margin-top: 1px; margin-bottom: 11px; white-space: normal; padding-bottom: 18px; -unity-font-style: italic; font-size: 11px;" />
+                                <ui:TextField picking-mode="Ignore" label="Name" name="settings_property_UMI3D_name" class="popUpInput" style="margin-bottom: 3px;" />
+                                <ui:TextField picking-mode="Ignore" label="Http Port" name="settings_property_UMI3D_httpPort" class="popUpInput" style="margin-bottom: 11px;" />
+                                <ui:TextField picking-mode="Ignore" label="Udp Port" name="settings_property_UMI3D_udpPort" class="popUpInput" style="margin-bottom: 3px;" />
+                                <ui:TextField picking-mode="Ignore" label="Websocket Port" name="settings_property_UMI3D_websocketPort" class="popUpInput" style="margin-bottom: 11px;" />
+                                <ui:TextField picking-mode="Ignore" label="Domain" name="settings_property_UMI3D_domain" class="popUpInput" style="margin-bottom: 3px;" />
+                                <ui:TextField picking-mode="Ignore" label="Nat Domain" name="settings_property_UMI3D_natUrl" class="popUpInput" style="margin-bottom: 3px;" />
+                                <ui:TextField picking-mode="Ignore" label="Nat Port" name="settings_property_UMI3D_natPort" class="popUpInput" style="margin-bottom: 3px;" />
+                                <ui:TextField picking-mode="Ignore" label="Master Domain" name="settings_property_UMI3D_masterUrl" class="popUpInput" style="margin-bottom: 3px;" />
+                                <ui:TextField picking-mode="Ignore" label="Master Port" name="settings_property_UMI3D_masterPort" class="popUpInput" />
+                                <ui:TextField picking-mode="Ignore" label="World Controller Url" name="settings_property_UMI3D_worldControllerUrl" class="popUpInput" style="margin-bottom: 3px;" />
+                                <ui:TextField picking-mode="Ignore" label="Mumble Url" name="settings_property_UMI3D_mumbleUrl" class="popUpInput" style="margin-bottom: 3px;" />
+                                <ui:TextField picking-mode="Ignore" label="Mumble Http Url" name="settings_property_UMI3D_mumbleHttpUrl" class="popUpInput" style="margin-bottom: 3px;" />
+                                <ui:TextField picking-mode="Ignore" label="Proxy Url" name="settings_property_Intraverse_Proxy" class="popUpInput" style="margin-bottom: 3px;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="settings_container_Version" style="flex-grow: 1; display: none;">
+                                <ui:Label tabindex="-1" text="Label" parse-escape-sequences="true" display-tooltip-when-elided="true" name="sketcher-version" />
+                                <ui:Label tabindex="-1" text="Label" parse-escape-sequences="true" display-tooltip-when-elided="true" name="umi3d-version" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="settingsButtons" style="flex-direction: row-reverse;">
+                            <ui:Button text="Cancel" display-tooltip-when-elided="true" name="settingsCancel" class="popUpButton" />
+                            <ui:Button text="Ok" display-tooltip-when-elided="true" name="settingsOk" class="popUpButton" style="width: 51px;" />
+                            <ui:Button text="Apply" display-tooltip-when-elided="true" name="settingsApply" class="popUpButton" />
+                            <ui:VisualElement style="flex-direction: row; flex-grow: 1;">
+                                <ui:Button text="Reset" display-tooltip-when-elided="true" name="settingsReset" class="popUpButton" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="globalConfirmationPopUp" class="popUp" style="top: 208px; left: -964px; width: 335px; padding-bottom: 25px; padding-right: 25px; padding-left: 25px;">
+                <ui:Button name="closeConfirmationPopUp" class="closeButton" style="width: 10px; height: 10px; left: 152px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;);" />
+                <ui:Label text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean purus nisi, egestas sit amet nibh vel, pretium egestas libero. Ut consequat luctus tortor fringilla auctor." name="confirmationPopUpDescription" style="color: rgb(255, 255, 255); white-space: normal;" />
+                <ui:VisualElement name="spacing" style="height: 14px;" />
+                <ui:VisualElement name="buttons" style="flex-direction: row;">
+                    <ui:Button text="Yes" name="confirmationPopUpOptionA" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px;" />
+                    <ui:Button text="No" name="confirmationPopUpOptionB" class="popUpButton" style="margin-left: 40px; margin-right: 0; align-items: flex-start; height: 32px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="changelogPopUp" class="popUp" style="top: 1597px; left: -1128px; width: 600px; height: 500px;">
+                <ui:Button name="closePopUp" class="closeButton" style="width: 28px; height: 28px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; right: -50%; align-items: center; justify-content: center; margin-left: 0; margin-right: 28px; margin-top: 0; margin-bottom: 0; background-image: none;">
+                    <ui:VisualElement style="background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;); width: 10px; height: 10px;" />
+                </ui:Button>
+                <ui:Label text="Changelogs" name="labelPopUp" style="-unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255); margin-bottom: 15px; -unity-font-style: bold;" />
+                <ui:VisualElement style="flex-grow: 1; flex-shrink: 1; flex-direction: row; padding-right: 15px; padding-bottom: 15px; padding-left: 15px; width: 100%; height: 100%;">
+                    <ui:ListView focusable="true" name="changelogs" show-border="false" item-height="63" style="width: 100%; max-width: 100%; display: flex;" />
+                    <ui:VisualElement name="changelogView" style="display: none; flex-grow: 1; align-items: center;">
+                        <ui:ScrollView style="flex-grow: 1; width: 100%;">
+                            <ui:Label display-tooltip-when-elided="true" name="changelog" style="color: rgb(229, 229, 229); width: 550px; white-space: normal; flex-grow: 1;" />
+                        </ui:ScrollView>
+                        <ui:Button text="Return" display-tooltip-when-elided="true" name="return" class="popUpButton" style="margin-top: 7px;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="mainLoadingScreen" style="position: absolute; width: 100%; height: 100%; background-color: rgba(29, 29, 29, 0.78); -unity-text-align: upper-center; display: flex; align-items: center;">
+            <ui:VisualElement style="margin-left: auto; margin-right: auto; margin-top: auto; margin-bottom: auto; align-items: center;">
+                <ui:Label text="Loading ..." style="font-size: 16px; -unity-font-style: bold; margin-bottom: 15px; color: rgb(255, 255, 255); -unity-text-align: upper-left;" />
+                <ui:Label name="mainLoadingScreenInfo" style="font-size: 16px; -unity-font-style: bold; margin-bottom: 15px; color: rgb(255, 255, 255); width: 100%; -unity-text-align: upper-left;" />
+                <ui:VisualElement name="logo" style="background-image: url(&apos;project://database/Assets/Sprites/Intraverse-logo.png?fileID=2800000&amp;guid=5b2b083fdaaf24b45adfb375d6974518&amp;type=3#Intraverse-logo&apos;); width: 80px; height: 80px;">
+                    <ui:VisualElement name="inverted_logo" style="background-image: url(&apos;project://database/Assets/Sprites/Intraverse-logo-inverted.png?fileID=2800000&amp;guid=25a92d07ab427334db7a46e498b57c40&amp;type=3#Intraverse-logo-inverted&apos;); width: 100%; height: 100%; display: flex;" />
+                </ui:VisualElement>
+                <ui:Button text="Cancel" display-tooltip-when-elided="true" name="mainLoadingScreenCancel" class="popUpButton" style="margin-top: 15px; padding-left: 8px; padding-right: 8px; padding-top: 3px; padding-bottom: 3px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="loginFactoryPopUpBackground" style="flex-grow: 1; width: 100%; height: 100%; position: absolute; background-color: rgba(0, 0, 0, 0.55); display: none;" />
+        <ui:VisualElement name="screenLocker" style="background-color: rgb(24, 24, 24); position: absolute; left: 0; top: 0; right: 0; bottom: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center;">
+            <ui:VisualElement name="logo" style="background-image: url(&apos;project://database/Assets/Sprites/Intraverse-logo.png?fileID=2800000&amp;guid=5b2b083fdaaf24b45adfb375d6974518&amp;type=3#Intraverse-logo&apos;); width: 80px; height: 80px; flex-shrink: 0;">
+                <ui:VisualElement name="inverted_logo" style="background-image: url(&apos;project://database/Assets/Sprites/Intraverse-logo-inverted.png?fileID=2800000&amp;guid=25a92d07ab427334db7a46e498b57c40&amp;type=3#Intraverse-logo-inverted&apos;); width: 100%; height: 100%; display: flex;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="loginFactoryPopUp" class="popUp light-carret" style="top: 740px; left: -306px; width: 335px; height: auto;">
+            <ui:Button name="closeLoginFactoryPopUp" class="closeButton" style="width: 10px; height: 10px; left: 152px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;); margin-bottom: 0;" />
+            <ui:Label text="Factory Authentication" name="labelFactoryAuthentication" style="-unity-text-align: upper-center; color: rgb(255, 255, 255); margin-top: 10px;" />
+            <ui:VisualElement name="spacing" style="height: 14px;" />
+            <ui:VisualElement name="factoryConnectionElement" style="width: 100%;">
+                <ui:VisualElement name="urlFactoryContainer" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Url" style="-unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:VisualElement picking-mode="Ignore" name="urlFactoryInputChoices" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; display: flex; flex-shrink: 0; flex-grow: 0; height: 100%; flex-basis: auto; flex-direction: row; min-width: 190px;">
+                        <ui:Button text="Button" parse-escape-sequences="true" display-tooltip-when-elided="true" name="onceElementChoice" style="margin-left: 0; margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; flex-grow: 1;" />
+                        <ui:DropdownField index="-1" choices="System.Collections.Generic.List`1[System.String]" name="dropdownChoice" style="flex-grow: 1; margin-right: 0; margin-left: 0; display: none;" />
+                        <ui:Button text="+" parse-escape-sequences="true" display-tooltip-when-elided="true" name="AddChoice" tooltip="Add a portal Url" style="margin-right: 0; margin-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                        <ui:Button text="-" parse-escape-sequences="true" display-tooltip-when-elided="true" name="RemoveChoice" tooltip="Remove current portal Url" style="margin-right: 0; margin-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; color: rgb(178, 178, 178);" />
+                        <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="ResetChoice" tooltip="Reset Portal Urls to default" style="margin-right: 0; margin-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; overflow: hidden; width: 20px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">
+                            <ui:VisualElement style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Sprites/rotate-ccw.svg?fileID=7388822144124034973&amp;guid=361c6858df5a83e409336e5e1763c71d&amp;type=3#rotate-ccw&apos;); -unity-background-scale-mode: scale-to-fit; margin-top: 4px; margin-right: 4px; margin-bottom: 4px; margin-left: 4px; -unity-background-image-tint-color: rgb(178, 178, 178);" />
+                        </ui:Button>
+                    </ui:VisualElement>
+                    <ui:TextField picking-mode="Ignore" name="urlFactoryInputField" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; display: none;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="spacing" style="height: 14px;" />
+                <ui:VisualElement name="loginFactoryContainer" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Login" style="-unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="loginFactoryInputField" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="passwordFactoryContainer" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Password" style="-unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="passwordFactoryInputField" password="true" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="localConnectionElement" style="width: 100%;">
+                <ui:VisualElement name="userContainer" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="User Name" style="-unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="userInputField" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="spacing" style="height: 14px;" />
+            <ui:Label text="message" name="message" style="color: rgb(255, 255, 255); display: flex; white-space: normal; flex-shrink: 1; max-width: 95%; -unity-text-align: upper-center;" />
+            <ui:Label text="Authentication failed. Please retry." name="authenticationFailure" style="color: rgb(255, 0, 0); display: flex; white-space: normal; max-width: 95%; -unity-text-align: upper-center;" />
+            <ui:VisualElement name="spacingAuthenticationFailure" style="height: 14px;" />
+            <ui:Label text="Connecting..." name="connectingFeedback" style="color: rgb(0, 255, 0); display: flex; max-width: 95%; -unity-text-align: upper-center; white-space: normal;" />
+            <ui:VisualElement name="spacingConnectingFeedback" style="height: 14px;" />
+            <ui:VisualElement name="switchToConnection" style="width: 75%; flex-direction: row; height: auto; margin-bottom: 12px;">
+                <ui:Button text="Switch to Connection" display-tooltip-when-elided="true" name="switchToConnectionButton" style="background-color: rgba(88, 88, 88, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; font-size: 8px; color: rgb(100, 111, 224);" />
+            </ui:VisualElement>
+            <ui:Button text="Connect" name="loginFactoryValidatePopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px; margin-bottom: 12px;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="loginFactoryAddFactoryPopUp" class="popUp light-carret" style="top: 738px; left: -634px; width: 335px; height: auto;">
+            <ui:Button name="addFactoryClosePopUp" class="closeButton" style="width: 10px; height: 10px; left: 152px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;); margin-bottom: 0;" />
+            <ui:Label text="Factory Authentication" name="labelAddFactoryAuthentication" style="-unity-text-align: upper-center; color: rgb(255, 255, 255); margin-top: 10px;" />
+            <ui:VisualElement name="spacing" style="height: 14px;" />
+            <ui:VisualElement name="AddfactoryConnectionElement" style="width: 100%;">
+                <ui:VisualElement name="loginAddFactoryContainer" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Name" style="-unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="nameAddFactoryField" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="passwordAddFactoryContainer" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Url" style="-unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="urlAddFactoryField" password="true" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label text="message" name="message" style="color: rgb(255, 255, 255); display: flex; white-space: normal; flex-shrink: 1; max-width: 95%; -unity-text-align: upper-center;" />
+            <ui:VisualElement name="spacingConnectingFeedback" style="height: 14px;" />
+            <ui:Button text="Add" name="addFactoryValidatePopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px; margin-bottom: 12px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:VisualElement class="changelog-closed" style="overflow: hidden; flex-grow: 1; flex-direction: column; margin-left: 5px; margin-right: 5px;">
+        <ui:VisualElement style="flex-direction: row; flex-grow: 1; justify-content: space-around;">
+            <ui:Label display-tooltip-when-elided="true" name="changelog_title" style="white-space: normal; overflow: hidden; flex-grow: 1; flex-shrink: 1; color: rgb(255, 255, 255); -unity-text-align: middle-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;);" />
+            <ui:Label display-tooltip-when-elided="true" name="changelog_date" style="white-space: normal; overflow: hidden; flex-grow: 1; flex-shrink: 1; color: rgb(255, 255, 255); -unity-text-align: middle-right; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;);" />
+        </ui:VisualElement>
+        <ui:VisualElement style="border-left-color: rgb(128, 128, 128); border-right-color: rgb(128, 128, 128); border-top-color: rgb(128, 128, 128); border-bottom-color: rgb(128, 128, 128); border-bottom-width: 2px; height: 6px; flex-shrink: 0;" />
+    </ui:VisualElement>
+</ui:UXML>

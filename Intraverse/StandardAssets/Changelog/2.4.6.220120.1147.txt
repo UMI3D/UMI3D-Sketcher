@@ -1,0 +1,47 @@
+<b>Dreamtime 2.4.6.220120.1147  -  <i>20/01/2022 11:47</i></b>
+
++ Material Component (WIP).
++ Added possibility to make Connector Mod.
++ Added GenericPart reorganisation.
++ Added a Settings pop-up, where you can setup some viewport settings and default UMI3D settings.
++ Differentiate local scenario saves between factory account & factory url.
++ Added the possibility to go back to the project folder through the assets library.
++ Added a toolsbar button to make the grid disappear.
++ Added an UI for the factory account on the main screen.
++ Reworked the way Hierarchical objects would appear and behave as a folder in the asset explorer.
++ Enabled to open or close Operation, Node and Variables sections for the ProcessEditor.
++ Enabled to choose between a straight or a cruve line in the ProcessEditor.
++ Added shortcut helper for ProcessEditor.
++ Timer node has been added to ProcessEditor.
++ An Exit Port & a Set Mode has been added for the Score Node.
++ Added a Snap Mode to align nodes correctly in the ProcessEditor.
++ Added a simple Copy/Paste in the ProcessEditor.
++ Added a possibility to subscribe to a Process Event (Devs only).
++ Added Random Loop & Condition Nodes in the ProcessEditor.
++ Added the possibility to listen ProcessGoalUpdated from Dreamtime Entities (Devs only).
++ Added a default RandomNode by default in the ProcessEditorWindow.
+
+
++ Fixed the save not working anymore when working in a scenario (had to always export).
++ Fixed the Ctrl & Shift multi-selection in all the hierarchies.
++ Fixed behaviour when adding a component while in multi-selection when already having the component.
++ Fixed the gizmo scale manipulator blinking in the viewport when clicking in the inspector.
++ Fixed some issues with floating numbers on ScoreNode & OperationNode.
++ Fixed a navigation issue on the ProcessGraph.
++ Fixed Random & RandomLoop GetRealNextNodes (Devs only).
++ Fixed an issue with OperationNodes that doesn't load information correctly (Devs only)
++ Connectors for data & scenarios doesn't show in library anymore.
++ Limited decimal places on asset transform from 3 to 5 (0.123 to 0.12345).
++ Input hexa flicker for color inspector fixed.
++ Fixed the auto-selection random input field when moving camera with keyboard.
++ Manipulation Slider and Pivot Slider now save their current state.
++ AvatarManager now doesn't throw an exception when stopping server (Invisible to user).
++ Found an alternative and Fixed BimData gzip download.
++ Fixed information shown in the inspector for objects loaded from an add-on that weren't always right.
++ Fixed the grid reappearing, after disabling it, when moving the camera.
++ Fixed an issue with select/unselect in the library when in search mode.
++ Undo/Redo an android bundle to the scene doesn't cause an infinity loading anymore.
++ Cleared UMI3DResourcesManager when deleting a Resource from the library.
++ Fixed and deleted an empty area on the "New Scenario" screen
++ Fixed an issue where you had to click 2 times on an asset in hierarchy search so have the feedback.
++ Fixed an issue where, when closing dreamtime in local, it wouldn't ask if he's sure when there were changes.

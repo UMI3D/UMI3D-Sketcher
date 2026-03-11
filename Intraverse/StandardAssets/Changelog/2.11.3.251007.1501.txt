@@ -1,0 +1,6 @@
+<b>Intraverse 2.11.3.251007.1501 -  <i>07/10/2025 15:02</i></b>
+ 
+Fixes :
+- Update Unity version to fix https://unity.com/security/sept-2025-01#details 
+Compatible with Loader 0.6.0 
+Compatible with UMI3D SDK 2.9.b.250526

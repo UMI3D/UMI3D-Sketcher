@@ -1,0 +1,430 @@
+.h1 {
+    font-size: 29px;
+    -unity-font-style: bold;
+    -unity-font: url('project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&guid=ea3eb872fd762ad40a8533f0ed326613&type=3#ArialUnicodeMS');
+}
+
+.h3 {
+    -unity-font: url('project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&guid=ea3eb872fd762ad40a8533f0ed326613&type=3#ArialUnicodeMS');
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+}
+
+.h3-orange {
+    -unity-font: url('project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&guid=ea3eb872fd762ad40a8533f0ed326613&type=3#ArialUnicodeMS');
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgba(255, 170, 42, 0.95);
+}
+
+.h4 {
+    -unity-font: url('project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&guid=ea3eb872fd762ad40a8533f0ed326613&type=3#ArialUnicodeMS');
+    font-size: 12px;
+    color: white;
+}
+
+.h4-orange {
+    -unity-font: url('project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&guid=ea3eb872fd762ad40a8533f0ed326613&type=3#ArialUnicodeMS');
+    font-size: 12px;
+    color: rgba(255, 170, 42, 0.95);
+}
+
+.h5 {
+    color: rgb(125, 125, 125);
+    font-size: 10px;
+}
+
+.white {
+    color: rgb(255, 255, 255);
+}
+
+.orange {
+    color: rgba(255, 170, 42, 0.95);
+    -unity-font: url('project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&guid=ea3eb872fd762ad40a8533f0ed326613&type=3#ArialUnicodeMS');
+}
+
+.bck-grey-1 {
+    background-color: rgb(52, 52, 52);
+}
+
+.bck-grey-2 {
+    background-color: rgb(29, 29, 29);
+}
+
+.bck-grey-3 {
+    background-color: rgb(36, 36, 36);
+}
+
+#header {
+    width: 100%;
+    height: 235px;
+    align-items: center;
+    -unity-font: url('project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&guid=ea3eb872fd762ad40a8533f0ed326613&type=3#ArialUnicodeMS');
+    color: rgba(255, 255, 255, 0.95);
+}
+
+#DTM-logo {
+    background-image: url('project://database/Assets/Sprites/Intraverse-full-logo-white.png?fileID=21300000&guid=6ceeed08e8c689e48b39676f4f81050a&type=3#Intraverse-full-logo-white');
+    width: 129px;
+    height: 38px;
+    padding-left: 18px;
+    margin-left: 18px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+#welcom-message {
+    -unity-text-align: middle-left;
+    width: 110px;
+    height: 54px;
+    margin-left: 54px;
+}
+
+#container {
+    width: 100%;
+    height: 100%;
+    flex-direction: row;
+    font-size: 18px;
+}
+
+#side-menu-left {
+    width: 235px;
+    height: 100%;
+    max-width: none;
+    min-width: auto;
+    padding-top: 57px;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.action-btn-side {
+    width: 90px;
+    height: 90px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 28px;
+    border-color: rgb(52, 52, 52);
+    border-width: 1px;
+    font-size: 18px;
+    padding-top: 21px;
+    background-color: rgba(137, 137, 137, 0);
+}
+
+.action-btn-side:hover {
+    border-color: rgb(255, 255, 255);
+    border-width: 2px;
+}
+
+.action-btn-side:active {
+    border-width: 1px;
+    border-color: rgb(255, 255, 255);
+}
+
+#actions-menu {
+    height: 425px;
+    justify-content: flex-start;
+    margin-top: 0;
+    margin-bottom: 0;
+    align-items: center;
+}
+
+.action-btn-side-icon {
+    background-color: rgb(255, 204, 0);
+    width: 42px;
+    height: 42px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#side-menu-right {
+    width: 100%;
+    margin-top: 0;
+    margin-left: 0;
+    padding-left: 54px;
+    padding-top: 45px;
+}
+
+#table-description {
+    flex-direction: row;
+}
+
+.table-txt {
+    height: 39px;
+    -unity-text-align: middle-left;
+    width: auto;
+}
+
+.side-menu-right-content {
+    margin-top: 51px;
+    height: 100%;
+    max-width: 90%;
+}
+
+#table-description {
+    height: auto;
+    width: 100%;
+}
+
+.table-entry {
+    height: 60px;
+    border-color: rgb(75, 75, 75);
+    width: 100%;
+    flex-direction: row;
+    padding-top: 8px;
+    border-top-width: 2px;
+}
+
+.table-entry:hover {
+    background-color: rgb(56, 56, 56);
+}
+
+.table-file-icon-project {
+    width: 13px;
+    height: 16px;
+    margin-top: 7px;
+    margin-right: 14px;
+    margin-left: 14px;
+}
+
+.table-file-icon-scenario {
+    width: 13px;
+    height: 16px;
+    margin-top: 7px;
+    margin-right: 14px;
+    margin-left: 14px;
+}
+
+.table-file-date {
+    -unity-text-align: middle-left;
+}
+
+.addon-input {
+}
+
+.addon-input > Label {
+    -unity-font: url('project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&guid=ea3eb872fd762ad40a8533f0ed326613&type=3#ArialUnicodeMS');
+    font-size: 13px;
+    color: rgba(255, 170, 42, 0.95);
+    min-width: 60px;
+    height: auto;
+    width: auto;
+}
+
+.addon-input > #unity-text-input {
+    -unity-font: url('project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&guid=ea3eb872fd762ad40a8533f0ed326613&type=3#ArialUnicodeMS');
+    font-size: 13px;
+    background-color: rgb(63, 63, 66);
+    color: rgb(126, 126, 126);
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    width: 240px;
+    min-width: 120px;
+    flex-grow: 0;
+}
+
+.spacer {
+    height: 30px;
+}
+
+.spacer-small {
+    height: 15px;
+}
+
+.spacer-tiny {
+    height: 5px;
+}
+
+.button-orange {
+    background-color: rgb(255, 174, 3);
+    color: rgb(0, 0, 0);
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    margin-left: 3px;
+    margin-right: 3px;
+    margin-top: 3px;
+    margin-bottom: 3px;
+    padding-left: 3px;
+    padding-right: 3px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    font-size: 15px;
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-left-color: rgb(255, 174, 3);
+    border-right-color: rgb(255, 174, 3);
+    border-top-color: rgb(255, 174, 3);
+    border-bottom-color: rgb(255, 174, 3);
+}
+
+.action-btn-side-disabled {
+    background-color: rgb(87, 87, 87);
+}
+
+#accountFactoryMenu > Button:hover {
+    background-color: rgb(43, 43, 43);
+}
+
+#accountFactoryMenu > Button {
+    background-color: rgb(52, 52, 52);
+    font-size: 18px;
+    color: rgb(255, 255, 255);
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+#version {
+    background-color: rgba(255, 255, 255, 0);
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+#version:hover {
+    background-color: rgba(255, 255, 255, 0);
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-left-color: rgb(250, 167, 39);
+    border-right-color: rgb(250, 167, 39);
+    border-top-color: rgb(250, 167, 39);
+    border-bottom-color: rgb(250, 167, 39);
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+.action-btn-side-chosen {
+    background-color: rgb(72, 72, 72);
+    border-left-color: rgb(231, 114, 0);
+    border-right-color: rgb(231, 114, 0);
+    border-top-color: rgb(231, 114, 0);
+    border-bottom-color: rgb(231, 114, 0);
+}
+
+.file-list {
+    flex-grow: 1;
+}
+
+.file-list__label {
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+}
+
+.file-list__list {
+    background-color: rgb(29, 29, 29);
+    padding-top: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    flex-grow: 1;
+}
+
+.file-list__buttons {
+    flex-direction: row;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.file-list__buttons__button {
+    width: 30%;
+    font-size: 12px;
+    height: 24px;
+    background-color: rgb(70, 70, 70);
+    border-left-color: rgb(103, 103, 103);
+    border-right-color: rgb(103, 103, 103);
+    border-top-color: rgb(103, 103, 103);
+    border-bottom-color: rgb(103, 103, 103);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+    border-bottom-left-radius: 3px;
+    padding-right: 6px;
+    padding-left: 6px;
+    padding-bottom: 3px;
+    padding-top: 1px;
+    max-width: 100px;
+}
+
+.unity-collection-view__item--selected {
+    background-color: rgb(52, 52, 52);
+}
+
+.save-updater__progress-bar .unity-progress-bar__progress {
+    background-color: rgb(250, 167, 39);
+}
+
+.save-updater__progress-bar .unity-progress-bar__title {
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+}
+
+.update-toggle {
+}
+
+.update-toggle #unity-checkmark {
+    border-top-left-radius: 3px;
+    border-bottom-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+    width: 15px;
+    height: 15px;
+    border-left-color: rgb(103, 103, 103);
+    border-right-color: rgb(103, 103, 103);
+    border-top-color: rgb(103, 103, 103);
+    border-bottom-color: rgb(103, 103, 103);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+}
+
+#update-version-toggle > Label {
+    width: 70%;
+}
+
+#create-back-up-toggle > Label {
+    width: 70%;
+}

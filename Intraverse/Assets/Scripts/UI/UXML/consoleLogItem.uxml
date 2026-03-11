@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Scripts/UI/UXML/consoleLogItem.uss?fileID=7433441132597879392&amp;guid=09e767dc98ce9c74d82ef745321ea7bf&amp;type=3#consoleLogItem" />
+    <ui:VisualElement name="consoleLogItem" style="border-left-color: rgb(52, 52, 52); border-right-color: rgb(52, 52, 52); border-top-color: rgb(52, 52, 52); border-bottom-color: rgb(52, 52, 52); border-bottom-width: 2px; width: 100%; overflow: visible; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); flex-direction: row; align-items: center; flex-wrap: no-wrap; flex-grow: 1; height: 100%;">
+        <ui:VisualElement style="width: 20%; flex-direction: row; align-items: center; height: 100%;">
+            <ui:VisualElement name="leftBorder" style="width: 20%; display: none; background-color: rgb(52, 52, 52); height: 100%; min-width: 20%; min-height: 20%;" />
+            <ui:VisualElement name="priorityCircle" style="width: 5px; height: 5px; border-top-left-radius: 3px; border-bottom-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; background-color: rgb(255, 0, 0); margin-left: 5px; margin-right: 5px; min-width: 5px; min-height: 5px;" />
+            <ui:Label text="yy/mm/dd" name="dateConsoleLogItem" style="color: rgb(142, 142, 142); margin-right: 0;" />
+            <ui:VisualElement style="align-items: center; width: 100%;">
+                <ui:VisualElement name="closedLoop" style="width: 10px; height: 10px; min-width: 10px; min-height: 10px; background-image: url(&apos;project://database/Assets/Sprites/PopUp/FlecheHaut.png?fileID=21300000&amp;guid=004fe8e9a84edc84dab1efc2385e2c34&amp;type=3#FlecheHaut&apos;);" />
+                <ui:VisualElement name="openedLoop" style="width: 10px; height: 10px; min-width: 10px; min-height: 10px; background-image: url(&apos;project://database/Assets/Sprites/PopUp/FlecheBas.png?fileID=21300000&amp;guid=4ea8da57d01e5a44da40adf78d0f3c76&amp;type=3#FlecheBas&apos;);" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label text="hh:mm:ss,cc" name="timeConsoleLogItem" style="color: rgb(142, 142, 142); width: 20%;" />
+        <ui:ScrollView show-horizontal-scroller="false" style="flex-grow: 1; width: 60%;">
+            <ui:Label text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec viverra metus nec enim lobortis suscipit. Maecenas sagittis, eros a aliquam interdum, dui lectus convallis ipsum, vitae dapibus quam urna a lectus." name="descriptionConsoleLogItem" style="color: rgb(142, 142, 142); overflow: visible; flex-wrap: wrap; width: 100%; white-space: normal; margin-bottom: 3px; -unity-text-align: upper-left; flex-grow: 1; flex-shrink: 0; max-height: none;" />
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

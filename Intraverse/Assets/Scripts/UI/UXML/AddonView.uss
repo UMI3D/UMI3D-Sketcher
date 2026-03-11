@@ -1,0 +1,127 @@
+.addon-search {
+    flex-direction: row;
+    background-color: rgb(0, 0, 0);
+    border-top-left-radius: 25px;
+    border-bottom-left-radius: 25px;
+    border-top-right-radius: 25px;
+    border-bottom-right-radius: 25px;
+    -unity-font: url('/Assets/Fonts/ArialUnicodeMS.ttf');
+    width: 160px;
+    height: 22px;
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-left-color: rgb(63, 63, 66);
+    border-right-color: rgb(63, 63, 66);
+    border-top-color: rgb(63, 63, 66);
+    border-bottom-color: rgb(63, 63, 66);
+    align-items: center;
+}
+
+.addon-search-icon {
+    width: 15px;
+    height: 15px;
+    margin-top: 3px;
+}
+
+.addon-search > TextField {
+    flex-grow: 1;
+    flex-shrink: 0;
+    width: 120px;
+    overflow: hidden;
+}
+
+.addon-search > TextField > #unity-text-input {
+    flex-grow: 1;
+    background-color: rgba(0, 0, 0, 0);
+    border-left-color: rgba(0, 0, 0, 0);
+    border-right-color: rgba(0, 0, 0, 0);
+    border-top-color: rgba(0, 0, 0, 0);
+    border-bottom-color: rgba(0, 0, 0, 0);
+    flex-shrink: 0;
+    -unity-font: url('/Assets/Fonts/ArialUnicodeMS.ttf');
+    font-size: 12px;
+    min-width: 0;
+    color: rgb(214, 214, 214);
+    overflow: hidden;
+    --unity-cursor-color: rgb(255, 255, 255);
+}
+
+.addon-search-icon #icon {
+    flex-shrink: 0;
+    flex-grow: 1;
+}
+
+.addon-table-header {
+    width: 100%;
+    flex-direction: row;
+    background-color: rgb(63, 63, 66);
+}
+
+.addon-table-header > Button {
+    background-color: rgba(0, 0, 0, 0);
+    -unity-text-align: middle-left;
+    color: rgb(255, 255, 255);
+    -unity-font: url('/Assets/Fonts/ArialUnicodeMS.ttf');
+    font-size: 12px;
+    color: white;
+    border-left-color: rgb(0, 0, 0);
+    border-right-color: rgba(0, 0, 0, 0);
+    border-top-color: rgba(0, 0, 0, 0);
+    border-bottom-color: rgba(0, 0, 0, 0);
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.addon-table-header > Label {
+    background-color: rgba(0, 0, 0, 0);
+    -unity-text-align: middle-left;
+    color: rgb(255, 255, 255);
+    -unity-font: url('/Assets/Fonts/ArialUnicodeMS.ttf');
+    font-size: 12px;
+    color: white;
+    border-left-color: rgb(0, 0, 0);
+    border-right-color: rgba(0, 0, 0, 0);
+    border-top-color: rgba(0, 0, 0, 0);
+    border-bottom-color: rgba(0, 0, 0, 0);
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.addon-table-header > Button:hover {
+    background-color: rgb(100, 100, 100);
+}
+
+.addon-table-items {
+    width: 100%;
+    flex-direction: row;
+}

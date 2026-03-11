@@ -1,0 +1,54 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="dropdownMenuNoLabel" src="/CustomElements/dropdownMenuNoLabel" />
+   <Style path="Style/UI_DTM" />
+    <ui:VisualElement style="width: 100%;">
+        <ui:TextField picking-mode="Ignore" label="Operation name" name="operationName" class="textFieldFloat customInput" style="margin-bottom: 2px; margin-left: 0; width: 100%;" />
+        <ui:TextField picking-mode="Ignore" label="Operation label" name="operationLabel" class="textFieldFloat customInput" style="margin-bottom: 2px; margin-left: 0; width: 100%;" />
+        <ui:VisualElement style="width: 100%; flex-direction: row; margin-top: 10px;">
+            <ui:VisualElement name="left" style="width: 50%; padding-left: 15px;">
+                <ui:VisualElement style="flex-direction: row; align-items: center; margin-bottom: 2px;">
+                    <ui:Instance template="dropdownMenuNoLabel" name="initialConditionType" style="width: 110px;" />
+                    <ui:Label text="Initial state" />
+                </ui:VisualElement>
+                <ui:VisualElement name="initialTiltAngle" style="flex-direction: row; align-items: center;">
+                    <ui:Label text="Tilt" style="width: 40%;" />
+                    <ui:TextField value="0" text="0" name="initialTiltMin" class="customInput textFieldFloatMini" style="margin-bottom: 2px; margin-left: 0; flex-grow: 1; width: 20px;" />
+                    <ui:Label text="° to" class="whiteText" />
+                    <ui:TextField value="0" text="0" name="initialTiltMax" class="customInput textFieldFloatMini" style="margin-bottom: 2px; margin-left: 0; flex-grow: 1; width: 20px;" />
+                    <ui:Label text="°" class="whiteText" />
+                </ui:VisualElement>
+                <ui:VisualElement name="initialSpinAngle" style="flex-direction: row; align-items: center;">
+                    <ui:Label text="Spin" style="width: 40%;" />
+                    <ui:TextField value="0" text="0" name="initialSpinMin" class="textFieldFloat customInput textFieldFloatMini" style="margin-bottom: 2px; margin-left: 0; flex-grow: 1; width: 20px;" />
+                    <ui:Label text="° to" class="whiteText" />
+                    <ui:TextField value="0" text="0" name="initialSpinMax" class="customInput textFieldFloatMini" style="margin-bottom: 2px; margin-left: 0; flex-grow: 1; width: 20px;" />
+                    <ui:Label text="°" class="whiteText" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="right" style="width: 50%; padding-left: 15px;">
+                <ui:VisualElement style="flex-direction: row; align-items: center; margin-bottom: 2px;">
+                    <ui:Instance template="dropdownMenuNoLabel" name="destinationConditionType" style="width: 110px;" />
+                    <ui:Label text="Destination state" />
+                </ui:VisualElement>
+                <ui:VisualElement name="destinationTilt" style="flex-direction: row; align-items: center;">
+                    <ui:Label text="Tilt" style="width: 40%;" />
+                    <ui:TextField value="0" text="0" name="destinationTiltMin" class="customInput textFieldFloatMini" style="margin-bottom: 2px; margin-left: 0; flex-grow: 1; width: 20px;" />
+                    <ui:Label text="° to" class="whiteText" />
+                    <ui:TextField value="0" text="0" name="destinationTiltMax" class="customInput textFieldFloatMini" style="margin-bottom: 2px; margin-left: 0; flex-grow: 1; width: 20px;" />
+                    <ui:Label text="°" class="whiteText" />
+                </ui:VisualElement>
+                <ui:VisualElement name="destinationSpin" style="flex-direction: row; align-items: center;">
+                    <ui:Label text="Spin" style="width: 40%;" />
+                    <ui:TextField value="0" text="0" name="destinationSpinMin" class="customInput textFieldFloatMini" style="margin-bottom: 2px; margin-left: 0; flex-grow: 1; width: 20px;" />
+                    <ui:Label text="° to" class="whiteText" />
+                    <ui:TextField value="0" text="0" name="destinationSpinMax" class="customInput textFieldFloatMini" style="margin-bottom: 2px; margin-left: 0; flex-grow: 1; width: 20px;" />
+                    <ui:Label text="°" class="whiteText" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-direction: row; margin-left: 15px;">
+            <ui:TextField label="Detection time (VR)" value="0" text="0" name="validationTime" class="customInput textFieldFloatMiniWithLabel" style="margin-bottom: 2px; margin-left: 0; margin-top: 5px; width: 190px;" />
+            <ui:Label text="s" class="whiteText" style="-unity-text-align: middle-left;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

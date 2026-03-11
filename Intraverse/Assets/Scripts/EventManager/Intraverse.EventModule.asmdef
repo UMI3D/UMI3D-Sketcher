@@ -1,0 +1,17 @@
+{
+    "name": "Intraverse.EventModule",
+    "rootNamespace": "",
+    "references": [
+        "GUID:01faab3a197c2c8488a6d379cc72f57d",
+        "GUID:d0bf4ea2ef3a7c74e9160b8995fd902b"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

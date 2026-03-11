@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:Template name="cutomAssetInput" path="CustomElements/cutomAssetInput" />
+    <ui:Template name="customAssetInputToolBoxInspector" path="CustomElements/customAssetInputToolBoxInspector" />
+    <ui:Template name="dropdownMenuToolBoxMaker" path="CustomElements/dropdownMenuToolBoxMaker" />
+    <ui:Foldout text="Grab" name="containerFoldout" class="white-foldout inspectorSpaceForTool">
+        <Style path="Style/UI_DTM" />
+        <Style src="/Assets/Scripts/UI/UXML/input-style.uss" />
+        <ui:Foldout text="Menu settings" name="menuSettingsFoldout" class="white-foldout grey-label tool-foldout">
+            <ui:TextField picking-mode="Ignore" label="Name" value="Default Name" text="Default Name" name="nameInput" class="tool-textfield tool-input-label" />
+            <ui:Instance template="cutomAssetInput" name="iconInput" class="tool-input-label" />
+            <ui:Instance template="dropdownMenuToolBoxMaker" name="unitDropdown" />
+            <ui:Instance template="customAssetInputToolBoxInspector" name="frameOfReference" />
+        </ui:Foldout>
+        <ui:VisualElement name="space" style="height: 2px;" />
+    </ui:Foldout>
+</ui:UXML>

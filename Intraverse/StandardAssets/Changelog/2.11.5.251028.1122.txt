@@ -1,0 +1,23 @@
+<b>Intraverse 2.11.5.251028.1122 -  <i>28/10/2025 11:22</i></b>
+ 
+Fixes :
+- [Graph Editor] Remote graph are only available in scripting graphs
+- [Graph Editor] Fix Equal and Not Equal nodes not available for remote graphs
+- [Graph Editor] Fix Start Function Node triggered when any of the graph function was triggered
+
+Intraverse API :
+- Update com.inetum.agent library
+
+- [IGraphUpdaterModule.ConvertVariableTypes][Modified] the method also converts node i/o types
+
+- [Graph Editor] Make LLM Request node use graph editor service provider
+- [Graph Editor] Graph save data contains node colors
+
+- [Security] Implement security mechanism against infinite loops in non-unity projects (for graph dll)
+
+- Event module has been reworked. It exits via the interface IEventController (for the frontent) or via IInternalEventController (for the backend).
+The service can be retrived from nodes Service provider or TwinP.Instance.ServiceProvider
+
+- [Documentation] Add IEventController documentation 
+Compatible with Loader 0.6.0 
+Compatible with UMI3D SDK 2.9.b.250526

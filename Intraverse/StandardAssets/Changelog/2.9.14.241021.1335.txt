@@ -1,0 +1,41 @@
+<b>Intraverse 2.9.14.241021.1335 -  <i>21/10/2024 13:35</i></b>
+ 
+Features :
+	- [Asset Explorer] a new folder is available with some primitives !
+
+	- [Graph Editor] Splitter node handles color inputs
+	- [Graph Editor] Set Object Parent node
+	- [Graph Editor] Object 3D node
+	- [Graph Editor] Send Event node can only raise events created by users
+	- [Graph Editor] when a user creates a new variable/event, inspector scrolls to the new entry
+
+	- [Main Menu] Add a button in the scenario list view to import a dtm file to the portal as a new version
+
+	- [Other] .umi3dpose are now in data/private/other
+
+Fixes : 
+	- [Asset Explorer] Remove legacy Audio Zone object in Intraverse Assets folder
+
+	- [Component] Fix copying objects with a basic interaction component
+
+	- [Graph Editor] Operation Node (Event) has a default output triggred when the node is set active or reset
+	- [Graph Editor] Improve graph editor tree view performances when starting a server
+	- [Graph Editor] Improve link selection
+
+	- [Hierarchy] Temporary fix : when you create an Empty in a hierarchical object, a simple empty will be created, not a Empty Assembly (so it's not possible to move subobjects inside it), but you will be able to delete this empty asset.
+
+	- [Main Menu] Fix clicking on close application button not working the first time
+
+	- [Save & Load] Stop locking save files for local saves
+	- [Save & Load] Fix performance issues when loading a second save
+	- [Save & Load] Save upload to portal can be cancelled
+
+	- [UI] Slight improvement of save path display in top bar
+
+	- [Other] Fix the saving of local libraries version
+	- [Other] Log clean up
+
+Intraverse SDK :
+	- Update UMI3D SDK 
+Compatible with Loader 0.4.1 
+Compatible with UMI3D SDK 2.9.b.240910

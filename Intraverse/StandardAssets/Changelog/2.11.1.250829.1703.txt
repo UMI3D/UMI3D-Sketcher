@@ -1,0 +1,21 @@
+<b>Intraverse 2.11.1.250829.1703 -  <i>29/08/2025 17:04</i></b>
+ 
+Features :
+	- [Inspector] Scene parameters has a new component navigation settings
+	- [Graph Editor] New navigation nodes :  Set User Navigation Immersive, Set User Navigation Omniscient, Set User Orthographic Camera and Set User Perspective Camera Node
+	- [Graph Editor] Add a String To Integer Node
+	- [Graph Editor] Add A Split String Node, to split a string into a collection of string using a separator
+	- [Graph Editor][Experimental] When you import or export a graph, it comes with its subgraph dependencies
+	- [Remote Graph Editor][Experimental] A new graph editor window to design remote graphs !
+
+Fixes :
+	- [Graph Editor] Fix list nodes when deleting a link
+	- [Audio] : add logs when there are errors with the Mumble REST API
+
+API :
+	- [Addon] : editor assemblies are no longer included to the addon build
+	- [IGraphController.Controller][Modified] implements IInternalGraphEditorController instead of IGraphEditorController, which provides more functionalities
+    	- [IGraphController.GetGraphDependencies][Added]
+	- Moves ImportGraphAsync, ExportGraphAsync and ReplaceGraphAsync to IGraphEditorController 
+Compatible with Loader 0.6.0 
+Compatible with UMI3D SDK 2.9.b.250526

@@ -1,0 +1,81 @@
+<b>Intraverse 2.10.0.250203.1006 -  <i>03/02/2025 10:07</i></b>
+ 
+Features :
+
+	- [Addon] Local addons are deleted after 30 days without being used
+
+	- [Component] The audio settings component in the [Inspector] scene now has new options for setting start/end fading distances when spatialization is checked.
+	  Additionally, the component also offers a gizmo for debugging its parameters.
+
+	- [Import Addon Popup] Different versions of the same addon are stored in the same section
+
+	- [Inspector] By default, object are now not traversable
+
+	- [Console Popup] Add a "copy to clipboard" button to copy error message
+
+	- [Main Menu] Fix some button tooltips
+	- [Main Menu] A new section in the menu to update addons in your .dtm !
+	- [Main Menu] popup to choose project type is removed, you no longer can create 360 projects
+
+	- [Graph Editor] The execution order of network nodes is guaranteed in UMI3D browsers
+	- [Graph Editor] By double clicking on a link, you can display it as a line instead of a curve
+	- [Graph Editor] Add "Get Graph Instance" and "Execute Graph Instance" nodes to enable you get graphs instantiated on 3d objects and trigger their inputs/outputs
+	- [Graph Editor] Add a "Create line renderer" node
+	- [Graph Editor] Add "A Drawing interaction" node
+	- [Graph Editor] Lines created by a Create Drawing Interaction Node Can be delete by the Destroy Object Node.
+	- [Graph Editor] The display of events and variables has been improved; they can now be collapsed to minimize their size in the inspector.
+	- [Graph Editor] : "Create String Interaction" has new options : is private, multiline, number of line
+
+	- [Save & Load] New option for close project confirmation pop up to save and close
+	- [Save & Load] Change loader version to 0.5.0
+
+	- [Other] A addon projet template is provided with the Sketcher Installer
+	- [Other] A developer documentation is provided with the Sketcher Installer
+	- [Other] Save serialization has changed (but old save files are compatible)
+	- [Other] Sketcher version is now available in the settings popup and in the save file
+		- .dtm structure has changed
+		- texts entered in the component inputs are much better managed (particularly in terms of accents/special characters)
+	- [Other] .dtm files are associted to the application
+
+Fixes :
+
+	- [Addon] when an addon is removed, it is now correctly deleted (and removed from the .dtm if you save)
+
+	- [Asset Explorer] Fix resources displayed multiple times sometimes after importing an addon
+
+	- [Graph Editor] Fix some anchor linkings not working
+	- [Graph Editor] Fix Get Component node not working correctly
+	- [Graph Editor] Note nodes are always behind other nodes and moving them moves nodes which are totally within the node
+	- [Graph Editor] Fix edit graph button on graph component not working
+	- [Graph Editor] Fix some errors when graphs are deleted
+	- [Graph Editor] "DistanceNode" -> "Utility/Vector/Distance"
+
+	- [Import Addon Popup] Slight UI improvement
+
+	- [Inspector] Fix popup color field not displayed correctly
+
+	- [Viewport] Improve error handling when releasing a drag and drop triggers an issue
+	- [Viewport] Fix shadows not displayed correctly with the directional light
+
+	- [Server Settings] Fix proxy url not saved
+
+
+Intraverse SDK :
+
+	- [Addon] When building an addon, an "update save" option is available
+	- [Addon] Intraverse and umi3d versions are automatically added to addon description when they are built
+
+	- [AbstractGenericComponent][Added] A new class to simplify the creation of components (check developer documentation)
+	- [AbstractGenericComponent] The status of the UI foldout (whether it's folded or unfolded) is now saved.
+	- [AbstractUMI3DNodeController][Added] A new class to simplify the creation of nodes using UMI3D (check developer documentation)
+	- [AbstractViewportComponent][Added] To create component gizmo make a class inherited from AbstractComponentsGizmo named like your component + "ViewportGizmoDrawer" suffix (check developer documentation)
+	- [AbstractNodeController.GraphController.Logger][Added] You can log inside nodes with this.GraphController.Logger (check developer documentation)
+	- [InputFieldFactor.GetOptionsFilter][Added] Create a filter which can be used in graph anchors to limit a string anchor to certain values (check developer documentation)
+	- [PropertyOptionsAttribute][Added] Create a filter for GenericComponentProperty to limit a string properties to certain values (check developer documentation)
+	- [static List<GameObject> GraphEditorController.globalAssetsCreated][Added] is a list of gameobject created by the graph that can be destroyed by the Destroy Object Node and that will be destroyed on the graph reset.
+
+	- [ComponentViewportGizmoDrawer][Deprecated] Use Intraverse.Front.Component.AbstractComponentGizmo instead
+
+	- [Other] Unity VFX Graph package added to be able to use it in your asset bundles ! 
+Compatible with Loader 0.5.0 
+Compatible with UMI3D SDK 2.9.b.250130

@@ -1,0 +1,10 @@
+<b>Intraverse 2.9.11.240912.0912 -  <i>12/09/2024 09:12</i></b>
+ 
+Fixes 
+    - [Graph Editor] Sub graph nodes are now updated when their templates or instances are updated.
+    - [Graph Editor] Fix list remove at node : result type is now updated when a list input is linked
+
+Intraverse SDK
+    - [Other] MumbleAudioPlayer.OnAudioSample returns expected audio sample 
+Compatible with Loader 0.4.0 
+Compatible with UMI3D SDK 2.9.b.240826

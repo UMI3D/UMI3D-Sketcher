@@ -1,0 +1,19 @@
+<b>Intraverse 2.11.15.260212.1048 -  <i>12/02/2026 10:48</i></b>
+ 
+Features
+
+   - [FeedKnowledgeBaseWithSharepointFolderNode] Add results ouput anchor
+   - [Other] Update python lib
+
+Bug
+
+
+API
+
+
+Documentation
+
+
+ 
+Compatible with Loader 0.6.0 
+Compatible with UMI3D SDK 2.9.b.250526

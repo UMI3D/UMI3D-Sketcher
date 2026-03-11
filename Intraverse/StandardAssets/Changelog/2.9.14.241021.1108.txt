@@ -1,0 +1,6 @@
+<b>Intraverse 2.9.14.241021.1108 -  <i>23/10/2024 11:09</i></b>
+ 
+Fix :
+	- Fix empty loading from old saves 
+Compatible with Loader 0.4.1 
+Compatible with UMI3D SDK 2.9.b.240910

@@ -1,0 +1,6 @@
+<b>Intraverse 2.11.9.251125.1051 -  <i>25/11/2025 10:52</i></b>
+ 
+Fix :
+	- [Graph Editor] fix importing graph with subgraphs 
+Compatible with Loader 0.6.0 
+Compatible with UMI3D SDK 2.9.b.250526

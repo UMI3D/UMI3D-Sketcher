@@ -1,0 +1,39 @@
+.arrowRightBck {
+}
+
+.arrowRightBck VisualElement {
+    background-image: url('/Assets/Sprites/arrow-right.png');
+    margin-left: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.arrowDownBck {
+}
+
+.arrowDownBck VisualElement {
+    background-image: url('/Assets/Sprites/arrow-down.png');
+    width: 5px;
+    height: 7px;
+}
+
+.eyeBck {
+    background-image: url('/Assets/Sprites/Eye.png');
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.top {
+}
+
+#reorganizationBorderAsset 
+{
+
+}
+
+#reorganizationBorderAsset.element-drag-and-drop--hovered {
+    background-color: rgb(255, 170, 42);
+}
+
+#reorganizationBorder.element-drag-and-drop--hovered {
+    background-color: rgb(255, 170, 42);
+}

@@ -1,0 +1,76 @@
+.operation-maker-tab-btn {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    width: 200px;
+    height: 25px;
+}
+
+.operation-maker-light-grey-bck {
+    background-color: rgb(114, 114, 114);
+}
+
+.operation-maker-middle-grey-bck {
+    background-color: rgb(62, 62, 62);
+}
+
+.operation-maker-dark-grey-bck {
+    background-color: rgb(30, 30, 30);
+}
+
+.operation-maker-disabled-txt {
+    color: rgb(127, 127, 127);
+}
+
+.operation-maker-textfield {
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.operation-maker-textfield > #unity-text-input {
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    background-color: rgb(35, 35, 35);
+    color: rgb(255, 255, 255);
+    padding-left: 4px;
+    --unity-cursor-color: rgb(255, 255, 255);
+}
+
+.operation-maker-disable-textfield {
+}
+
+.operation-maker-disable-textfield > #unity-text-input {
+    background-color: rgb(114, 114, 114);
+}
+
+.white-inputs {
+}
+
+.white-inputs Label {
+    color: rgb(255, 255, 255);
+}
+
+.white-inputs #unity-text-input {
+    padding-left: 5px;
+    color: rgb(255, 255, 255);
+}

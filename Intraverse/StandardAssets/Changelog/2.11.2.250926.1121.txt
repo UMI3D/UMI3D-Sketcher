@@ -1,0 +1,25 @@
+<b>Intraverse 2.11.2.250926.1121 -  <i>26/09/2025 11:21</i></b>
+ 
+Fixes :
+    - [Graph Editor] When loading a save, check if types associated to graph entities are valid
+    - [Graph Editor] Fix graph loading
+    - [Graph Editor] Fix GraphEditorController.GetAllAvailableNodes in some cases
+    
+Features :
+    - [Graph Editor] Add GraphFunction, and related node : Start Graph Function, End Graph Function, Excute Graph Function and Execute External Graph Function.
+    - [Graph Editor] Change SubGraph node color to make it more legible
+    - [Graph Editor] Remote Graph : you can upload and execute remote graphs !
+    - [Graph Editor] When loading a save, check if types associated to graph entities are valid
+
+Documentation:
+    - Add a section to explain how to build the addon developer manual
+    - [Addon Developer Manual] Add an "How-to guides/Node/Services" section to describe all services available when you create a node
+
+Intraverse API :
+    - Remove ProcessEditor/XRStoriesViewer backend
+    - Add Microsoft Speech Services 1.42.0 to the sdk
+    - [Class][Modified] GraphEditorController and NodeController have a IServicesProvider.
+    - [Class][Added] Intraverse.Common.IMailSender is a new services interface available in the graph ServicesProvider for mail sending.
+    - [Class][Added] Intraverse.Common.IProxyConfiguration is a new services interface available in the graph ServicesProvider to access Intraverse proxy information 
+Compatible with Loader 0.6.0 
+Compatible with UMI3D SDK 2.9.b.250526

@@ -1,0 +1,27 @@
+# Glossary
+
+- **Addons:** Refers to external content (e.g., assets, components, nodes) that can be [loaded](../how-to-guides/assets/import-addons.md) into the Sketcher to extend its features.
+- **Asset:** Refers to any resource [imported](../how-to-guides/assets/import-3d-models.md) into the Sketcher. This can include sounds, 3D models, pictures, etc.
+- **Audio Room:** Refers to an audio channel. If audio chat [is enabled](../how-to-guides/environment/enable-audio-chat.md) in the environment, a default audio room is created for every user. However, new rooms can be created in graphs to establish private audio channels for instance.
+- **Basic Interactions:** Refers to a type of component that represents basic kinematic pairs (e.g., revolute joint, prismatic joint, screw joint, cylindrical joint, spherical joint, planar joint). See [here for more information](../how-to-guides/components/setup-basic-interaction.md).
+- **Basic Interactions Operation:** Refers to a basic interaction detected when the user manipulates an object. See [here for more information](../how-to-guides/components/setup-basic-interaction.md).
+- **Binding:** Refers to a link between two objects. For example, if an object is bound to another in position, rotation, and scale, it will follow every change made to that object. A binding can be used to temporarily attach one object to another (e.g., a tool in a user's hand).
+- **Components:** Refers to behaviors that can be added to any scene object. Most components have settings to customize their behavior.
+- **Event:** Refers to something that can be [raised and listened](../how-to-guides/graph-editor/create-and-listen-to-event.md) to by other entities (e.g., components, graphs, etc.).
+- **Function:** Refers to a portion of a graph that can be called from the graph itself or from another graph, with input and output parameters. [How to create and use functions.](../how-to-guides/graph-editor/create-and-use-functions.md)
+- **Gate:** Refers to a link to another 3D environment. It is an interaction that teleports users from their current environment to another. Gates can be created using a [Gate Component](../how-to-guides/components/gate-component.md).
+- **Graph:** Refers to a behavior programmed by the user using a nodal graphical tool. [How to create a graph](../how-to-guides/graph-editor/create-graph.md).
+- **Graph (Remote):** Refers to a graph that is executed on the cloud. [How to create and use a remote graph](../how-to-guides/graph-editor/create-and-use-remote-graph.md).
+- **Graph (Instance):** Refers to a graph instantiated on a scene object. Graphs that are dragged and dropped onto scene objects are instantiated when the server starts.
+- **Graph (Subgraph):** Refers to a graph instantiated within another graph. [How to create and use a subgraphs](../how-to-guides/graph-editor/create-and-use-subgraphs.md).
+- **Interaction:** Refers to an interaction available to users who enter the environment. [How to create interactions](../how-to-guides/graph-editor/create-interaction.md).
+- **Log:** Refers to a message displayed in the console. [How to log graph values](../how-to-guides/graph-editor/log-and-inspect-graph-values.md)
+- **Navmesh:** Refers to a surface on which a user can move around. See [object properties](../reference/object-properties.md).
+- **Material:** Controls the appearance of 3D objects (e.g., color, texture, and how light interacts with them). [How to modify a material](../how-to-guides/graph-editor/create-and-modify-materials.md).
+- **Material (PBR):** Refers to materials based on physical laws.
+- **Pose:** Refers to a user's avatar pose. Poses can define a full avatar position or only a part of its position (e.g., a hand pose).
+- **Skybox:** Refers to a specific kind of texture that can be displayed on a sphere to simulate a sky. See [environment properties](../reference/environment-properties.md).
+- **Tool:** Refers to a list of interactions available without targeting a specific object. Tools can be projected to a user to make the interactions available to them or unprojected to remove them. [How to create and project tools](../how-to-guides/graph-editor/create-and-project-tools.md).
+- **Traversable:** Refers to a 3D object that can be traversed by a user. Warning: VR users can traverse non-traversable objects. See [object properties](../reference/object-properties.md).
+- **User Action:** TODO.
+- **User Navigation:** Refers to how users navigate when they enter the 3D environment. By default, they have a first-person controller, but this can be customized. See [environment properties](../reference/environment-properties.md).

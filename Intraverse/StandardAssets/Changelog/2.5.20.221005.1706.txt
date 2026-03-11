@@ -1,0 +1,4 @@
+<b>Intraverse 2.5.20.221005.1706 -  <i>05/10/2022 17:06</i></b>
+ 
+Fix : basic interactions infinite movements 
+Compatible with UMI3D SDK 2.5.b.221005

@@ -1,0 +1,69 @@
+<b>Intraverse 2.11.14.260211.1122 -  <i>11/02/2026 11:23</i></b>
+ 
+Features
+
+   - [Graph Editor] Add a 'Get file information' node to retrieve name, media type and size information.
+   - [Graph Editor] Run python node now handle typing.List, bytes and bytearray inputs and outputs.
+   - [Graph Editor] Add File variable type.
+   - [Graph Editor] Add Files related nodes.
+   - [SearchKnowledgeBaseNode] Add a force wait anchor, for waiting during async action calls. Typically used for RAG.
+   - [Nodes] Add nodes for mantis ticketing
+   - [AgentLib] Update the Agent Library
+   - [Asset Explorer] Option to update imported 3D assets
+   - [TwinPlayer] Define IUserService
+   - [TwinPlayer] Implement IUserService
+   - [Graph Editor] Add a "Utility/Try Cast" node
+   - [Graph Editor] Add Python runner service
+   - [Graph Editor] The graphs are now displayed in alphabetical order.
+   - [Graph Editor] Add Read file Nodes
+   - [Graph Editor] Add Custom Python Node.
+
+Bug
+
+   - [FeedKnowledgeBaseWithSharepointFolderName] Fixed wrongly name parameter
+   - [UploadApiService] Refuse 0 refresh period
+   - [OnUserChatWithAgentNode/OnAgentTalkNode] Fix issues with files attached anchors that sent arrays of files instead of lists, making them uncastable and thus null.
+   - [Viewport] Fix 3d model loading
+   - [Graph Editor] fix remove graph option no longer available when creating a graph
+   - [AIGPTRequestNode] Set default model to "gpt-4o" instead of "GPT_3_5"
+   - [SearchKnowledgeBaseNode] Set default threshold to 0.75 instead of 0
+   - [Graph Editor] Set material continues even if the 3d object is null (and warns you with a log)
+   - [Graph Editor] Get Graph Instance can get parent graph' s type
+
+API
+
+   - [Service][Modified] IMetadataService has a string Url field.
+   - [AgentLib] Updated agent lib. Now uses IConversationFile instead of raw ConversationFile using a byte array, so we can spare some memory usage
+   - [Node][Added] Add FeedKnowledgeBaseWithSharePointFolder node
+   - [Dependency] Add OVR LipSync for experimental purposes
+   - [Class][Modified] Add ActionTask in AgentAction to handle action awaiting and string result.
+   - [Class][Modified] Add ExcludeFromCoverage to List Debug Node in UNITY_REFERENCES directives.
+   - [Class][Modified] Add KB documentation generation and method enhancements in GraphEditorDocumentationGenerator.
+   - [Class][Modified] Fix compatibility checks for anchor types and arrays in ElementLinker and ListLinker
+   - [Class][Modified] Output type is properly set in ListGetElementAtNode
+   - [Method][Added] Option to update imported 3D assets
+   - [Graph Editor] It's possible to register views from graph dlls
+   - [Graph Editor] Refacto to be able to register graph view withourt static method
+   - [AbstractNodeController.NotifyViewSetEntity][Added] helper method added
+   - [NodeUpdater][Addded] Add a class to convert and updates nodes
+   - [Class/Method][Added/Modified] Run python node work with python runner service
+   - [RemoteKnowledgeBaseService][Modified] Ignore  optional results vectors on search by similarity requests
+   - [Intraverse.GraphEditor.AI.RAG][Modified] Add nodefilter attibute to KB nodes
+   - [Class][Added] Add Read file Nodes
+   - [GraphEditor.AI] Added RAG nodes, that replaces nodes from the NPC addon
+   - [IMetaDataService] Added double version for llm request with double instead of float
+
+Documentation
+
+
+None
+
+ None  - [UploadAPIService] Add an API key header [Merged PR 7035: chore: add an api key to upload api calls]
+ [Feature|Bug_fix]  - [Graph Editor] Run Python node : Improve method only detection. Some script were not displaying inputs and outputs anchor. [Merged PR 7025: Python node a fix and a feature]
+ [Feature|Bug_fix]  - [Graph Editor] Run Python node : add portail library. [Merged PR 7025: Python node a fix and a feature]
+ [Feature|Bug_fix]  - [Graph Editor] Run Python node : Some parameters are filled automaticaly and not displayed as anchors. [Merged PR 7025: Python node a fix and a feature]
+ None  - [Graph Editor] Add agent nodes to the graph editor core [Merged PR 6637: Add agent nodes to the graph editor core]
+
+ 
+Compatible with Loader 0.6.0 
+Compatible with UMI3D SDK 2.9.b.250526

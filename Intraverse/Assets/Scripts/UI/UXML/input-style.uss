@@ -1,0 +1,170 @@
+.tool-textfield {
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.tool-textfield > #unity-text-input {
+}
+
+.tool-label {
+    width: 60px;
+    color: rgb(196, 196, 196);
+}
+
+.tool-input-label {
+}
+
+.tool-input-label Label {
+    min-width: 60px;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    color: rgb(137, 137, 137);
+}
+
+.tool-foldout {
+    margin-left: 15px;
+}
+
+.tool-foldout > #unity-content {
+    margin-left: 10px;
+}
+
+.long-toggle {
+    width: 300px;
+}
+
+.long-toggle > Label {
+    min-width: 112px;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.tool-dropdown {
+}
+
+.tool-dropdown #customDropdownLabel {
+    width: 60px;
+    color: rgb(196, 196, 196);
+}
+
+.custom-toggle {
+}
+
+.custom-toggle:checked .unity-toggle__checkmark {
+    background-color: rgb(35, 35, 35);
+    background-image: url('project://database/Assets/Sprites/Console/tick.png?fileID=21300000&guid=6300cb40f03edd54eaacb2c167ecba5d&type=3#tick');
+}
+
+.custom-toggle .unity-toggle__checkmark {
+    background-color: rgb(35, 35, 35);
+    background-image: none;
+}
+
+.custom-arrow-foldout {
+}
+
+.custom-arrow-foldout > .unity-toggle > .unity-toggle__input > #unity-checkmark {
+    background-image: url('project://database/Assets/Sprites/arrow-right-white.png?fileID=21300000&guid=606e077a6af352e4ba37dafb6a8a5146&type=3#arrow-right-white');
+    width: 4px;
+    height: 8px;
+    margin-top: 8px;
+    -unity-background-scale-mode: scale-and-crop;
+    margin-right: 18px;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+}
+
+.custom-arrow-foldout > .unity-toggle:checked > .unity-toggle__input > #unity-checkmark {
+    background-image: url('project://database/Assets/Sprites/arrow-down-white.png?fileID=21300000&guid=c883735379ea54d4b89111632fd57439&type=3#arrow-down-white');
+    height: 4px;
+    -unity-background-scale-mode: scale-to-fit;
+    margin-top: 8px;
+    margin-right: 15px;
+    width: 8px;
+}
+
+.hueSlider {
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.hueSlider #unity-tracker {
+    display: none;
+}
+
+.hueSlider #unity-dragger-border {
+    display: none;
+}
+
+.hueSlider #unity-dragger {
+    width: 30px;
+    height: 3px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    background-color: rgb(255, 255, 255);
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+}
+
+.white-label {
+}
+
+.white-label Label {
+    color: white;
+}
+
+.paste-icon-off {
+    background-image: url('project://database/Assets/Sprites/PopUp/IconPasteOFF.png?fileID=21300000&guid=35e43599910ef7b478c9a33783faf8b7&type=3#IconPasteOFF');
+}
+
+.paste-icon-on {
+    background-image: url('project://database/Assets/Sprites/PopUp/IconPasteON.png?fileID=21300000&guid=0993cab517c4ab048be45394776eafd2&type=3#IconPasteON');
+}
+
+.unity-base-dropdown__item {
+    font-size : 10px;
+}
+
+
+.unity-base-dropdown__item > .unity-base-dropdown__checkmark {
+    display: none;
+}
+
+.unity-base-dropdown__item:checked {
+}
+
+.unity-base-dropdown__item:checked > .unity-base-dropdown__checkmark {
+    display: flex;
+}
+
+.unity-base-dropdown__checkmark{
+    min-width: 8px;
+    min-height: 8px;
+}

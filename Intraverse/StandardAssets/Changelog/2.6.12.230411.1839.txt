@@ -1,0 +1,4 @@
+<b>Intraverse 2.6.12.230411.1839 -  <i>11/04/2023 17:17</i></b>
+ 
+ 
+Compatible with UMI3D SDK 2.6.p.280323

@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Scripts/UI/UXML/UI_MainMenu.uss?fileID=7433441132597879392&amp;guid=b0d718152ba158547be0b0bfda3c6b3f&amp;type=3#UI_MainMenu" />
+    <ui:VisualElement name="table-entry" class="table-entry">
+        <ui:VisualElement name="table-block" style="width: 50%; flex-grow: 1; height: auto; flex-direction: row; justify-content: flex-start;">
+            <ui:VisualElement style="flex-direction: row; width: 50%;">
+                <ui:VisualElement style="flex-direction: row; width: 50%;">
+                    <ui:VisualElement name="table-file-icon-project" class="table-file-icon-scenario" style="background-image: url(&apos;project://database/Assets/Sprites/Factory/IconProject.png?fileID=21300000&amp;guid=e369e367ca820524989f386d2dd422f7&amp;type=3#IconProject&apos;); width: 26px; height: 32px;" />
+                    <ui:VisualElement name="table-file-icon-scenario" class="table-file-icon-project" style="background-image: url(&apos;project://database/Assets/Sprites/surface1.png?fileID=21300000&amp;guid=413cdd729ff121b41b73d9f656e5f362&amp;type=3#surface1&apos;); -unity-background-scale-mode: stretch-to-fill; width: 26px; height: 32px;" />
+                    <ui:VisualElement name="table-file-name" style="justify-content: center;">
+                        <ui:Label text="DTM File Name" name="table-name" class="h4" style="font-size: 16px;" />
+                        <ui:Label text="File Information" name="table-information" class="h5" style="font-size: 13px; display: flex;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label text="Not exported to factory" name="notExportedToFactory" style="-unity-text-align: middle-center; color: rgb(255, 174, 3); margin-right: 5px; overflow: hidden; display: flex; -unity-font-style: bold; font-size: 12px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="table-block" style="justify-content: flex-start; width: 50%; flex-grow: 1; height: auto; flex-direction: row;">
+                <ui:Label text=" 00/00/00  00:00" name="table-file-date" class="table-file-date h5" style="flex-grow: 1; font-size: 13px; width: 50%;" />
+                <ui:Label text=" 00/00/00  00:00" name="table-file-date2" class="table-file-date h5" style="flex-grow: 1; font-size: 13px; width: 50%; flex-direction: row-reverse; align-items: center;">
+                    <ui:Button name="importButton" style="width: 20px; height: 20px; margin-left: 0; margin-right: 6px; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-left-color: rgba(255, 255, 255, 0); border-right-color: rgba(255, 255, 255, 0); border-top-color: rgba(255, 255, 255, 0); border-bottom-color: rgba(255, 255, 255, 0); background-color: rgba(255, 0, 0, 0); background-image: url(&apos;project://database/Assets/Sprites/Factory/IconBtnImport.png?fileID=2800000&amp;guid=9072e887bcc814640a193c116884e5d9&amp;type=3#IconBtnImport&apos;); display: flex;" />
+                    <ui:Button name="revertButton" style="width: 20px; height: 20px; margin-left: 0; margin-right: 6px; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-left-color: rgba(255, 255, 255, 0); border-right-color: rgba(255, 255, 255, 0); border-top-color: rgba(255, 255, 255, 0); border-bottom-color: rgba(255, 255, 255, 0); background-color: rgba(255, 0, 0, 0); background-image: url(&apos;project://database/Assets/Sprites/Factory/Revert.png?fileID=2800000&amp;guid=ee0855c1cfb8bb14cac60bee87989bf4&amp;type=3#Revert&apos;); display: flex;" />
+                    <ui:Button name="deleteButton" style="width: 20px; height: 20px; margin-left: 0; margin-right: 6px; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-left-color: rgba(255, 255, 255, 0); border-right-color: rgba(255, 255, 255, 0); border-top-color: rgba(255, 255, 255, 0); border-bottom-color: rgba(255, 255, 255, 0); background-color: rgba(255, 0, 0, 0); background-image: none; align-items: center; justify-content: center; display: flex;">
+                        <ui:VisualElement style="background-image: url(&apos;project://database/Assets/Sprites/Bin.png?fileID=21300000&amp;guid=3e63d7f4bf0fa8a4f8567e06ed6d2379&amp;type=3#Bin&apos;); width: 15px; height: 26px;" />
+                    </ui:Button>
+                </ui:Label>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="template-entry" style="flex-wrap: nowrap; justify-content: flex-start; align-items: center;">
+        <Style src="factoryTableEntry.uss" />
+        <ui:Button name="Button" class="imageEntry" style="width: 176px; height: 99px; background-image: url(&apos;/Assets/Sprites/Factory/empty_scene.png&apos;);" />
+        <ui:Label text="Empty" />
+    </ui:VisualElement>
+</ui:UXML>

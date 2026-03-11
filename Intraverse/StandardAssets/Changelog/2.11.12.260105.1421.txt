@@ -1,0 +1,16 @@
+<b>Intraverse 2.11.12.260105.1421 -  <i>05/01/2026 14:21</i></b>
+ 
+Features :
+- [Graph Editor] AIGPTRequestNode : Set default model to "gpt-4o" instead of "GPT_3_5"
+- [Graph Editor] SearchKnowledgeBaseNode : Set default threshold to 0.75 instead of 0
+- [Graph Editor] Add nodes for mantis ticketing
+- [Graph Editor] Add agent nodes to the graph editor core
+
+- [Asset Explorer] Option to update imported 3D assets
+
+Intraverse SDK
+- [Graph Editor] Refacto to be able to register graph view without static method
+- [AbstractNodeController.NotifyViewSetEntity][Added] helper method added
+- [AgentLib] Update the Agent Library 
+Compatible with Loader 0.6.0 
+Compatible with UMI3D SDK 2.9.b.250526

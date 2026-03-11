@@ -1,0 +1,4 @@
+<b>Intraverse 2.7.21.231012.1542 -  <i>12/10/2023 15:42</i></b>
+ 
+Update UMI3D sdk 
+Compatible with UMI3D SDK 2.7.b.231004

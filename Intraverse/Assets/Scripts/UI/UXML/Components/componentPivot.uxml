@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:Template name="customVector3Field" path="CustomElements/customVector3Field" />
+    <ui:Template name="customVector2Field" path="CustomElements/customVector2Field" />
+    <ui:Foldout text="Pivot Component" class="white-foldout inspectorSpaceWithVector3">
+        <Style path="Style/UI_DTM" />
+        <ui:VisualElement name="properties">
+            <ui:Instance template="customVector3Field" name="axeInput" />
+            <ui:Instance template="customVector2Field" name="rotationCenterInput" />
+            <ui:Foldout text="Angle" class="componentFoldout white-foldout">
+                <ui:VisualElement name="properties">
+                    <ui:TextField picking-mode="Ignore" label="Magnitude" value="0" text="0" name="angleMagnitudeInput" class="textFieldFloat customInput" style="margin-bottom: 2px;" />
+                    <ui:TextField picking-mode="Ignore" label="Delta" value="0" text="0" name="angleOffsetInput" class="textFieldFloat customInput" style="margin-bottom: 2px;" />
+                    <ui:Toggle label="Clockwise" name="clockwiseInput" value="true" class="toggle-on" />
+                </ui:VisualElement>
+            </ui:Foldout>
+            <ui:VisualElement name="initialPositionInput">
+                <ui:Slider picking-mode="Ignore" label=" Initial State" value="0" high-value="1" name="custom-slider-slider" class="customSlider" style="margin-left: 0; margin-right: 0;">
+                    <ui:TextField picking-mode="Ignore" value="0" text="0" name="custom-slider-textfield" class="textFieldSlider" style="width: 35px; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0;" />
+                </ui:Slider>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement style="height: 21px;">
+            <ui:Button name="remove" style="background-image: url(&apos;/Assets/Sprites/Bin.png&apos;); -unity-background-scale-mode: scale-to-fit; width: 19px; border-left-color: rgba(93, 93, 93, 0); border-right-color: rgba(93, 93, 93, 0); border-top-color: rgba(93, 93, 93, 0); border-bottom-color: rgba(93, 93, 93, 0); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; background-color: rgba(76, 76, 76, 0); right: 0; position: absolute; top: 5px; bottom: 0; height: 19px;" />
+        </ui:VisualElement>
+    </ui:Foldout>
+</ui:UXML>

@@ -1,0 +1,12 @@
+<b>Intraverse 2.11.6.251106.0859 -  <i>06/11/2025 09:03</i></b>
+ 
+Fixes :
+    - [Graph Editor] Fix event importing when importing a graph
+
+API
+
+   - [IGraphEditor.ImportGraph][Modfied] Returns the id of the new graph created from the imported graph
+   - [UMI3D] Update sdk to fix UMI3D Interactable inspector
+   - [Agent lib] Update 
+Compatible with Loader 0.6.0 
+Compatible with UMI3D SDK 2.9.b.250526

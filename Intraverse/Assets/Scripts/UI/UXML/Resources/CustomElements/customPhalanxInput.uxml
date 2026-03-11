@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+	<ui:Template name="customVector3Field" path="CustomElements/customVector3Field" />
+	<ui:VisualElement name="customPhalanxInput" class="customPhalanxInput" style="flex-direction: row; padding-bottom: 2px; align-items: center;">
+		<ui:Instance template="customVector3Field" name="phalanxRotation" style="margin-left: 10px;"/>
+	</ui:VisualElement>
+</ui:UXML>

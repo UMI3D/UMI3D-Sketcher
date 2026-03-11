@@ -1,0 +1,24 @@
+<b>Intraverse 2.10.2.250324.1556 -  <i>24/03/2025 15:57</i></b>
+ 
+Known issues :
+	- [Graph Editor] Poor performance when a scenario has a lot of subgraphs
+
+Fixes :
+	- [Graph Editor] "Send Mail" node has new inputs : emails and logins
+	- [Graph Editor] Fix regression on list nodes
+	- [Graph Editor] Fix "Execute Graph Instance" node errors a projet closes
+	- [Graph Editor] When a graph was imported its events were not correctly imported
+	- [Graph Editor] Fix "Is User Talking" event displayed twice
+	- [Graph Editor] "Set Scale" node was modifying the rotation instead of the scale...
+	- [Graph Editor] "Execute Graph Instance" node was not working correctly
+
+Intraverse SDK:
+	- [Addon] : build settings are no longer serialized by the scriptable object
+
+	- [DTMWorldController.SendMail][Deprecated] Use SendMailAsync instead
+	- [DTMWorldController.SendMailAsync][Modfied] Mails can be send to email addresses or to users
+	- [DTMWorldController.GetUserTokenAsync][Modfied] Fix UserToken field name
+
+	- Update UMI3D SDK 
+Compatible with Loader 0.5.0 
+Compatible with UMI3D SDK 2.9.b.250311

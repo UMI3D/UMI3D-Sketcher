@@ -1,0 +1,39 @@
+<b>Intraverse 2.9.13.241003.1356 -  <i>03/10/2024 14:39</i></b>
+ 
+Loader version changed to 0.4.1
+
+Sketcher modifications
+
+[Assets Panel] Remove old components : Material, Pivot (old), Pose Selector Legacy, Repair Ventouse, Rotate Single, Design Review, Design Review Item, UMI3D Anchor and "Create PBR Material" option in contextual menu (use graph editor to create materials)
+[Log] Umi3d launch log now use the actual ip
+[Libraries] Fix null ref when importing an old save import.
+[Libraries] Fix libraries error on closing a project.
+[Graph Editor] Event with parameters weren't saved
+[Graph Editor] Add microphone request nodes.
+[Graph Editor] Add User Action nodes.
+[Graph Editor] Add Enable Component to enable/disable components
+[Graph Editor] Add Distance node
+[Graph Editor] fix split node not loaded correctly, links were not recreated correctly
+[Graph Editor] Sync user when no user is provided
+[Graph Editor] Snap when creating link was not working correctly (unexpected snap)
+[Graph Editor] Variables are now displayed in tab.
+[Graph Editor] Events are now displayed in the same inspector than variables.
+[Graph Editor] Create Event Node are removed. When importing a save containing Create event nodes, those are converted to new event.
+[Other] Expiration date is compared with utc
+[Other] Add helpers to convert old saves with processess
+[Other] MumbleTester check if callbacks are null
+[Other] prevent unwanted save restore
+[Other] Remove old avatar sitting component
+[Other] fix when a save which uses portal mumble is loaded by user is not logged in
+[Other] SearchDropdownField : no relevant error message displayed fix
+
+Sketcher API modifications
+
+[SDK][Modified] Update UMI3D SDK.
+[Intraverse Event][Update] The constructor of the Intraverse Event changed.
+
+Save update
+
+[Event] 'Create event node' is deprecated. The converter will create an event an set value in linked node. Error logs about missing link are generated. 
+Compatible with Loader 0.4.1 
+Compatible with UMI3D SDK 2.9.b.240910

@@ -1,0 +1,6 @@
+<b>Intraverse 2.11.10.251126.1514 -  <i>26/11/2025 15:15</i></b>
+ 
+[Graph Editor] Fix subgraph import
+[Graph Editor] For graph A to be added to graph B of another type as a subgraph, type B must support at least all the nodes supported by type A. 
+Compatible with Loader 0.6.0 
+Compatible with UMI3D SDK 2.9.b.250526

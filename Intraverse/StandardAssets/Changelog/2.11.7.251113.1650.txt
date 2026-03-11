@@ -1,0 +1,20 @@
+<b>Intraverse 2.11.7.251113.1650 -  <i>13/11/2025 16:51</i></b>
+ 
+Features
+   - [Graph Editor] Remote graph becomes a core node
+
+Fixes :
+   - [Graph Editor] Synchronous functions are now triggered synchronously (previously, there was a delay of one frame)
+   - [Graph Anchor] StartFunction node : its was impossible to link its outputs to other anchors when the associated function was updated and the node already created	
+
+Intraverse API
+   - Virtual Agent Lib updated
+   - [Graph Editor] IRemoteGraphRunner service added
+
+
+
+
+
+ 
+Compatible with Loader 0.6.0 
+Compatible with UMI3D SDK 2.9.b.250526

@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Scripts/UI/UXML/ImportAssetsPanel/dropAssetEntry.uss?fileID=7433441132597879392&amp;guid=4f1773c96ff99614fbfb99e7335a87eb&amp;type=3#dropAssetEntry" />
+    <Style src="project://database/Assets/Scripts/UI/Inspector/InspectorField/inspector-field-style.uss?fileID=7433441132597879392&amp;guid=ca80918453e77bb48980edfe8dcbdb79&amp;type=3#inspector-field-style" />
+    <ui:VisualElement name="dropAssetEntry" style="justify-content: center; padding-left: 13px;">
+        <ui:VisualElement name="foldout" style="flex-direction: row; justify-content: flex-start; height: 26px;">
+            <ui:VisualElement style="flex-direction: row; flex-grow: 1; align-items: center; overflow: hidden; border-right-width: 1px; border-right-color: rgb(85, 85, 85); margin-right: 10px;">
+                <ui:Toggle name="importAssetToggle" class="commentPriorityActive" />
+                <ui:Button name="exploreToggle" style="border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; width: 14px; height: 14px; margin-left: 0; margin-top: 0; margin-bottom: 0; margin-right: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; background-color: rgba(0, 0, 0, 0);">
+                    <ui:VisualElement name="icon" style="width: 7px; height: 7px; margin-left: auto; margin-right: auto; margin-top: auto; margin-bottom: auto;" />
+                </ui:Button>
+                <ui:Label text="Label" name="itemName" style="-unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(142, 142, 142); margin-left: 10px; overflow: hidden;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="formatInputContainer" style="width: 160px; align-items: center; justify-content: center; min-width: 160px; border-right-width: 1px; border-left-color: rgb(85, 85, 85); border-right-color: rgb(85, 85, 85); border-top-color: rgb(85, 85, 85); border-bottom-color: rgb(85, 85, 85); padding-left: 4px; padding-right: 4px;">
+Z               <DigitalTwinMaker.Inspector.InspectorDropdownStringField name="formatInput" style="width: 95%;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="width: 140px; align-items: center; flex-direction: column; justify-content: center; min-width: 140px;">
+                <DigitalTwinMaker.Inspector.InspectorToggleRoundedField name="importAsProductToggle" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="foldoutContent" style="display: none; flex-grow: 1; width: auto;" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,13 @@
+<b>Intraverse 2.10.6.250612.1106 -  <i>12/06/2025 11:06</i></b>
+ 
+Features :
+	- [Inspector] Scene parameters has a new component navigation settings.
+	
+	- [Graph Editor] : added "Utility/Get Date" node. Made by Simon Foucher.
+
+Fixes :
+	- [Inspector] Fix some Components undo redo.
+
+	- [Graph Editor] Fix global variables not correctly initialized when a save was loaded 
+Compatible with Loader 0.5.0 
+Compatible with UMI3D SDK 2.9.b.250526

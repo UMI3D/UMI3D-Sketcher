@@ -1,0 +1,164 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="customAssetInputNode" src="project://database/Assets/Scripts/UI/UXML/Resources/CustomElements/customAssetInputNode.uxml?fileID=9197481963319205126&amp;guid=b5ee6a603c853604cbb7c4d1d458eb37&amp;type=3#customAssetInputNode" />
+    <Style src="project://database/Assets/Scripts/GraphEditor/UXML/graph-editor-color.uss?fileID=7433441132597879392&amp;guid=09797cd7b10d571448d3bdad6234dd7b&amp;type=3#graph-editor-color" />
+    <Style src="project://database/Assets/Scripts/GraphEditor/UXML/graph-editor-style.uss?fileID=7433441132597879392&amp;guid=b935b96b274db8e4faf52abc6eba07b9&amp;type=3#graph-editor-style" />
+    <Style src="project://database/Assets/Scripts/GraphEditor/UXML/graph-node-style.uss?fileID=7433441132597879392&amp;guid=7e652ebde5f786645aa975827335061f&amp;type=3#graph-node-style" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/Server/server-tool-element-style.uss?fileID=7433441132597879392&amp;guid=b99c78049d65a7b43b63e72a19bbbb0c&amp;type=3#server-tool-element-style" />
+    <ui:VisualElement name="graph-editor-window" style="flex-direction: row; flex-grow: 1; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;);">
+        <ui:VisualElement name="left-side-container" class="graph-inspector" style="height: 100%; width: 268px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); min-width: 235px;">
+            <ui:VisualElement name="tool-tab-header" class="top-bar" style="height: 40px; justify-content: center; align-items: center; flex-direction: row;">
+                <ui:Label text="Graph Editor" display-tooltip-when-elided="true" name="window-name" style="color: rgb(255, 255, 255); -unity-font-style: bold; width: 94px; padding-left: 10px; padding-right: 10px; white-space: normal; -unity-text-align: middle-center;" />
+                <ui:VisualElement name="tool-tab-header-button" style="flex-grow: 1; height: 100%; align-items: center; justify-content: flex-start; flex-direction: row;">
+                    <ui:Button display-tooltip-when-elided="true" name="process-undo-btn" class="disable-undo" style="width: 34px; height: 34px; margin-right: 30px; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; align-items: center; justify-content: center;">
+                        <ui:VisualElement style="width: 25px; height: 25px;">
+                            <ui:Label display-tooltip-when-elided="true" name="count-undo" style="-unity-text-align: lower-left; width: 100%; height: 100%; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; font-size: 7px; color: rgb(255, 170, 42);" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                    <ui:Button display-tooltip-when-elided="true" name="process-redo-btn" class="disable-redo" style="width: 34px; height: 34px; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; align-items: center; justify-content: center;">
+                        <ui:VisualElement style="width: 25px; height: 25px;">
+                            <ui:Label display-tooltip-when-elided="true" name="count-redo" style="-unity-text-align: lower-right; width: 100%; height: 100%; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; font-size: 7px; color: rgb(255, 170, 42);" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="toolbox-container" style="flex-grow: 1; justify-content: flex-start; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0);">
+                <ui:VisualElement name="left-inspector" class="little-section-left-inspector-opened" style="display: flex; flex-direction: row; flex-wrap: nowrap; flex-shrink: 0; flex-grow: 0; height: 100%;">
+                    <ui:VisualElement name="inspector-side-header" class="header-inspector-vertical">
+                        <ui:VisualElement style="height: 100%; width: 1px; min-width: 1px; background-color: rgb(178, 178, 178); display: flex; position: absolute; right: 0; border-top-left-radius: 1px;" />
+                        <ui:VisualElement class="header-inspector" style="flex-direction: row; height: 23px; width: 0; visibility: hidden;" />
+                        <ui:Button text="&#10;" display-tooltip-when-elided="true" name="debug-tab-header" class="tab-header-vertical" style="display: none;">
+                            <ui:Label tabindex="-1" text="Label" parse-escape-sequences="true" display-tooltip-when-elided="true" class="subLabel" style="height: 34px;" />
+                        </ui:Button>
+                        <ui:Button text="&#10;" display-tooltip-when-elided="true" name="debug-tab-header-selected" class="tab-header-vertical tab-header-vertical--selected" style="display: none;">
+                            <ui:Label tabindex="-1" text="Label" parse-escape-sequences="true" display-tooltip-when-elided="true" class="subLabel" style="height: 34px;" />
+                        </ui:Button>
+                    </ui:VisualElement>
+                    <ui:VisualElement style="flex-grow: 1; height: 100%;">
+                        <ui:VisualElement name="tab-content-header" class="header-inspector" style="padding-left: 10px; padding-right: 10px; padding-top: 0; padding-bottom: 0; flex-direction: row; justify-content: space-between; border-bottom-width: 0;">
+                            <ui:Label text="Project Variable" display-tooltip-when-elided="true" name="Label" style="color: rgb(255, 255, 255); -unity-font-style: normal; -unity-text-align: middle-left;" />
+                            <ui:Button text="Add variable" display-tooltip-when-elided="true" name="variable-toolbox__add-btn" class="default-button" style="height: 18px; font-size: 12px; margin-left: 0; margin-right: 2px; margin-top: 0; margin-bottom: 0;" />
+                        </ui:VisualElement>
+                        <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" name="tab-content-container" show-horizontal-scroller="false" show-vertical-scroller="true" vertical-scroller-visibility="AlwaysVisible" class="default-scroll-view" style="flex-grow: 1; flex-shrink: 1;">
+                            <ui:VisualElement class="graph-variable" style="flex-grow: 1; display: flex;">
+                                <ui:VisualElement class="graph-variable__list-container" style="flex-grow: 0;">
+                                    <ui:VisualElement class="graph-variable__list-container_add" />
+                                    <ui:VisualElement style="flex-grow: 0;">
+                                        <ui:VisualElement style="flex-grow: 0; height: 50px; flex-shrink: 0;" />
+                                        <ui:VisualElement style="flex-grow: 0; height: 50px; flex-shrink: 0;" />
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:ScrollView>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="left-side-resize-border-container" style="height: 100%; width: 2px; min-width: 2px; background-color: rgb(33, 33, 33); padding-top: 40px;">
+            <ui:VisualElement name="left-side-resize-border" style="height: 100%; width: 2px; min-width: 2px; background-color: rgb(0, 0, 0); display: flex; cursor: url(&apos;project://database/Assets/Sprites/resizeArrowHorizontal.png?fileID=2800000&amp;guid=37c2bc8eb32131c4cb51df0e7d6c657d&amp;type=3#resizeArrowHorizontal&apos;);" />
+        </ui:VisualElement>
+        <ui:VisualElement name="main-container" style="flex-grow: 1;">
+            <ui:VisualElement name="viewport-tab" class="top-bar" style="height: 40px; width: 100%; justify-content: flex-start; flex-direction: row; align-items: center;">
+                <ui:VisualElement name="tab-container" style="flex-grow: 1; height: 100%; flex-direction: row; align-items: flex-end;">
+                    <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" name="viewport-tab-items" mode="Horizontal" class="scroll-view-tab" style="height: 100%;" />
+                    <ui:Button text="+" display-tooltip-when-elided="true" name="add-new-graph-btn" style="height: 30px; width: 50px; margin-bottom: 0; border-top-left-radius: 5px; border-bottom-left-radius: 0; border-top-right-radius: 5px; border-bottom-right-radius: 0; border-bottom-width: 0; border-top-width: 1px; border-left-width: 1px; border-right-width: 1px; background-color: rgb(29, 29, 29); font-size: 20px; color: rgb(178, 178, 178); border-left-color: rgb(178, 178, 178); border-right-color: rgb(178, 178, 178); border-top-color: rgb(178, 178, 178); border-bottom-color: rgb(178, 178, 178);" />
+                </ui:VisualElement>
+                <ui:VisualElement name="end-toolbar-container" style="height: 100%; justify-content: flex-start; flex-direction: row; align-items: center;">
+                    <ui:Button display-tooltip-when-elided="true" name="close-graph-editor-btn" style="width: 34px; height: 34px; margin-left: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px; border-top-left-radius: 3px; border-bottom-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; background-color: rgb(70, 70, 70); margin-right: 30px; align-items: center; justify-content: center; border-left-color: rgb(103, 103, 103); border-right-color: rgb(103, 103, 103); border-top-color: rgb(103, 103, 103); border-bottom-color: rgb(103, 103, 103);">
+                        <ui:VisualElement style="background-image: url(&apos;project://database/Assets/Sprites/icone_graph.png?fileID=21300000&amp;guid=cdf5e6455fdb1e942b5a9fa5cc9a27c9&amp;type=3#icone_graph&apos;); width: 35px; height: 35px; -unity-background-scale-mode: stretch-to-fill;" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <DigitalTwinMaker.UI.ServerToolElement name="server-tools-graph" style="margin-right: 2px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="main-sub-container" style="flex-grow: 1; flex-direction: row;">
+                <ui:VisualElement name="VisualElement" style="flex-grow: 1;">
+                    <ui:VisualElement name="viewport-tool-tab" class="header-inspector" style="justify-content: flex-start; flex-direction: row; align-items: center;">
+                        <ui:VisualElement style="flex-grow: 1; flex-direction: row-reverse; align-items: center; height: 100%;">
+                            <ui:Button text="Center view" display-tooltip-when-elided="true" name="center-graph-view-btn" class="default-button center-view-button" style="padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; margin-left: 0; margin-top: 0; margin-bottom: 0; color: rgb(255, 255, 255); margin-right: 0;" />
+                            <ui:Button text="&#10;" display-tooltip-when-elided="true" name="snap-mode-btn" class="snap-mode-btn snap-mode-btn-disabled" />
+                            <ui:VisualElement style="width: 2px; height: 19px; margin-right: 4px; margin-left: 4px; color: rgb(29, 29, 29); background-color: rgb(178, 178, 178);" />
+                            <ui:Button text="Documentation" display-tooltip-when-elided="true" name="documentation-btn" class="default-button center-view-button" style="color: rgb(255, 255, 255); width: 110px; margin-right: 4px; margin-left: 4px;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="viewport-instance-warning" style="height: 20px; background-color: rgb(29, 29, 29); justify-content: center; border-bottom-width: 1px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0);">
+                        <ui:Label tabindex="-1" text="This graph is an instance for debug purposes. All modifications in this graph will be lost when server stops or the template is updated" parse-escape-sequences="true" display-tooltip-when-elided="true" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 20px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; color: rgb(255, 170, 42);" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="viewport-container" style="flex-grow: 1; flex-direction: row;">
+                        <ui:VisualElement name="viewport" style="overflow: hidden; background-color: rgb(34, 34, 34); flex-grow: 1;">
+                            <ui:VisualElement name="create-first-graph-container" style="width: 100%; height: 100%; justify-content: center; align-items: center;">
+                                <ui:Button text="Add a graph to start creating \nyour behaviors" display-tooltip-when-elided="true" name="create-first-graph-btn" parse-escape-sequences="true" style="font-size: 25px; -unity-font-style: normal; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-color: rgba(88, 88, 88, 0); width: 419px; height: 76px; color: rgb(231, 231, 231);">
+                                    <ui:VisualElement style="background-image: url(&apos;project://database/Assets/Sprites/Add.png?fileID=21300000&amp;guid=8de94573b85c4484e8a4f5824947dc6a&amp;type=3#Add&apos;); width: 20px; height: 20px; position: absolute; top: 48px; left: 308px;" />
+                                </ui:Button>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="helper-bar" style="background-color: rgb(34, 34, 34); height: 20px; border-top-width: 1px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); flex-direction: row; align-items: center;">
+                        <ui:Label text="Left click : move node" display-tooltip-when-elided="true" name="left-click-helper" style="color: rgb(140, 140, 140); margin-right: 10px; margin-left: 10px;" />
+                        <ui:Label text="Middle click : move graph view" display-tooltip-when-elided="true" name="middle-click-helper" style="color: rgb(140, 140, 140); margin-right: 10px; margin-left: 10px;" />
+                        <ui:Label text="Right click : create/delete node" display-tooltip-when-elided="true" name="right-click-helper" style="color: rgb(140, 140, 140); margin-right: 10px; margin-left: 10px;" />
+                        <ui:Label text="Ctrl+C / Ctrl+V : copy / paste nodes" display-tooltip-when-elided="true" name="copy-paste-helper" style="color: rgb(140, 140, 140); margin-right: 10px; margin-left: 10px;" />
+                        <ui:VisualElement name="additional-shortcut-helper-container" style="flex-direction: row; flex-grow: 1; color: rgb(140, 140, 140);" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="right-side-inspectors" class="graph-inspector" style="flex-direction: row;">
+                    <ui:VisualElement name="right-side-resize-border-container" style="height: 100%; width: 2px; min-width: 2px; background-color: rgb(33, 33, 33);">
+                        <ui:VisualElement name="right-side-resize-border" style="height: 100%; width: 2px; min-width: 2px; background-color: rgb(0, 0, 0); display: flex; cursor: url(&apos;project://database/Assets/Sprites/resizeArrowHorizontal.png?fileID=2800000&amp;guid=37c2bc8eb32131c4cb51df0e7d6c657d&amp;type=3#resizeArrowHorizontal&apos;);" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="right-side-container" style="width: 231px; min-width: 10%; display: flex;">
+                        <ui:VisualElement name="tab-content-header" class="header-inspector" style="padding-left: 10px; padding-right: 10px; padding-top: 0; padding-bottom: 0; flex-direction: row; justify-content: space-between; border-bottom-width: 0;">
+                            <ui:Label text="Project Variable" display-tooltip-when-elided="true" name="Label" style="color: rgb(255, 255, 255); -unity-font-style: normal; -unity-text-align: middle-left;" />
+                            <ui:Button text="Add variable" display-tooltip-when-elided="true" name="variable-toolbox__add-btn" class="default-button" style="height: 18px; font-size: 12px; margin-left: 0; margin-right: 2px; margin-top: 0; margin-bottom: 0; display: none;" />
+                        </ui:VisualElement>
+                        <ui:TreeView focusable="true" name="graph-tree-view" fixed-item-height="20" class="graph-entry-tree-view" />
+                        <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" name="tab-content-container" show-horizontal-scroller="false" show-vertical-scroller="true" vertical-scroller-visibility="AlwaysVisible" class="default-scroll-view" style="flex-grow: 1; flex-shrink: 1;">
+                            <ui:VisualElement class="graph-variable" style="flex-grow: 1; display: flex;">
+                                <ui:VisualElement class="graph-variable__list-container" style="flex-grow: 0;">
+                                    <ui:VisualElement class="graph-variable__list-container_add" />
+                                    <ui:VisualElement style="flex-grow: 0;">
+                                        <ui:VisualElement style="flex-grow: 0; height: 50px; flex-shrink: 0;" />
+                                        <ui:VisualElement style="flex-grow: 0; height: 50px; flex-shrink: 0;" />
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:ScrollView>
+                        <ui:VisualElement name="project-graph-container" class="big-section-left-inspector-opened" style="height: 100%; display: none;">
+                            <ui:VisualElement name="project-graph-container__header" class="header-inspector">
+                                <ui:Button display-tooltip-when-elided="true" name="open-close-basic-section-btn" class="open-close-process-section-btn process-foldout-btn-open" />
+                                <ui:Label text="Project Graph" display-tooltip-when-elided="true" style="color: rgb(255, 255, 255); -unity-font-style: normal; -unity-text-align: middle-left;" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="inspector-header" class="header-inspector" style="height: 24px; display: none;">
+                            <ui:Label text="Graph Inspector" display-tooltip-when-elided="true" style="height: 100%; -unity-text-align: middle-center; color: rgb(255, 255, 255);" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="process-inspector" style="padding-left: 5px; padding-right: 5px; padding-top: 10px; padding-bottom: 10px; display: none;" />
+                        <ui:VisualElement name="inspector-container" style="height: 100%; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); display: none;">
+                            <ui:VisualElement name="node-inspector" style="flex-grow: 1; background-color: rgb(51, 51, 51); display: none;">
+                                <ui:VisualElement name="node-inspector-header" class="header-inspector" style="border-top-width: 2px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0);">
+                                    <ui:Label text="Node inspector" display-tooltip-when-elided="true" style="width: 100%; height: 100%; -unity-text-align: middle-left; color: rgb(255, 255, 255); font-size: 14px;" />
+                                </ui:VisualElement>
+                                <ui:Label display-tooltip-when-elided="true" name="node-inspector-label" style="height: 30px; padding-left: 10px; padding-right: 10px; -unity-text-align: middle-left; background-color: rgb(70, 70, 70); color: rgb(255, 255, 255);" />
+                                <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" name="node-inspector-container" style="flex-grow: 1; background-color: rgb(51, 51, 51);" />
+                                <ui:VisualElement name="multi-edition-warning" style="margin-left: 5px; margin-right: 5px; margin-top: 5px; margin-bottom: 5px; border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px; border-left-color: rgb(178, 178, 178); border-right-color: rgb(178, 178, 178); border-top-color: rgb(178, 178, 178); border-bottom-color: rgb(178, 178, 178); border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; padding-left: 5px; padding-right: 5px; padding-top: 5px; padding-bottom: 5px;">
+                                    <ui:Label text="Warning : multi edition is not supported." display-tooltip-when-elided="true" style="white-space: normal; color: rgb(243, 156, 18); height: 30px; min-height: 30px;" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="inspector-side-header" class="header-inspector-vertical" style="display: flex;">
+                        <ui:VisualElement style="height: 100%; width: 1px; min-width: 1px; background-color: rgb(178, 178, 178); display: flex; position: absolute; border-top-left-radius: 1px; left: 0;" />
+                        <ui:VisualElement class="header-inspector" style="flex-direction: row; height: 23px; width: 0; visibility: hidden;" />
+                        <ui:Button text="&#10;" display-tooltip-when-elided="true" name="debug-tab-header" class="tab-header-vertical" style="display: none;">
+                            <ui:Label tabindex="-1" text="Label" parse-escape-sequences="true" display-tooltip-when-elided="true" class="subLabel" style="height: 34px;" />
+                        </ui:Button>
+                        <ui:Button text="&#10;" display-tooltip-when-elided="true" name="debug-tab-header-selected" class="tab-header-vertical tab-header-vertical--selected" style="display: none;">
+                            <ui:Label tabindex="-1" text="Label" parse-escape-sequences="true" display-tooltip-when-elided="true" class="subLabel" style="height: 34px;" />
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="drag-drop-cursor" style="position: absolute;">
+        <ui:VisualElement name="drag-drop-cursor-ok" style="position: absolute; background-image: url(&apos;project://database/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/add-node-cursor.png?fileID=21300000&amp;guid=f6992569ab42070498f4e4fe0baa709e&amp;type=3#add-node-cursor&apos;); width: 20px; height: 20px; -unity-background-scale-mode: scale-and-crop; display: none;" />
+        <ui:VisualElement name="drag-drop-cursor-fail" style="position: absolute; background-image: url(&apos;project://database/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/add-node-cursor.png?fileID=21300000&amp;guid=f6992569ab42070498f4e4fe0baa709e&amp;type=3#add-node-cursor&apos;); width: 20px; height: 20px; -unity-background-scale-mode: scale-and-crop; display: flex; -unity-background-image-tint-color: rgb(255, 0, 0);" />
+    </ui:VisualElement>
+</ui:UXML>

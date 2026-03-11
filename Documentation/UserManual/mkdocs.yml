@@ -1,0 +1,44 @@
+site_name: Intraverse User Manual
+theme: readthedocs
+site_url: ""
+use_directory_urls: false
+markdown_extensions:
+  - tables
+plugins: [search]
+  #- search don't work with local websites
+copyright: © 2020-2025 Inetum.  All rights reserved.
+nav:
+  - Home: index.md
+  - How-to guides :
+    - Assets :
+      - Import 3D models : "how-to-guides/assets/import-3d-models.md"
+      - Import addons : "how-to-guides/assets/import-addons.md"
+      - Update project addons : "how-to-guides/assets/update-addons.md"
+    - Components :
+      - Setup Basic Interaction : "how-to-guides/components/setup-basic-interaction.md"
+      - Setup a Gate : "how-to-guides/components/gate-component.md"
+    - Environment : 
+      - Enable audio chat : "how-to-guides/environment/enable-audio-chat.md"
+    - Graph Editor :
+      - Create a graph : "how-to-guides/graph-editor/create-graph.md"
+      - Create interactions : "how-to-guides/graph-editor/create-interaction.md"
+      - Create and project tools : "how-to-guides/graph-editor/create-and-project-tools.md"
+      - Create and use remote graphs : "how-to-guides/graph-editor/create-and-use-remote-graph.md"
+      - Create and use subgraphs : "how-to-guides/graph-editor/create-and-use-subgraphs.md"
+      - Create and modify materials : "how-to-guides/graph-editor/create-and-modify-materials.md"
+      - Create and listen to events : "how-to-guides/graph-editor/create-and-listen-to-event.md"
+      - Create, and use variables : "how-to-guides/graph-editor/create-and-use-variables.md"
+      - Create and use functions : "how-to-guides/graph-editor/create-and-use-functions.md"
+      - Log and inspect graph values : "how-to-guides/graph-editor/log-and-inspect-graph-values.md"
+      - Run python script : "how-to-guides/graph-editor/run-python-script.md"
+
+  - Reference : 
+    - Glossary : reference/glossary.md
+    - Environment properties : reference/environment-properties.md
+    - Graph Editor :
+      - Graph Types : reference/graph-editor/graph-types.md
+      - Variables : reference/graph-editor/graph-variables.md
+      - Functions : reference/graph-editor/graph-functions.md
+      - Nodes : reference/graph-editor/graph-nodes.md
+    - Object properties : reference/object-properties.md
+    - Server settings : reference/server-settings.md

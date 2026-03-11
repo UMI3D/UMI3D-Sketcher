@@ -1,0 +1,122 @@
+Metadata-Version: 2.4
+Name: inetum-ai-factory-test-lib
+Version: 0.0.1
+Summary: Librairie de connecteurs et utilitaires pour backend Flask
+Author-email: Ton Équipe <dev@company.com>
+License: Proprietary - Internal Inetum library
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: requests<3.0,>=2.32
+Requires-Dist: aiohttp<4.0,>=3.13
+Requires-Dist: python-docx<2.0,>=1.0
+Requires-Dist: pydantic<3.0,>=2.12
+
+# AI Factory - Python Core
+
+Python library for connecting to Intraverse services including metadata management, Portal operations, and LLM integration.
+
+## Features
+
+- **Metadata Management**: Store and retrieve metadata with AddonData (public) and UserData (private with access control)
+- **Semantic Search**: Vector-based similarity search for RAG (Retrieval-Augmented Generation)
+- **Graph Operations**: Create and manage relationships between metadata nodes
+- **Portal Services**: Manage graphs, sessions, users, and workspaces
+- **LLM Integration**: OpenAI-compatible completion and embedding services with streaming support
+- **Proxy APIs**: Access to Mantis, Microsoft Graph, and Intraverse Graph services
+
+## Installation
+
+```bash
+pip install inetum-ai-factory-test-lib
+```
+
+## Quick Start
+
+```python
+from connectors import IntraverseServices
+
+# Initialize the service
+intraverse = IntraverseServices(
+    proxyurl="https://proxy-api.example.com",
+    metadataurl="https://metadata-api.azurewebsites.net",
+    portalurl="https://portal-api.example.com",
+    apikey="your-api-key"  # Optional
+)
+
+# Authenticate
+await intraverse.authenticateUser("user@example.com", "password")
+
+# Use services
+from connectors.metadata.models.addon_data import AddonData
+
+data = AddonData(
+    text="Your content here",
+    tags=["tag1", "tag2"],
+    label="My Data"
+)
+
+result = await intraverse.AddonDataService.insert(
+    collection_id="your-knowledge-base-id",
+    data=data
+)
+
+# Streaming chat completion
+async for chunk in intraverse.AIProxyService.chat_completion_stream(
+    messages=[{"role": "user", "content": "Hello!"}],
+    model="gpt-5"
+):
+    if "choices" in chunk:
+        content = chunk["choices"][0].get("delta", {}).get("content", "")
+        if content:
+            print(content, end="", flush=True)
+```
+
+## Documentation
+
+- [Getting Started](docs/getting-started.md) - Installation and basic usage
+- [API Reference](docs/api/) - Complete API documentation
+- [Guides](docs/guides/) - Practical guides and tutorials
+- [Examples](docs/examples/) - Code examples
+
+## Key Concepts
+
+### Collection ID / Knowledge Base ID
+
+The `collection_id` parameter used throughout the API is the **MongoDB collection name**. When working with **Coborg Digital Workspace's Workspaces**, it is typically the **ID of your Knowledge Base** available from the **"Copy ID"** button in the portal.
+
+### AddonData vs UserData
+
+- **AddonData**: Public metadata without access control. Use for knowledge bases, workflows, and shared content.
+- **UserData**: Private metadata with fine-grained access control. Use for user-specific data, preferences, and private content.
+
+### Authentication Priority
+
+The services support three authentication methods (in priority order):
+1. **User Token** (highest priority)
+2. **API Key**
+3. **Service Token** (lowest priority)
+
+### Streaming Support
+
+The library supports streaming responses for chat completions, allowing real-time token-by-token generation:
+
+```python
+# Streaming chat completion
+async for chunk in intraverse.AIProxyService.chat_completion_stream(
+    messages=[{"role": "user", "content": "Explain RAG"}],
+    model="gpt-5",
+    temperature=0.7
+):
+    if "choices" in chunk:
+        delta = chunk["choices"][0].get("delta", {})
+        if "content" in delta:
+            print(delta["content"], end="", flush=True)
+```
+
+## License
+
+Proprietary - Internal Inetum library. All rights reserved.
+
+## Support
+
+For issues and questions, please refer to the [documentation](docs/) or contact the development team.

@@ -1,0 +1,7 @@
+<b>Intraverse 2.9.14.241024.1012 -  <i>24/10/2024 10:12</i></b>
+ 
+Fixes :
+	- [Graph Editor] Improve Spawn Object node performance
+	- [Other] Improve server performances 
+Compatible with Loader 0.4.1 
+Compatible with UMI3D SDK 2.9.b.240910

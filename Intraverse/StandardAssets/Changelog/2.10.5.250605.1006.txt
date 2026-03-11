@@ -1,0 +1,33 @@
+<b>Intraverse 2.10.5.250605.1006 -  <i>05/06/2025 10:06</i></b>
+ 
+Features :
+	- [Asset Explorer] Default rooms are by default not traversable and part of navmesh
+
+	- [Component] Text component has new properties such as auto font size, text alignment, background, etc
+
+	- [Graph Editor] Add "Get Text" component
+	- [Graph Editor] Get Session Information node
+	- [Graph Editor] The color of note nodes can be changed !
+	- [Graph Editor] Add upload status anchors to "Send Upload Request" node
+	- [Graph Editor] Add header inputs in "Upload Request" node
+
+	- [Other] Default environment form user name input overrides user display name
+
+Fixes :
+	- [Asset Explorer] Fixed a bug that prevented items from being loaded from addons in very rare cases.
+	
+	- [Component] Fix toupie not correctly reset when the component is deleted while the server is running
+
+	- [Graph Editor] Improve dropdown display
+	- [Graph Editor] Fix moving not nodes with pin nodes contained
+	- [Graph Editor] Fix error while loading subgraph in rare cases
+
+	- [Save & Load] Fix opening a save by double clicking on it not working
+
+Intraverse API :
+	- [IMetadataManager][Added]
+	- [DTMWorldController.WorldId][Added]
+	- [ComponentGizmoAttribute][Added] : define your component gizmo with an attribute
+	- [ComponentActionAttribute][Added] : simply add a button to your component inspector 
+Compatible with Loader 0.5.0 
+Compatible with UMI3D SDK 2.9.b.250526

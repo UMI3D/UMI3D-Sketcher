@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:Foldout text="Default Component" class="white-foldout inspectorSpaceWithVector3">
+        <Style path="Style/UI_DTM" />
+        <ui:VisualElement style="height: 21px;">
+            <ui:Button name="remove" style="background-image: url(&apos;/Assets/Sprites/Bin.png&apos;); -unity-background-scale-mode: scale-to-fit; width: 19px; border-left-color: rgba(93, 93, 93, 0); border-right-color: rgba(93, 93, 93, 0); border-top-color: rgba(93, 93, 93, 0); border-bottom-color: rgba(93, 93, 93, 0); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; background-color: rgba(76, 76, 76, 0); right: 0; position: absolute; top: 5px; bottom: 0; height: 19px;" />
+        </ui:VisualElement>
+    </ui:Foldout>
+</ui:UXML>

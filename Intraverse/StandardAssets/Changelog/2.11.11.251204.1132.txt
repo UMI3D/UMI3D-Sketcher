@@ -1,0 +1,23 @@
+<b>Intraverse 2.11.11.251204.1132 -  <i>04/12/2025 11:33</i></b>
+ 
+Features:
+- [Graph Editor] Add Run Python Node.
+- [GraphEditor.AI] Added RAG nodes, that replaces nodes from the NPC addon
+- [Graph Editor] Add Read File nodes
+- [Graph Editor] The graphs are now displayed in alphabetical order.
+- [Graph Editor] Add a "Utility/Try Cast" node
+
+Fixes:
+- [Graph Editor] Get Graph Instance can get parent graph' s type
+- [Graph Editor] Set material property node continues even if the 3d object is null (and warns you with a log)
+
+Intraverse API:
+- [IMetaDataService] Added double version for llm request with double instead of float
+- [RemoteKnowledgeBaseService][Modified] Ignore optional results vectors on search by similarity requests
+- [Graph Editor] Add Python runner service
+- [NodeUpdater][Addded] Add a class to convert and updates nodes
+- [TwinPlayer] Define IUserService
+- [TwinPlayer] Implement IUserService
+ 
+Compatible with Loader 0.6.0 
+Compatible with UMI3D SDK 2.9.b.250526

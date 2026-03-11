@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="toolItem" class="tool-item" style="overflow: hidden; align-items: center;">
+        <Style path="Style/UI_DTM" />
+        <ui:VisualElement name="itemIcon" style="width: 40px; height: 40px; margin-bottom: 5px;" />
+        <ui:Label text="Label" name="itemLabel" class="itemLabel grey-txt" />
+        <ui:TextField picking-mode="Ignore" value="filler text" text="filler text" name="itemChangeNameInput" class="texfieldModifyName" style="height: 18px; min-height: 0; display: none; visibility: visible; font-size: 12px; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; border-left-width: 0; border-top-left-radius: 0;" />
+    </ui:VisualElement>
+</ui:UXML>

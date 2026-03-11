@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="/Assets/Scripts/UI/UXML/input-style.uss" />
+    <DigitalTwinMaker.Inspector.CustomAssetInput style="-unity-text-align: middle-left; overflow: hidden;">
+        <ui:VisualElement style="height: 100px; width: 100%; flex-direction: row;">
+            <ui:VisualElement style="width: 67px; align-items: center; justify-content: center; padding-bottom: 18px; display: none;">
+                <ui:Label text="Label" name="assetInputLabel" style="white-space: normal; width: 67px; color: rgb(255, 255, 255); -unity-text-align: middle-center;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-grow: 1; align-items: center; justify-content: space-around;">
+                <ui:VisualElement name="assetInputPreviewContainer" style="height: 80px; width: 150px; background-color: rgb(32, 32, 32); border-left-color: rgb(140, 140, 140); border-right-color: rgb(140, 140, 140); border-top-color: rgb(140, 140, 140); border-bottom-color: rgb(140, 140, 140); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; border-top-left-radius: 3px; border-bottom-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; min-width: 50px; min-height: 50px; align-items: center; justify-content: center;">
+                    <ui:VisualElement name="assetInputPreview" style="width: 90%; height: 90%; -unity-background-scale-mode: scale-to-fit; align-items: center; justify-content: center;">
+                        <ui:Label text="Placeholder" name="assetInputPlaceHolder" style="white-space: normal; color: rgba(204, 204, 204, 255);" />
+                    </ui:VisualElement>
+                    <ui:Button text="✕" name="deleteBtn" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; width: 10px; height: 10px; border-left-color: rgb(142, 142, 142); border-right-color: rgb(142, 142, 142); border-top-color: rgb(142, 142, 142); border-bottom-color: rgb(142, 142, 142); position: absolute; top: 2px; right: 2px; font-size: 8px; color: rgb(142, 142, 142);" />
+                </ui:VisualElement>
+                <ui:Label text="Asset name" name="assetNameLabel" style="color: rgb(196, 196, 196); overflow: hidden;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label text="Impossible to find [...]" name="customAssetInputError" class="error-txt" style="color: rgb(230, 61, 61); white-space: normal;" />
+    </DigitalTwinMaker.Inspector.CustomAssetInput>
+</ui:UXML>

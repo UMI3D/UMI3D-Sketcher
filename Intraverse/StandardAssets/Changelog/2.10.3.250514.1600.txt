@@ -1,0 +1,21 @@
+<b>Intraverse 2.10.3.250514.1600 -  <i>14/05/2025 16:00</i></b>
+ 
+Fixes:
+
+	- [Graph Editor] Fixed loading performance issue with .dtm files containing sub-graphs.
+	- [Graph Editor] Fixed sub-graph instances not updating correctly when the server is not started.
+	- [Graph Editor] Improved performance of sub-graphs.
+	- [Graph Editor] Fixed "Get Variable" being triggered unexpectedly.
+	- [Graph Editor] Fixed "Set/Get Variable" nodes not resetting correctly when the variable is deleted.
+	- [Graph Editor] Fixed issues with the "List Operation" node.
+	- [Asset Explorer] Added new, amazing icons for "Intraverse Assets/Objects" assets.
+	- [Asset Explorer] Remove the "Import as Material" option in the import asset popup.
+
+Intraverse SDK:
+
+	- [GraphVariable][Modified] Variables can now be set as editable (default) or non-editable.
+	- [Method][Modified] GetAllAvailableNodes can now return a template.
+	- [Addon] Fixed UMI3D node properties, such as objectCollider and colliderType, which were being overridden by the Sketcher.
+	- [Node API] IGraphController now includes a reference to IGraphEditorController. 
+Compatible with Loader 0.5.0 
+Compatible with UMI3D SDK 2.9.b.250325

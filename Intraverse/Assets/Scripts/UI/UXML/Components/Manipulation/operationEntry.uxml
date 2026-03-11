@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement style="flex-direction: row; justify-content: flex-start; height: 20px; align-items: center;">
+        <Style src="/Assets/Scripts/UI/UXML/input-style.uss" />
+        <Style path="Style/UI_DTM" />
+        <ui:Label text="Label" name="operationName" style="flex-grow: 1; margin-right: 5px;" />
+        <ui:Button name="editOperation" style="width: 16px; height: 16px; background-image: url(&apos;/Assets/Sprites/gear-icon-hover.png&apos;); margin-top: 0; margin-left: 0; margin-right: 5px; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-color: rgba(0, 0, 0, 0);" />
+        <ui:Button name="removeOperation" style="width: 16px; height: 16px; background-image: url(&apos;/Assets/Sprites/Remove.png&apos;); margin-top: 0; margin-left: 0; margin-right: 5px; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-color: rgba(0, 0, 0, 0);" />
+    </ui:VisualElement>
+</ui:UXML>
+ 

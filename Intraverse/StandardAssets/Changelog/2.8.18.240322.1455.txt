@@ -1,0 +1,16 @@
+<b>Intraverse 2.8.18.240322.1455 -  <i>22/03/2024 14:55</i></b>
+ 
+Change logs since 2.8.7
+
+- Update to umi3d SDK 2.8.b240322
+- ComponentAvatarSitting has two static events : onAvatarSteated and onAvatarUp
+- Add Microsoft.SpeechToText and Occulus.LipSync to Intraverse SDK
+- button has new modes (check component inspector for more information)
+
+Fix :
+- Reconnection impossible if you stop and restart the server
+- Basic interactions : gizmos not visible
+- Server settings : open to lan is checked by default
+ 
+Compatible with Loader 0.3.6 
+Compatible with UMI3D SDK 2.8.b.240322

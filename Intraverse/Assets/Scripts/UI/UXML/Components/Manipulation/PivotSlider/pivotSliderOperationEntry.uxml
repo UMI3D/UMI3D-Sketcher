@@ -1,0 +1,60 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="dropdownMenuNoLabel" src="/CustomElements/dropdownMenuNoLabel" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/input-style.uss?fileID=7433441132597879392&amp;guid=9835e9728935de14181cf835a046daa0&amp;type=3#input-style" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/Popup/OperationMaker/operation-maker-style.uss?fileID=7433441132597879392&amp;guid=1a89ea04a8c2d3842ad9a8db72ca66c6&amp;type=3#operation-maker-style" />
+    <Style path="Style/UI_DTM" />
+    <ui:VisualElement style="width: 100%;">
+        <ui:TextField picking-mode="Ignore" label="Operation name" name="operationName" class="textFieldFloat customInput" style="margin-bottom: 2px; margin-left: 0; width: 100%;" />
+        <ui:TextField picking-mode="Ignore" label="Operation label" name="operationLabel" class="textFieldFloat customInput" style="margin-bottom: 2px; margin-left: 0; width: 100%;" />
+        <ui:VisualElement style="width: 100%; flex-direction: row; margin-top: 10px;">
+            <ui:VisualElement name="left" style="width: 50%; padding-left: 15px;">
+                <ui:VisualElement style="flex-direction: row; align-items: center; margin-bottom: 2px;">
+                    <ui:Instance template="dropdownMenuNoLabel" name="initialConditionType" style="width: 110px; margin-right: 20px;" />
+                    <ui:Label text="Initial state" />
+                </ui:VisualElement>
+                <ui:VisualElement name="initialContainer" style="padding-left: 15px;">
+                    <ui:VisualElement name="initialAngle" style="flex-direction: row; align-items: center;">
+                        <ui:Label text="Translation" style="width: 40%;" />
+                        <ui:TextField value="0" text="0" name="initialPositionMin" class="textFieldFloat customInput textFieldFloatMini" style="margin-bottom: 2px; margin-left: 0; flex-grow: 1; width: 20px;" />
+                        <ui:Label text="m to" class="whiteText" />
+                        <ui:TextField value="0" text="0" name="initialPositionMax" class="customInput textFieldFloatMini" style="margin-bottom: 2px; margin-left: 0; flex-grow: 1; width: 20px;" />
+                        <ui:Label text="m" class="whiteText" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="initialAngle" style="flex-direction: row; align-items: center;">
+                        <ui:Label text="Rotation" style="width: 40%;" />
+                        <ui:TextField value="0" text="0" name="initialAngleMin" class="customInput textFieldFloatMini" style="margin-bottom: 2px; margin-left: 0; flex-grow: 1; width: 20px;" />
+                        <ui:Label text="°  to" class="whiteText" />
+                        <ui:TextField value="0" text="0" name="initialAngleMax" class="textFieldFloat customInput textFieldFloatMini" style="margin-bottom: 2px; margin-left: 0; flex-grow: 1; width: 20px;" />
+                        <ui:Label text="°" class="whiteText" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="right" style="width: 50%; padding-left: 15px;">
+                <ui:VisualElement style="flex-direction: row; align-items: center; margin-bottom: 2px;">
+                    <ui:Instance template="dropdownMenuNoLabel" name="destinationConditionType" style="width: 110px; margin-right: 20px;" />
+                    <ui:Label text="Destination state" />
+                </ui:VisualElement>
+                <ui:VisualElement name="destinationContainer" style="padding-left: 15px;">
+                    <ui:VisualElement name="destinationPosition" style="flex-direction: row; align-items: center;">
+                        <ui:Label text="Translation" style="width: 40%;" />
+                        <ui:TextField value="0" text="0" name="destinationPositionMin" class="customInput textFieldFloatMini" style="margin-bottom: 2px; margin-left: 0; flex-grow: 1; width: 20px;" />
+                        <ui:Label text="m to" class="whiteText" />
+                        <ui:TextField value="0" text="0" name="destinationPositionMax" class="customInput textFieldFloatMini" style="margin-bottom: 2px; margin-left: 0; flex-grow: 1; width: 20px;" />
+                        <ui:Label text="m" class="whiteText" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="destinationAngle" style="flex-direction: row; align-items: center;">
+                        <ui:Label text="Rotation" style="width: 40%;" />
+                        <ui:TextField value="0" text="0" name="destinationAngleMin" class="customInput textFieldFloatMini" style="margin-bottom: 2px; margin-left: 0; flex-grow: 1; width: 20px;" />
+                        <ui:Label text="°  to" class="whiteText" />
+                        <ui:TextField value="0" text="0" name="destinationAngleMax" class="customInput textFieldFloatMini" style="margin-bottom: 2px; margin-left: 0; flex-grow: 1; width: 20px;" />
+                        <ui:Label text="°" class="whiteText" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-direction: row; margin-left: 15px;">
+            <ui:TextField label="Detection time (VR)" value="0" text="0" name="validationTime" class="customInput textFieldFloatMiniWithLabel" style="margin-bottom: 2px; margin-left: 0; margin-top: 5px; width: 190px;" />
+            <ui:Label text="s" class="whiteText" style="-unity-text-align: middle-left;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

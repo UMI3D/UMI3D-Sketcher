@@ -1,0 +1,9 @@
+<b>Intraverse 2.9.14.241108.1037 -  <i>08/11/2024 10:37</i></b>
+ 
+Fixes :
+	- [Graph Editor] fix broken custom events since last release
+
+Intraverse SDK :
+	- [Intraverse.Back.Modding.Utils.AddonLibraryManager] [Added] helper to manage libraries in addons 
+Compatible with Loader 0.4.1 
+Compatible with UMI3D SDK 2.9.b.241106

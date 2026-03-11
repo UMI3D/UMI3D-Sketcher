@@ -1,0 +1,3 @@
+<b>Intraverse 2.4.7.220504.1400  -  <i>04/05/2022 14:00</i></b>
+
++ Fix : now addon with external dependencies from dll (not built from C# project) can be loaded.

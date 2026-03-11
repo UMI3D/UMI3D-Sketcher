@@ -1,0 +1,11 @@
+:root {
+    --graph-top-bar-color: rgb(27, 27, 27);
+    --graph-inspector-background-color: rgb(56, 56, 56);
+    --graph-inspector-background-color-secondary: rgb(45, 45, 45);
+    --graph-header-background-color: rgb(111, 111, 111);
+    --graph-dark-btn-background-color: rgb(34, 34, 34);
+    --graph-light-border-color: rgb(178, 178, 178);
+    --graph-dark-border-color: black;
+    --graph-border-radius: 3px;
+    --graph-default-font-color: white;
+}

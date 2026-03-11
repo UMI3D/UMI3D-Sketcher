@@ -1,0 +1,16 @@
+<b>Dreamtime 2.4.5.211213.1645  -  <i>13/12/2021 16:45</i></b>
+
++ Project and scenario list reorder.
++ New Loading animation.
++ Loading screen when fetching project/scenario list.
++ Allowing deactivation of diffs with command line ( -nodiff ).
++ Android Bundle now doesn't break the undo/redo (need to wait for SDK màj to not infinite loading when trying a second time).
++ Gizmo for GrabManipulation handled properly by undo/redo.
++ Infinite Loading after uploading to factory fixed.
++ ResourcesUpdater now doesn't update 2 times the same material (not testable).
++ Opening a scene with an obj (virtual fablab for qualiopi) doesn't close the loading screen before the end.
++ Console warning displayed on several lines doesn't break the bottom displayer on main viewport screen.
++ Deleted png in StandardAssets for benfica retrieved.
++ Hierarchical Object properly displayed when added to the scene.
++ Crash on quit is now fixed.
++ .net compatibility error when important add-on is displayed to the user (for dev purposes).

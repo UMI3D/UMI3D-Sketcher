@@ -1,0 +1,46 @@
+.server-tool {
+    width: 231px;
+    border-left-color: rgb(64, 64, 64);
+    border-right-color: rgb(64, 64, 64);
+    border-top-color: rgb(64, 64, 64);
+    border-bottom-color: rgb(64, 64, 64);
+    border-left-width: 2px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.server-tool__label {
+    color: rgb(203, 203, 203);
+    margin-left: 14px;
+}
+
+.server-tool__play-btn {
+    width: 32px;
+    height: 32px;
+    margin-top: 2px;
+    margin-right: 4px;
+    margin-bottom: 2px;
+    margin-left: 18px;
+    background-color: rgba(0, 0, 0, 0);
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+}
+
+.server-tool__server-play-not-possible-btn {
+    background-image: url('project://database/Assets/Sprites/PlayGrayed.png?fileID=2800000&guid=e1402efc1efcced4db45629d3598d86e&type=3#PlayGrayed');
+}
+
+.server-tool__server-play-btn {
+    background-image: url('project://database/Assets/Sprites/PlayOrange.png?fileID=2800000&guid=b2bc6b9dddcef7d4cbc9d616e63c3a1c&type=3#PlayOrange');
+}
+
+.server-tool__server-stop-btn {
+    background-image: url('project://database/Assets/Sprites/Stop.png?fileID=2800000&guid=2d9020881ccd6de41ab88560ace9c366&type=3#Stop');
+}
+
+.server-tool__server-settings-btn {
+    background-image: url('project://database/Assets/Sprites/ServerSettings.png?fileID=2800000&guid=fb0fcf197636ffa4d991bed72a36863e&type=3#ServerSettings');
+    margin-left: 22px;
+}

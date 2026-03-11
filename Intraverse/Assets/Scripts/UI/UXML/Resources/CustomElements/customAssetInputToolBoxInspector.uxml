@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <DigitalTwinMaker.Inspector.CustomAssetInput style="-unity-text-align: middle-left; overflow: hidden;">
+        <Style src="/Assets/Scripts/UI/UXML/input-style.uss" />
+        <ui:VisualElement style="height: 40px; width: 100%; flex-direction: row; align-items: center; justify-content: flex-start;">
+            <ui:Label text="Label" name="assetInputLabel" class="tool-label" style="white-space: normal; width: 60px;" />
+            <ui:VisualElement name="assetInputPreviewContainer" style="background-color: rgb(32, 32, 32); border-left-color: rgb(142, 142, 142); border-right-color: rgb(142, 142, 142); border-top-color: rgb(142, 142, 142); border-bottom-color: rgb(142, 142, 142); border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px; border-top-left-radius: 3px; border-bottom-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; align-items: center; justify-content: center; flex-grow: 1; height: 38px;">
+                <ui:VisualElement name="assetInputPreview" style="-unity-background-scale-mode: scale-to-fit; display: none;" />
+                <ui:Label text="Asset name" name="assetNameLabel" style="width: 100%; margin-left: 5px; white-space: normal;" />
+                <ui:Label text="Placeholder" name="assetInputPlaceHolder" style="white-space: normal; width: 100%; height: 100%; position: absolute; color: rgb(118, 118, 118); left: 5px;" />
+            </ui:VisualElement>
+            <ui:Button name="deleteBtn" style="margin-left: 3px; margin-right: 3px; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; width: 14px; height: 14px; border-left-color: rgb(142, 142, 142); border-right-color: rgb(142, 142, 142); border-top-color: rgb(142, 142, 142); border-bottom-color: rgb(142, 142, 142); position: relative; font-size: 8px; background-image: url(&apos;/Assets/Sprites/Remove.png&apos;); background-color: rgba(93, 93, 93, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+        </ui:VisualElement>
+        <ui:Label text="Impossible to find&#10;extra" name="customAssetInputError" class="error-txt" style="color: rgb(230, 61, 61); white-space: normal;" />
+    </DigitalTwinMaker.Inspector.CustomAssetInput>
+</ui:UXML>

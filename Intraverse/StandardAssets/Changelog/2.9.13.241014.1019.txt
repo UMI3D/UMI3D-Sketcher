@@ -1,0 +1,19 @@
+<b>Intraverse 2.9.13.241014.1019 -  <i>14/10/2024 10:25</i></b>
+ 
+Features
+	- [Graph Editor] Add nodes to send and received node from a server
+	- [Graph Editor] Add nodes to get all UMI3DServerUser that are connected to this server
+	- [Graph Editor] Add nodes to get all UMI3DServerUser that this server is connected to
+
+	- [Asset Explorer] Contextual menu has a "Create Folder" option if allowed
+Fixes
+	- [Graph Editor] Switch Case Node was not working correctly if a case was null
+	- [Graph Editor] Fix a small issue making loading get/set variable nodes log warning
+	- [Other] Add console log when an email is sent
+	- [Graph Edior] improve long string display in node anchors by adding a max anchor size and a scrollview
+
+Intraverse SDK
+	- [DigitalTwinMaker.Console.Log] [Modified] Its now possible to call log methodes outside from the main thread
+	- [GraphObjectConverter.AreTypesCompatible][Modified] : return true if typeA and type B are both IEnumerable/Generic and their first generic arguments are compatible 
+Compatible with Loader 0.4.1 
+Compatible with UMI3D SDK 2.9.b.240910

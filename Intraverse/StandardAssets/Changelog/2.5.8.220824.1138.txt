@@ -1,0 +1,4 @@
+<b>Intraverse 2.5.8.220824.1138  -  <i>23/08/2022 09:40</i></b>
+
++ Update to umi3d sdk 2.5.b.220824
++ Addon can now listen an event when a connection form is sumited 

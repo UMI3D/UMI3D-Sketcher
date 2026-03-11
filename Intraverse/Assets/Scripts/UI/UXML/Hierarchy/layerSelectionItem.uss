@@ -1,0 +1,19 @@
+.layerSelectionItem {
+    border-left-color: rgb(93, 93, 93);
+    border-right-color: rgb(93, 93, 93);
+    border-top-color: rgb(93, 93, 93);
+    border-bottom-color: rgb(93, 93, 93);
+    border-bottom-width: 1px;
+}
+
+.layerSelectionItemButton {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    background-color: rgba(210, 44, 44, 0);
+}
+
+.layerSelectionItemButton:hover {
+    background-color: rgb(140, 140, 140);
+}

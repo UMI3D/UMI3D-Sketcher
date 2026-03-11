@@ -1,0 +1,21 @@
+{
+    "name": "Intraverse.GraphEditor.AI",
+    "rootNamespace": "",
+    "references": [
+        "GUID:01faab3a197c2c8488a6d379cc72f57d",
+        "GUID:f5e78c4849839f84ea2ed1f51598096b",
+        "GUID:790b51f0603df044682ee8c2281dae2d",
+        "GUID:ccabc3fe48adeb042b85f4d370907837",
+        "GUID:85fbc404c6e0a0740a54711fa3c175e4",
+        "GUID:3248779d86bd31747b5d2214f30b01ac"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

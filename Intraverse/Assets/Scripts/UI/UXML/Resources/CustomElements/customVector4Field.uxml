@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style path="Style/UI_DTM" />
+    <ui:VisualElement name="vector4Field" class="customVector3Field" style="flex-direction: row; padding-bottom: 2px; align-items: center;">
+        <ui:Label text="Default Label" name="vector4InputLabel" class="textFieldVector3Label" />
+        <ui:VisualElement name="vector4Inputs" class="textFieldVector3" style="flex-direction: row;">
+            <ui:TextField picking-mode="Ignore" label="X" value="0" text="0" name="vector4InputX" style="width: 25%;" />
+            <ui:TextField picking-mode="Ignore" label="Y" value="0" text="0" name="vector4InputY" style="width: 25%;" />
+            <ui:TextField picking-mode="Ignore" label="Z" value="0" text="0" name="vector4InputZ" style="width: 25%;" />
+            <ui:TextField picking-mode="Ignore" label="W" value="0" text="0" name="vector4InputW" style="width: 25%;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

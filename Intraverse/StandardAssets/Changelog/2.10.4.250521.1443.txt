@@ -1,0 +1,17 @@
+<b>Intraverse 2.10.4.250521.1443 -  <i>21/05/2025 14:43</i></b>
+ 
+Fixes :
+	- [Graph Editor] [Beta] Fix global variables as launching parameters which were not working
+	- [Graph Editor] Fix "List Operation" node. The result output is triggered when the node is triggered
+	- [Graph Editor] Fix deleting nodes which can trigger the contextual menu instead sometimes
+	- [Graph Editor] Fix regression: Pin and note nodes were lost when a save is opened
+	- [Graph Editor] Fix "Send mail" node not working correctly
+	- [Graph Editor] Fix subgraph synchronization between the template and instance when the instance has been manually modified.
+
+Feature :
+	- [Console] Add clear button
+
+Intraverse SDK : 
+	- [Addon] Fix colliders not correctly read from addons 
+Compatible with Loader 0.5.0 
+Compatible with UMI3D SDK 2.9.b.250325

@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="customVector2Field" style="flex-direction: row; padding-bottom: 2px;">
+        <Style path="Style/UI_DTM" />
+        <ui:Label text="Default Label" name="customVector2FieldLabel" class="textFieldVector3Label" />
+        <ui:VisualElement name="customVector2FieldInputs" class="textFieldRangeVector2" style="flex-direction: row; justify-content: flex-start;">
+            <ui:TextField picking-mode="Ignore" label="Min" value="0" text="0" name="customVector2FieldX" />
+            <ui:Label text="cm" name="customVector2XUnit" style="-unity-text-align: middle-left;" />
+            <ui:TextField picking-mode="Ignore" label="Max" value="0" text="0" name="customVector2FieldY" />
+            <ui:Label text="cm" name="customVector2YUnit" style="-unity-text-align: middle-left;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

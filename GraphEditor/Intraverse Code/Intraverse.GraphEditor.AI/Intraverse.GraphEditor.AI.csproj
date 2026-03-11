@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+	<AssemblyVersion>0.0.0.0</AssemblyVersion>
+	<GenerateDocumentationFile>True</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="OpenAI-DotNet" Version="8.8.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\com.inetum.agent\com.inetum.agent.csproj" />
+    <ProjectReference Include="..\Intraverse.Common\Intraverse.Common.csproj" />
+    <ProjectReference Include="..\Intraverse.EventModule\Intraverse.EventModule.csproj" />
+    <ProjectReference Include="..\Intraverse.GraphEditor.Common\Intraverse.GraphEditor.Common.csproj" />
+    <ProjectReference Include="..\Intraverse.GraphEditor.Controller\Intraverse.GraphEditor.Controller.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="customVector3Field" src="/Assets/Scripts/UI/UXML/Resources/CustomElements/customVector3Field.uxml" />
+    <Style src="/Assets/Scripts/UI/UXML/Resources/Style/UI_DTM.uss" />
+    <ui:Foldout text="Toupie Component" class="white-foldout inspectorSpaceWithVector3">
+        <ui:TextField picking-mode="Ignore" label="Speed (°/s)" value="0" text="0" name="speedInput" class="textFieldFloat customInput" />
+        <ui:VisualElement name="space" style="height: 2px;" />
+        <ui:Instance template="customVector3Field" name="axeField" />
+        <ui:Label text="(Click on Play to preview movement)" display-tooltip-when-elided="true" style="color: rgb(149, 149, 149);" name="toupieHelper"/>
+        <ui:VisualElement style="height: 21px;">
+            <ui:Button name="remove" style="background-image: url(&apos;/Assets/Sprites/Bin.png&apos;); -unity-background-scale-mode: scale-to-fit; width: 19px; border-left-color: rgba(93, 93, 93, 0); border-right-color: rgba(93, 93, 93, 0); border-top-color: rgba(93, 93, 93, 0); border-bottom-color: rgba(93, 93, 93, 0); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; background-color: rgba(76, 76, 76, 0); right: 0; position: absolute; top: 5px; bottom: 0; height: 19px;" />
+        </ui:VisualElement>
+    </ui:Foldout>
+</ui:UXML>

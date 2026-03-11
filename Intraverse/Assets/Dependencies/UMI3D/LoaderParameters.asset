@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d8c31d4ac39e1741a9283d1638489a8, type: 3}
+  m_Name: LoaderParameters
+  m_EditorClassIdentifier: 
+  formats:
+  - gltf
+  - obj
+  - fbx
+  - png
+  - jpg
+  - unity_standalone_urp
+  skyboxCubeMapMaterial: {fileID: 2100000, guid: 7f2758f5a54d377459dc158aee78c893,
+    type: 2}
+  skyboxEquirectangularMaterial: {fileID: 2100000, guid: 550ddc5eab91acd47adeb9d3fd1b2ff8,
+    type: 2}
+  defaultMat: {fileID: 2100000, guid: 05469e08cff52964c98239a779d41da9, type: 2}

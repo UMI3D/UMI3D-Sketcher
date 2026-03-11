@@ -1,0 +1,52 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Scripts/UI/UXML/contextualMenu.uss?fileID=7433441132597879392&amp;guid=a326b0de342aa7349ab824f2698403e6&amp;type=3#contextualMenu" />
+    <ui:VisualElement name="contextualMenuContainer" style="background-color: rgb(146, 146, 146); position: absolute; width: 300px; height: auto;">
+        <ui:VisualElement name="customButtonsContainer" class="contextualMenu-buttonContainer" style="flex-direction: column;" />
+        <ui:VisualElement name="renameButtonContainer" class="contextualMenu-buttonContainer">
+            <ui:Button text="Rename" name="renameBtn" class="contextualMenu-inactiveBtn" style="font-size: 18px; -unity-text-align: middle-left; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(93, 93, 93, 0);" />
+            <ui:Label text="F2" name="isolateShortcut" class="contextualMenu-shortcut" />
+        </ui:VisualElement>
+        <ui:VisualElement name="newButtonContainer" class="contextualMenu-buttonContainer">
+            <ui:Button text="New Empty" name="newBtn" class="contexualMenu-button" style="font-size: 18px; -unity-text-align: middle-left; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(93, 93, 93, 0);" />
+        </ui:VisualElement>
+        <ui:VisualElement name="selectChildrenButtonContainer" class="contextualMenu-buttonContainer">
+            <ui:Button text="Select Children" name="selectChildrenBtn" class="contexualMenu-button" style="font-size: 18px; -unity-text-align: middle-left; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(93, 93, 93, 0);" />
+        </ui:VisualElement>
+        <ui:VisualElement name="isolateButtonContainer" class="contextualMenu-buttonContainer">
+            <ui:Button text="Isolate" name="isolateBtn" class="contexualMenu-button" style="font-size: 18px; -unity-text-align: middle-left; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(93, 93, 93, 0);" />
+            <ui:Label text="Ctrl + I " name="shortcut" class="contextualMenu-shortcut" />
+        </ui:VisualElement>
+        <ui:VisualElement name="copyButtonContainer" class="contextualMenu-buttonContainer">
+            <ui:Button text="Copy" name="copyBtn" class="contextualMenu-inactiveBtn" style="font-size: 18px; -unity-text-align: middle-left; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(93, 93, 93, 0);" />
+            <ui:Label text="Ctrl + C" name="shortcut" class="contextualMenu-shortcut" />
+        </ui:VisualElement>
+        <ui:VisualElement name="cutButtonContainer" class="contextualMenu-buttonContainer">
+            <ui:Button text="Cut" name="cutBtn" class="contextualMenu-inactiveBtn" style="font-size: 18px; -unity-text-align: middle-left; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(93, 93, 93, 0);" />
+            <ui:Label text="Ctrl + X" name="shortcut" class="contextualMenu-shortcut" />
+        </ui:VisualElement>
+        <ui:VisualElement name="pastButtonContainer" class="contextualMenu-buttonContainer">
+            <ui:Button text="Past" name="pastBtn" class="contextualMenu-inactiveBtn" style="font-size: 18px; -unity-text-align: middle-left; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(93, 93, 93, 0);" />
+            <ui:Label text="Ctrl + V" name="shortcut" class="contextualMenu-shortcut" />
+        </ui:VisualElement>
+        <ui:VisualElement name="duplicateButtonContainer" class="contextualMenu-buttonContainer">
+            <ui:Button text="Duplicate" name="duplicateBtn" class="contexualMenu-button" style="font-size: 18px; -unity-text-align: middle-left; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(93, 93, 93, 0);" />
+            <ui:Label text="Ctrl + D" name="shortcut" class="contextualMenu-shortcut" />
+        </ui:VisualElement>
+        <ui:VisualElement name="delButtonContainer" class="contextualMenu-buttonContainer">
+            <ui:Button text="Delete" name="delBtn" class="contexualMenu-button" style="font-size: 18px; -unity-text-align: middle-left; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(93, 93, 93, 0);" />
+            <ui:Label text="Del" name="shortcut" class="contextualMenu-shortcut" />
+        </ui:VisualElement>
+        <ui:VisualElement name="updateDownloadedButtonContainer" class="contextualMenu-buttonContainer">
+            <ui:Button text="Update" name="updateDownloadedBtn" class="contexualMenu-button" style="font-size: 18px; -unity-text-align: middle-left; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(93, 93, 93, 0);" />
+            <ui:Label name="shortcut" class="contextualMenu-shortcut" />
+        </ui:VisualElement>
+        <ui:VisualElement name="deleteDownloadedButtonContainer" class="contextualMenu-buttonContainer">
+            <ui:Button text="Delete Downloaded" name="deleteDownloadedBtn" class="contexualMenu-button" style="font-size: 18px; -unity-text-align: middle-left; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(93, 93, 93, 0);" />
+            <ui:Label name="shortcut" class="contextualMenu-shortcut" />
+        </ui:VisualElement>
+        <ui:VisualElement name="updateAssetButtonContainer" class="contextualMenu-buttonContainer">
+            <ui:Button text="Update Asset" name="updateAssetdBtn" class="contexualMenu-button" style="font-size: 18px; -unity-text-align: middle-left; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(93, 93, 93, 0);" />
+            <ui:Label name="shortcut" class="contextualMenu-shortcut" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

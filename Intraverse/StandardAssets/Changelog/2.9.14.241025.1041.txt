@@ -1,0 +1,15 @@
+<b>Intraverse 2.9.14.241025.1041 -  <i>25/10/2024 10:42</i></b>
+ 
+Knowns issues :
+	- Spawning object via Intraverse SDK has bad performances
+	- Graph Editor dropdowns can lead to poor performance in certain cases
+
+Features :
+	- [Graph Editor] Add "Binding" as a new variable type
+
+Fixes : 
+	- [UI] UI performance improvements
+	- [Graph Editor] Spawn Object Node : fix bundle spawning
+	- [Graph Editor] Fix Xnor tooltip 
+Compatible with Loader 0.4.1 
+Compatible with UMI3D SDK 2.9.b.241021

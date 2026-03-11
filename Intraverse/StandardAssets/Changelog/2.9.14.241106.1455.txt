@@ -1,0 +1,29 @@
+<b>Intraverse 2.9.14.241106.1455 -  <i>06/11/2024 15:00</i></b>
+ 
+Features
+
+Fixes
+	- [UI] Fix dropdowns leading sometimes to poor performances
+
+	- [Graph Editor] Send Notification node added
+	- [Graph Editor] Old Spawn Object node (with preview loaded in Sketcher) is back but marked as deprecated
+	- [Graph Editor] fix anchors not correctly displayed for custom events
+	- [Graph Editor] Fix user Null reference exception in Add user action
+	- [Graph Editor] Component Graph Multi Editable
+	- [Graph Editor] Component Graph fix undo redo not working correctly
+	- [Graph Editor] Add a node to prevent a user to unmute itself
+	- [Graph Editor] Add an event when a user is talking
+	- [Graph Editor] Add a node to clear a list
+
+SDK
+	- [Intraverse.GraphEditor.View.CustomElement.GenericInput.GenericInputFactory] [Deprecated]
+	- [Intraverse.Common.GenericUIElement.InputFieldFactory] [Added] : replace GenericInputFactory
+
+	- [Generic UI] Intraverse.Common.GenericUIElement.IntraverseFieldFactory uses Intraverse.Common.GenericUIElement.CustomElements
+	- [InputFieldFactory.SetDataInputFromMultipleValues][Added] : set value from multiple values
+
+	- [Other] Dlls no longer contain tests
+	- Update UMI3D SDK
+ 
+Compatible with Loader 0.4.1 
+Compatible with UMI3D SDK 2.9.b.241106

@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="sceneItem" style="justify-content: space-between;">
+        <Style src="hierarchyItem.uss" />
+        <ui:VisualElement name="space" style="height: 3px;" />
+        <ui:VisualElement name="foldout" style="flex-direction: row; justify-content: flex-start;">
+            <ui:VisualElement style="flex-direction: row; flex-grow: 1; align-items: center; overflow: hidden;">
+                <ui:Button name="exploreToggle" style="border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; width: 14px; height: 14px; margin-left: 0; margin-top: 0; margin-bottom: 0; margin-right: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; background-color: rgba(0, 0, 0, 0); min-width: 14px;">
+                    <ui:VisualElement name="icon" style="width: 7px; height: 7px; margin-left: auto; margin-right: auto; margin-top: auto; margin-bottom: auto;" />
+                </ui:Button>
+                <ui:Label text="Label" name="itemName" style="-unity-font: url(&apos;/Assets/Fonts/ArialUnicodeMS.ttf&apos;); color: rgb(142, 142, 142); margin-left: 10px; flex-grow: 1; overflow: hidden;" />
+                <ui:Button name="dataSourceButton" style="background-image: url(&apos;/Assets/Sprites/AssetExplorer/data-source-explorer.png&apos;); margin-left: 0; margin-right: 15px; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; width: 16px; height: 16px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(93, 93, 93, 0); display: none;" />
+                <ui:TextField picking-mode="Ignore" value="filler text" text="filler text" name="itemChangeNameInput" class="texfieldModifyName" style="height: 95%; min-height: 0; display: none; visibility: visible; font-size: 12px; flex-grow: 1; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; border-left-width: 0; border-top-left-radius: 0;" />
+            </ui:VisualElement>
+            <ui:Button name="hideToggle" class="eyeBack eyeBck" style="background-color: rgb(35, 35, 35); width: 8px; height: 13px; -unity-font-style: bold; color: rgb(255, 255, 255);" />
+        </ui:VisualElement>
+        <ui:VisualElement name="dataSourcesContainer" style="margin-right: 0; margin-left: 35px;" />
+        <ui:VisualElement name="foldoutContent" />
+    </ui:VisualElement>
+    <ui:VisualElement name="reorganizationBorder" style="height: 3px; padding-left: 20px;">
+        <Style src="hierarchyItem.uss" />
+    </ui:VisualElement>
+</ui:UXML>

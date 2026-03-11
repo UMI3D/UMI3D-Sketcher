@@ -1,0 +1,57 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="customVector3Field" src="project://database/Assets/Scripts/UI/UXML/Resources/CustomElements/customVector3Field.uxml?fileID=9197481963319205126&amp;guid=82464293a14791c4689af129d2f07d75&amp;type=3#customVector3Field" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/Resources/Style/UI_DTM.uss?fileID=7433441132597879392&amp;guid=0230b64f16886934aad943e9966e0854&amp;type=3#UI_DTM" />
+    <ui:Foldout text="Gate Component" class="white-foldout inspectorSpaceWithVector3">
+        <ui:VisualElement name="properties">
+            <ui:TextField picking-mode="Ignore" label="Name" value="Default Name" text="Default Name" name="nameInput" class="textFieldFloat customInput" style="margin-bottom: 5px;" />
+            <ui:TextField picking-mode="Ignore" label="Label" value="Default Labem" text="Default Label" name="labelInput" class="textFieldFloat customInput" style="margin-bottom: 5px;" />
+            <ui:Label text="Spawn Point" display-tooltip-when-elided="true" name="Label" style="padding-left: 0; padding-right: 0;" />
+            <ui:VisualElement style="border-left-color: rgb(138, 138, 138); border-left-width: 1px; padding-left: 7px; margin-left: 7px;">
+                <ui:TextField picking-mode="Ignore" label="Radius" value="Default Name" text="Default Name" name="spawnPointRadiusInput" class="textFieldFloat customInput" style="margin-bottom: 2px;" />
+                <ui:Instance template="customVector3Field" name="spawnPointOffsetInput" />
+                <ui:TextField picking-mode="Ignore" label="Orientation (°)" value="Default Name" text="Default Name" name="spawnOrientationInput" class="textFieldFloat customInput" style="margin-bottom: 2px;" />
+            </ui:VisualElement>
+            <ui:Toggle label="Interaction" name="isAnInteractionInput" class="toggle-on" style="margin-left: 0; margin-right: 0; margin-top: 5px; margin-bottom: 5px;" />
+            <ui:VisualElement name="interactionContainer">
+                <ui:Label text="Interact Zone" display-tooltip-when-elided="true" style="padding-left: 0; padding-right: 0;" />
+                <ui:VisualElement style="margin-left: 7px; padding-left: 7px; border-left-width: 1px; border-left-color: rgb(138, 138, 138);">
+                    <ui:TextField picking-mode="Ignore" label="Distance" value="Default Name" text="Default Name" name="interactionDistanceInput" class="textFieldFloat customInput" style="margin-bottom: 2px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="multiSelectInteractionInformationContainer">
+                <ui:Label text="Interact Zone" display-tooltip-when-elided="true" style="padding-left: 0; padding-right: 0;" />
+                <ui:VisualElement style="margin-left: 7px; padding-left: 7px; border-left-width: 1px; border-left-color: rgb(138, 138, 138);">
+                    <ui:Label text="You have selected multiple gate components that have different &quot;Interaction&quot; state, the interaction properties are hidden until the &quot;Interaction&quot; state is the same for every gate selected." display-tooltip-when-elided="true" style="white-space: normal;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement style="margin-top: 10px; flex-direction: row; height: 26px; flex-shrink: 1; flex-grow: 0; justify-content: center; width: 100%;">
+                <ui:Button text="None" display-tooltip-when-elided="true" name="noneColliderButton" style="width: 33%; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0; border-top-left-radius: 0; border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; border-left-color: rgba(255, 255, 255, 0); border-right-color: rgba(255, 255, 255, 0); border-top-color: rgba(255, 255, 255, 0); border-bottom-color: rgba(255, 255, 255, 0);" />
+                <ui:Button text="Cylinder" display-tooltip-when-elided="true" name="cylinderColliderButton" style="width: 33%; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0; border-top-left-radius: 0; border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; border-left-color: rgba(255, 255, 255, 0); border-right-color: rgba(255, 255, 255, 0); border-top-color: rgba(255, 255, 255, 0); border-bottom-color: rgba(255, 255, 255, 0);" />
+                <ui:Button text="Box" display-tooltip-when-elided="true" name="boxColliderButton" style="width: 33%; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-bottom-left-radius: 0; border-top-left-radius: 0; border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; border-left-color: rgba(255, 255, 255, 0); border-right-color: rgba(255, 255, 255, 0); border-top-color: rgba(255, 255, 255, 0); border-bottom-color: rgba(255, 255, 255, 0);" />
+            </ui:VisualElement>
+            <ui:VisualElement name="collidersContainer" style="border-left-color: rgb(255, 255, 255); border-right-color: rgb(255, 255, 255); border-top-color: rgb(255, 255, 255); border-bottom-color: rgb(255, 255, 255); border-left-width: 2px; border-right-width: 2px; border-top-width: 0; border-bottom-width: 2px; flex-grow: 0; width: 99%; padding-left: 4px; padding-right: 4px; padding-top: 4px; padding-bottom: 4px;">
+                <ui:VisualElement name="noneColliderContainer" style="display: none;">
+                    <ui:Label text="No Collider, No Properties" display-tooltip-when-elided="true" style="-unity-text-align: upper-center; white-space: normal;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="cylinderColliderContainer" style="display: none;">
+                    <ui:Instance template="customVector3Field" name="cylinderColliderOffsetInput" />
+                    <ui:TextField picking-mode="Ignore" label="Radius" value="Default Name" text="Default Name" name="cylinderColliderRadiusInput" class="textFieldFloat customInput" style="margin-bottom: 5px;" />
+                    <ui:TextField picking-mode="Ignore" label="Height" value="Default Name" text="Default Name" name="cylinderColliderHeightInput" class="textFieldFloat customInput" style="margin-bottom: 5px;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="boxColliderContainer" style="display: none;">
+                    <ui:Instance template="customVector3Field" name="boxColliderOffsetInput" />
+                    <ui:TextField picking-mode="Ignore" label="Width" value="Default Name" text="Default Name" name="boxColliderWidthInput" class="textFieldFloat customInput" style="margin-bottom: 5px;" />
+                    <ui:TextField picking-mode="Ignore" label="Height" value="Default Name" text="Default Name" name="boxColliderHeightInput" class="textFieldFloat customInput" style="margin-bottom: 5px;" />
+                    <ui:TextField picking-mode="Ignore" label="Depth" value="Default Name" text="Default Name" name="boxColliderDepthInput" class="textFieldFloat customInput" style="margin-bottom: 5px;" />
+                    <ui:TextField picking-mode="Ignore" label="Angle" value="Default Name" text="Default Name" name="boxColliderAngleInput" class="textFieldFloat customInput" style="margin-bottom: 5px;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="multiSelectColliderInformationContainer" style="display: flex;">
+                    <ui:Label text="You have selected multiple gate components that have different &quot;Collider&quot; state, the collider properties are hidden until the &quot;Collider&quot; state is the same for every gate selected." display-tooltip-when-elided="true" style="white-space: normal;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement style="flex-direction: row-reverse; margin-top: 5px;">
+            <ui:Button name="remove" class="bin" style="width: 19px; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; height: 19px; background-color: rgba(255, 242, 0, 0); -unity-background-scale-mode: scale-to-fit;" />
+        </ui:VisualElement>
+    </ui:Foldout>
+</ui:UXML>

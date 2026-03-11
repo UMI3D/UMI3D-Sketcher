@@ -1,0 +1,12 @@
+<b>Intraverse 2.10.3.250519.1530 -  <i>19/05/2025 15:31</i></b>
+ 
+Fixes :
+- [Asset Explorer] Fix default rooms without colliders
+
+Features :
+- [Graph Editor][Beta] : global variables have a new setting "launch parameter". If checked, these variables are available as launch paramaters on the Portal
+
+Intraverse SDK :
+-  [MetadataManager.GetUserData][Added] New version GetUserData with new parameters. 
+Compatible with Loader 0.5.0 
+Compatible with UMI3D SDK 2.9.b.250325

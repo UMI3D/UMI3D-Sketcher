@@ -1,0 +1,4 @@
+<b>Intraverse 2.5.9.220901.1612  -  <i>23/08/2022 09:40</i></b>
+
++ Update to umi3d sdk 2.5.b.220901
++ Add a kick-user endpoint

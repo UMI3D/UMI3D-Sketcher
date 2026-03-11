@@ -1,0 +1,8 @@
+<b>Intraverse 2.9.13.241003.1600 -  <i>03/10/2024 16:06</i></b>
+ 
+Sketcher modifications
+
+[Addons] if you re-import an addon with the same version number, the new version override the previous one
+[Intraverse Event] Fix event loading from save. 
+Compatible with Loader 0.4.1 
+Compatible with UMI3D SDK 2.9.b.240910

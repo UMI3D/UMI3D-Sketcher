@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Scripts/UI/UXML/ImportAssetsPanel/dropAssetEntry.uss?fileID=7433441132597879392&amp;guid=4f1773c96ff99614fbfb99e7335a87eb&amp;type=3#dropAssetEntry" />
+    <Style src="project://database/Assets/Scripts/UI/Inspector/InspectorField/inspector-field-style.uss?fileID=7433441132597879392&amp;guid=ca80918453e77bb48980edfe8dcbdb79&amp;type=3#inspector-field-style" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/UpdateAssetsPanel/updateAssetEntry.uss?fileID=7433441132597879392&amp;guid=5e58468e3e46cd24b997d170beaeb55c&amp;type=3#updateAssetEntry" />
+    <ui:VisualElement name="UpdateAssetEntry" style="justify-content: center; padding-left: 13px;">
+        <ui:VisualElement name="foldout" style="flex-direction: row; justify-content: flex-start; height: 26px;">
+            <ui:VisualElement style="flex-direction: row; flex-grow: 1; align-items: center; overflow: hidden; border-right-width: 1px; border-right-color: rgb(85, 85, 85); margin-right: 10px; justify-content: space-between;">
+                <ui:Label text="Label" name="itemName" style="-unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(142, 142, 142); margin-left: 10px; overflow: hidden; width: auto;" />
+                <ui:VisualElement name="warningNotUpdated" style="width: 25px; height: 25px; min-width: 25px; max-width: 25px; min-height: 25px; max-height: 25px; background-image: url(&apos;project://database/Packages/com.unity.timeline/Editor/StyleSheets/Images/Shared/TimelineWarning.png?fileID=2800000&amp;guid=1732e542f535d374bbfa7565fc78414e&amp;type=3#TimelineWarning&apos;); margin-right: 8px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="formatInputContainer" style="width: 160px; align-items: center; justify-content: center; min-width: 160px; border-right-width: 1px; border-left-color: rgb(85, 85, 85); border-right-color: rgb(85, 85, 85); border-top-color: rgb(85, 85, 85); border-bottom-color: rgb(85, 85, 85); padding-left: 4px; padding-right: 4px;">
+                <ui:Label text="Default" display-tooltip-when-elided="true" name="formatInput" style="width: 95%; height: 22px; -unity-text-align: middle-center;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="min-width: 300px; flex-direction: row; justify-content: space-between; max-width: 300px;">
+                <ui:Button text="Select an asset" display-tooltip-when-elided="true" name="selectAssetButton" />
+                <ui:Label text="Asset Path" display-tooltip-when-elided="true" name="newAssetPath" style="justify-content: flex-start; align-items: stretch; -unity-text-align: middle-center;" />
+                <ui:Button display-tooltip-when-elided="true" name="removeAssetButton" style="background-image: url(&apos;project://database/Assets/Sprites/Factory/IconCross.png?fileID=2800000&amp;guid=f097a99131b81fb45b8c35aa4aba63a0&amp;type=3#IconCross&apos;); background-color: rgba(88, 88, 88, 0); border-left-color: rgba(255, 255, 255, 0); border-right-color: rgba(255, 255, 255, 0); border-top-color: rgba(255, 255, 255, 0); border-bottom-color: rgba(255, 255, 255, 0); width: 25px; height: 25px; -unity-background-image-tint-color: rgb(0, 0, 0);" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="foldoutContent" style="display: none; flex-grow: 1; width: auto;" />
+    </ui:VisualElement>
+</ui:UXML>

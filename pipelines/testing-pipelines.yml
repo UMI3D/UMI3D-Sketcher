@@ -1,0 +1,23 @@
+trigger: 'none'
+
+pool: 'Unity Build Pool'
+
+variables:
+    unityProjectPath: '$(Build.Repository.LocalPath)/Intraverse'
+
+steps:
+- checkout: self
+  clean: false
+
+- task: UnityTestTask@1
+  inputs:
+    batchMode: true
+    testMode: editMode
+    unityProjectPath: '$(unityProjectPath)'
+    unityVersion: '$(unityVersion)'
+
+- task: PublishTestResults@2
+  condition: always()
+  inputs:
+    testResultsFormat: 'NUnit'
+    testResultsFiles: '**/Test Results/*.xml'

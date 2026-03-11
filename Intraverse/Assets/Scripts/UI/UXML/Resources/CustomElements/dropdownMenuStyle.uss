@@ -1,0 +1,33 @@
+.dropdownMenu {
+    width: 191px;
+    position: absolute;
+    border-left-color: rgb(32, 32, 32);
+    border-right-color: rgb(32, 32, 32);
+    border-top-color: rgb(32, 32, 32);
+    border-bottom-color: rgb(32, 32, 32);
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    background-color: rgb(52, 52, 52);
+}
+
+.dropdownMenu > .unity-button {
+    background-color: rgba(0, 0, 0, 0);
+    color: white;
+    border-width: 0;
+    height: 14px;
+    -unity-text-align: middle-left;
+    padding: 0;
+}
+
+.dropdownMenu > .unity-button:hover {
+    background-color: rgba(100, 100, 100, 0.5);
+}
+
+.dropdownMenu > .dropdownItemSelected {
+    color: rgb(255, 170, 42);
+}
+
+.dropdownMenu > Label {
+    color: white;
+}

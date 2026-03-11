@@ -1,0 +1,67 @@
+<b>Intraverse 2.9.6.240620.0945 -  <i>20/06/2024 09:45</i></b>
+ 
+Known issues
+    - [Graph Editor] Contextual menu loses focus sometimes when a node search begins
+
+Migration from 2.9.5 :
+    - Get Component Node has changed, Type input must be re assigned
+    
+Features 
+    - [Main Menu] Add error popup when a environment upload to the Portal fails
+
+    - [Viewport] Add "User/Get All Users" node
+
+    - [File Explorer] Default location of file explorer is now the last directory used to perform the same action.
+
+    - [Graph Editor] Add "User/Get All Users" node
+    - [Graph Editor] Add "Utility/List/List Operations" node to perform operations between two lists (such as union, intersection, addiction, etc)
+    - [Graph Editor] Add Duplicate (Ctrl + D) shortcut to duplicate nodes
+    - [Graph Editor] Add Select All (Ctrl + A) shortcut to select all nodes
+    - [Graph Editor] New node anchor ui to get better feedback when creating links
+    - [Graph Editor] Open all graphs which were open when a save is loaded
+    - [Graph Editor] Add "User/Get All Users" node
+    - [Graph Editor] Add "Flow/Switch Case" and "Utility/Logic/Value Switch Case" nodes
+    - [Graph Editor] Add "Yield" node to wait for a frame
+    - [Graph Editor] Add a list of nodes to create tools : "Object/Interaction/Create Tool", "Object/Interaction/Add Interaction To Tool", "Object/Interaction/Project Tool","Object/Interaction/Unproject Tool", "Object/Interaction/Remove Interaction From Tool"
+    - [Graph Editor] Add "Math/Calculus/Rotate Vector" to multiply a vector by a quaternion
+    - [Graph Editor] "Create Interaction" node has two new outputs : bone position and bone rotation
+    - [Graph Editor] Add nodes to iterate through lists : Do, Where and Select
+    - [Graph Editor] Graph can be duplicated
+    - [Graph Editor] Contextual menu added on graphs inside right inspector to rename, delete and duplicate them
+    - [Graph Editor] Add "Object/Destroy Object" node to destroy nodes created by "Spawn Object" node
+    - [Graph Editor] Add a "Documentation" button to open node manual. The manual can also be opened by clicking on "?" icon in node headers.
+    - [Graph Editor] Add a list nodes : "List Length", "List Insert", "List Get Element At", "List Remove At"
+    - [Graph Editor] "List contains" node returns element index if it's contained
+    - [Graph Editor] Improvement of contextual menu search field to find nodes (check made with or without blanck space now)
+
+    - [Other] Add default Gate to environments when no one was added
+
+Fixes 
+    - [Server Settings Popup] Fix mumble ip/mumble http inverted when saved
+
+    - [UI] Popups no longer movable when a textinput is selected
+
+    - [Graph Editor] Random pin colors are now brighter to be more visible
+    - [Graph Editor] Add Interaction Node correctly removes interaction it added when server stops
+    - [Graph Editor] Vectors fields are correctly displayed for variable in the left inspector
+    - [Graph Editor] Fix remanent link when deleting a pin node
+    - [Graph Editor] Prevent undesired node copy/paste when users try to copy/paste strings in textfields
+    - [Graph Editor] Links are now kept when copy/pasting nodes
+    - [Graph Editor] Fix unexpected pin linking behaviors
+    - [Graph Editor] Fix saves downloaded from Portal with all graphs lost
+    - [Graph Editor] Fix contextual menu display
+    - [Graph Editor] May fixes and improvements with pin nodes
+    - [Graph Editor] Fix some inconsistencies with Get Component Node
+    - [Graph Editor] Positions of pasted node are centered around the mouse
+    - [Graph Editor] Undo and redo of half pin node is correctly handled
+    - [Graph Editor] Fix node links not correctly drawn sometimes
+    - [Graph Editor] Fix "Random" node
+
+    - [Other] Retrograding the Sketcher version should not cause infinite loading
+
+Intraverse SDK :
+    - [Modified] GraphAnchor.Canlink renamed to GraphAnchor.CanLink
+    - [Modified] GraphAnchor.CanLink now returns a bool instead of a bool? (check comments for more information)
+    - [Added] GraphAnchor.Tags to add tags to your anchors to suggest a display to the view. Tags can be found inside Intraverse.GraphEditor.Common.Model.Tags class 
+Compatible with Loader 0.4.0 
+Compatible with UMI3D SDK 2.9.b.240604

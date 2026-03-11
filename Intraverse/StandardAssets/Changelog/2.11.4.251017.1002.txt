@@ -1,0 +1,30 @@
+<b>Intraverse 2.11.4.251017.1002 -  <i>17/10/2025 10:02</i></b>
+ 
+Fixes :
+
+- [Addon] Resolution of a rare case where the add-on is not build correctly (without DLL)
+- [Graph Editor] Fix old graph save retro compatibility.
+- [Graph Editor] Function return actual computed outputs
+
+
+Features :
+- [Graph Editor] : LLM Request node added
+- [Graph Editor] all graph types are now edited in the same window
+- [Graph Editor] Sub graph node returns now the subgraph instance instead of its type
+
+API :
+
+- [ComponentProvider][Added] A dedicated class to convert node types
+- [GraphUpdate][Added] A dedicated class to update graph saves
+- [IAddonStartUp][Added] A dedicated class to execute code when an addon startups/unloads. Documentation section has been added (How-to-guides/Other/Addon Start Up )
+- [Class][Add] Add a IUser interface in Intraverse.Common. The Graph Editor converter can handle conversion between IUser and UMI3DUser.
+- [Class][Add] Add a IMetadataService service in Intraverse.Common.Service.
+- [Class][Modified] Metadata request class moved into Intraverse.Common.Service.Metadata.
+- [Class][Modified] MetadataManager implement the IMetadataService.
+- [Class][Modified] The GraphEditor services provider have a IMedataService service.
+- [GraphEditorController.InternalReadGraphFile][Added]
+- [IGraphEditorController.AddGraphType][Added] : a method to register a new graph type that can be created
+- [IGraphEditorController.RemoveGraphType][Added]
+- [IGraphEditorController.ImportGraph][Added] a method to import a graph and its dependencies from a GraphSaveData 
+Compatible with Loader 0.6.0 
+Compatible with UMI3D SDK 2.9.b.250526

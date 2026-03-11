@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Scripts/UI/UXML/UI_MainMenu.uss?fileID=7433441132597879392&amp;guid=b0d718152ba158547be0b0bfda3c6b3f&amp;type=3#UI_MainMenu" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/Main.uss?fileID=7433441132597879392&amp;guid=06c0d2f0575535049b3c8895b58971aa&amp;type=3#Main" />
+    <ui:Foldout text="Material" class="inspectorSpace white-foldout" style="-unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgba(255, 255, 255, 0.95);">
+        <ui:VisualElement name="overriders">
+            <ui:VisualElement style="border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px; border-top-left-radius: 3px; border-bottom-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; border-left-color: rgb(48, 48, 48); border-right-color: rgb(48, 48, 48); border-top-color: rgb(48, 48, 48); border-bottom-color: rgb(36, 36, 36); background-color: rgb(88, 88, 88); padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; margin-left: 10px;">
+                <ui:Foldout text=" Overriders" style="flex-grow: 1; flex-shrink: 0; padding-bottom: 3px;">
+                    <ui:ListView focusable="true" name="OverridersList" style="flex-grow: 1; flex-shrink: 0; height: 100%;" />
+                </ui:Foldout>
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-direction: row;">
+                <ui:VisualElement style="flex-shrink: 0; width: auto; height: 20px;" />
+                <ui:Button text="+&#10;" display-tooltip-when-elided="true" name="addOverrider" style="border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: 0; border-right-width: 0; padding-top: 1px; -unity-font-style: bold; -unity-text-align: upper-center; margin-top: 0; margin-bottom: 1px; border-top-width: 1px; position: absolute; top: -1px; left: auto; width: 20px; height: 20px; right: 33px; border-top-color: rgb(88, 88, 88); background-color: rgb(88, 88, 88); border-bottom-left-radius: 3px; border-left-width: 1px; border-bottom-width: 1px; padding-left: 6px; padding-right: 6px; padding-bottom: 1px; margin-left: 3px; bottom: auto; border-left-color: rgb(48, 48, 48); border-right-color: rgb(48, 48, 48); border-bottom-color: rgb(36, 36, 36);" />
+                <ui:Button text="-" display-tooltip-when-elided="true" name="removeOverrider" style="border-top-left-radius: 0; border-top-right-radius: 0; border-bottom-left-radius: 0; margin-left: 0; border-left-width: 0; padding-top: 0; -unity-font-style: bold; -unity-text-align: upper-center; margin-top: 0; border-top-width: 1px; position: absolute; top: -1px; left: auto; height: 20px; width: 20px; right: 10px; border-top-color: rgb(88, 88, 88); background-color: rgb(88, 88, 88); border-right-width: 1px; border-bottom-width: 1px; border-bottom-right-radius: 3px; margin-right: 3px; margin-bottom: 1px; padding-left: 6px; padding-right: 6px; padding-bottom: 1px; bottom: auto; border-left-color: rgb(48, 48, 48); border-right-color: rgb(48, 48, 48); border-bottom-color: rgb(36, 36, 36);" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label text="There is no material to be overrided" display-tooltip-when-elided="true" name="notOverridableLabel" style="-unity-text-align: upper-center; -unity-font-style: normal; color: rgba(196, 196, 196, 0.65);" />
+        <ui:VisualElement style="flex-wrap: wrap-reverse;">
+            <ui:Button name="remove" style="background-image: url(&apos;project://database/Assets/Sprites/Bin.png?fileID=21300000&amp;guid=3e63d7f4bf0fa8a4f8567e06ed6d2379&amp;type=3#Bin&apos;); -unity-background-scale-mode: scale-to-fit; width: 19px; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(93, 93, 93, 0);" />
+        </ui:VisualElement>
+    </ui:Foldout>
+</ui:UXML>

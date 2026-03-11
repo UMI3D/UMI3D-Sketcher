@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style path="Style/UI_DTM" />
+    <ui:VisualElement style="flex-direction: row;">
+        <ui:Slider picking-mode="Ignore" label="Slider" value="24.9" high-value="100" name="custom-slider-slider" style="flex-grow: 1;" />
+        <ui:TextField picking-mode="Ignore" value="filler text" text="0" name="custom-slider-textfield" style="width: 50px;" />
+    </ui:VisualElement>
+</ui:UXML>

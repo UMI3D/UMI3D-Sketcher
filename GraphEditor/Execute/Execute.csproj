@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+	 <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+	<DisableMSBuildAssemblyCopyCheck>true</DisableMSBuildAssemblyCopyCheck>
+  </PropertyGroup>
+  <ItemGroup>
+	<PackageReference Include="Microsoft.Build" Version="17.14.8" />
+	<PackageReference Include="Microsoft.Build.Framework" Version="17.14.8">
+		<DisableMSBuildAssemblyCopyCheck>true</DisableMSBuildAssemblyCopyCheck>
+	</PackageReference>
+	<PackageReference Include="Microsoft.Build.Locator" Version="1.9.1">
+		<DisableMSBuildAssemblyCopyCheck>true</DisableMSBuildAssemblyCopyCheck>
+	</PackageReference>
+	<PackageReference Include="Microsoft.Build.Utilities.Core" Version="17.14.8">
+		<DisableMSBuildAssemblyCopyCheck>true</DisableMSBuildAssemblyCopyCheck>
+	</PackageReference>
+
+</ItemGroup>
+
+</Project>

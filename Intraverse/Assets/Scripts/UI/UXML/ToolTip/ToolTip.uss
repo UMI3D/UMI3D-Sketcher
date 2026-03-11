@@ -1,0 +1,24 @@
+.tooltip_std {
+    min-width: 10px;
+    min-height: 10px;
+    background-color: rgb(24, 24, 24);
+    border-left-color: rgb(0, 0, 0);
+    border-right-color: rgb(0, 0, 0);
+    border-top-color: rgb(0, 0, 0);
+    border-bottom-color: rgb(0, 0, 0);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-top-left-radius: 2px;
+    border-bottom-left-radius: 2px;
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+    font-size: 11px;
+    -unity-text-align: middle-center;
+    color: rgb(233, 233, 233);
+    flex-grow: 0;
+    flex-wrap: wrap;
+    white-space: normal;
+    max-width: 100px;
+}

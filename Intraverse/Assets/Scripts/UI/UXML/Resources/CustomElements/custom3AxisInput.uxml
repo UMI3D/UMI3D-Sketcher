@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <DigitalTwinMaker.Inspector.CustomAxis3Input class="tool-input-label" style="flex-direction: row; padding-bottom: 2px; align-items: center;">
+        <Style path="Style/UI_DTM" />
+        <Style src="/Assets/Scripts/UI/UXML/input-style.uss" />
+        <ui:Label text="Default Label" name="axis3InputLabel" class="textFieldVector3Label" />
+        <ui:VisualElement name="axis3Inputs" class="textFieldVector3" style="flex-direction: row;">
+            <ui:Toggle label="X" name="axis3InputX" value="true" class="toggle-on short-toggle" style="width: 40px;" />
+            <ui:Toggle label="Y" name="axis3InputY" value="true" class="toggle-on short-toggle" style="width: 40px;" />
+            <ui:Toggle label="Z" name="axis3InputZ" value="true" class="toggle-on short-toggle" style="width: 40px;" />
+        </ui:VisualElement>
+    </DigitalTwinMaker.Inspector.CustomAxis3Input>
+</ui:UXML>

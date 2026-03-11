@@ -1,0 +1,20 @@
+{
+    "name": "inetum.unityUtils.editor",
+    "rootNamespace": "",
+    "references": [
+        "Unity.Addressables",
+        "inetum.unityUtils",
+        "inetum.unityUtils.systemIO"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

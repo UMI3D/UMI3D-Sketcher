@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="UI_MainMenu.uss" />
+    <ui:Button name="VR" class="action-btn-side" style="width: 150px; height: 150px; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; align-items: center; justify-content: center; margin-left: 5px; margin-right: 5px; margin-top: 5px; margin-bottom: 5px;">
+        <ui:VisualElement name="icon" picking-mode="Ignore" class="action-btn-side-icon" style="background-image: url(&apos;/Assets/Sprites/iconVR.png&apos;); background-color: rgba(255, 255, 255, 0); width: 140px; height: 140px; margin-bottom: 5px; -unity-background-scale-mode: stretch-to-fill;" />
+        <ui:Label text="VR Scenario" name="label" picking-mode="Ignore" class="white h4" style="max-width: 95%; height: 22px; position: absolute; bottom: 5px;" />
+    </ui:Button>
+    <ui:Button name="XRStories" class="action-btn-side" style="width: 150px; height: 150px; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; align-items: center; justify-content: center; margin-left: 5px; margin-right: 5px; margin-top: 5px; margin-bottom: 5px;">
+        <ui:VisualElement name="icon" picking-mode="Ignore" class="action-btn-side-icon" style="background-image: url(&apos;/Assets/Sprites/icon360.png&apos;); background-color: rgba(255, 255, 255, 0); width: 120px; height: 120px; margin-bottom: 15px;" />
+        <ui:Label text="360 Video Scenario" name="label" picking-mode="Ignore" class="white h4" style="white-space: normal; max-width: 95%; height: 22px; position: absolute; bottom: 5px;" />
+    </ui:Button>
+</ui:UXML>

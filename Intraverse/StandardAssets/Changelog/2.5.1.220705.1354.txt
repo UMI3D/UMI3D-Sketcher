@@ -1,0 +1,6 @@
+<b>Intraverse 2.5.1.220705.1354  -  <i>05/07/2022 13:54</i></b>
+
++ Added Metadata system (For devs)
++ Added Parameters system (For devs)
+
++ Bunch of fixes to make everything work together with the World Controller and Factory.

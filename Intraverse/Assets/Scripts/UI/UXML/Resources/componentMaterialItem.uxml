@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="dropdownMenuNoLabel" src="CustomElements/dropdownMenuNoLabel.uxml" />
+    <Style src="Style/UI_DTM.uss" />
+    <ui:VisualElement name="MaterialListItem" class="materialListItemContent" style="margin-left: 5px; margin-right: 5px; margin-top: 5px; margin-bottom: 5px; padding-left: 3px; padding-right: 3px; padding-top: 3px; padding-bottom: 3px; border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px; border-top-left-radius: 2px; border-bottom-left-radius: 2px; border-top-right-radius: 2px; border-bottom-right-radius: 2px; display: flex;">
+        <DigitalTwinMaker.Inspector.CustomAssetInput style="overflow: hidden;">
+            <ui:Instance template="dropdownMenuNoLabel" name="dropdownMenuNoLabel" style="margin-top: 5px; margin-bottom: 5px; margin-right: 5px; margin-left: 5px;" />
+            <ui:VisualElement style="height: 50px; width: 100%; flex-direction: row; justify-content: flex-end; padding-right: 5px; padding-left: 10px;">
+                <ui:VisualElement style="width: auto; flex-grow: 1; flex-shrink: 0; flex-direction: column; align-items: flex-end; padding-right: 5px;">
+                    <ui:Label text="Asset name" name="assetNameLabel" style="color: rgb(196, 196, 196); margin-left: 10px; overflow: hidden; justify-content: center; -unity-text-align: upper-right; width: auto; flex-direction: column; -unity-font-style: bold;" />
+                    <ui:Label text="Asset type" name="assetTypeLabel" style="color: rgba(196, 196, 196, 0.68); margin-left: 10px; overflow: hidden; justify-content: center; -unity-text-align: upper-right; width: auto; flex-direction: column; -unity-font-style: italic;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="assetInputPreviewContainer" style="height: 50px; width: 50px; background-color: rgb(32, 32, 32); border-left-color: rgb(142, 142, 142); border-right-color: rgb(142, 142, 142); border-top-color: rgb(142, 142, 142); border-bottom-color: rgb(142, 142, 142); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; border-top-left-radius: 3px; border-bottom-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; min-width: 50px; min-height: 50px; align-items: center; justify-content: center;">
+                    <ui:VisualElement name="assetInputPreview" style="width: 90%; height: 90%; -unity-background-scale-mode: scale-to-fit; padding-top: 10px;">
+                        <ui:Label text="Placeholder" name="assetInputPlaceHolder" style="white-space: normal; overflow: hidden;" />
+                    </ui:VisualElement>
+                    <ui:Button text="✕" name="deleteBtn" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; width: 10px; height: 10px; border-left-color: rgb(142, 142, 142); border-right-color: rgb(142, 142, 142); border-top-color: rgb(142, 142, 142); border-bottom-color: rgb(142, 142, 142); position: absolute; top: 2px; right: 2px; font-size: 8px; color: rgb(142, 142, 142);" />
+                    <ui:Button name="editBtn" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; width: 10px; height: 10px; position: absolute; top: 2px; font-size: 8px; color: rgb(142, 142, 142); left: 2px; background-image: url(&apos;/Assets/Sprites/gear-icon-hover.png&apos;); -unity-background-scale-mode: scale-to-fit; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-color: rgba(56, 56, 56, 0);" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label text="Impossible to find [...]" name="customAssetInputError" class="error-txt" style="color: rgb(230, 61, 61); white-space: normal;" />
+        </DigitalTwinMaker.Inspector.CustomAssetInput>
+    </ui:VisualElement>
+</ui:UXML>
