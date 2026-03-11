@@ -1,0 +1,137 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Foldout text="[Component Name]" class="white-foldout inspectorSpaceWithVector3">
+        <ui:VisualElement name="SkeletonPoseOnInteractionContainer" style="height: auto;">
+            <ui:VisualElement name="GlobalParametersContainer">
+                <DigitalTwinMaker.Inspector.InspectorToggleField name="t_is_symmetrical" label="Is symmetrical" value="false" />
+                <DigitalTwinMaker.Inspector.InspectorDropdownStringField name="dd_bone" label="Detected bone" style="flex-direction: column; height: auto; max-height: none;" />
+                <DigitalTwinMaker.Inspector.InspectorDropdownStringField name="dd_bone_couple" label="Detected bone couple" style="flex-direction: column; height: auto; max-height: none;" />
+                <DigitalTwinMaker.Inspector.InspectorFloatField label="Distance (m)" name="ff_distance" style="padding-top: 0;" />
+                <DigitalTwinMaker.Inspector.InspectorToggleField name="t_ignore_height" label="Cylindrical zone" value="false" />
+            </ui:VisualElement>
+            <ui:VisualElement name="c_proximity_mode" style="padding-top: 0; margin-top: 10px;">
+                <DigitalTwinMaker.Inspector.InspectorToggleField label="On proximity" name="t_enabled" value="false" />
+                <ui:VisualElement name="c_mode_parameters" style="margin-left: 10px; border-left-color: rgb(103, 103, 103); border-left-width: 2px; border-top-left-radius: 5px; border-bottom-left-radius: 5px; padding-left: 2px;">
+                    <ui:VisualElement name="pose_container" style="flex-direction: column;">
+                        <ui:Label text="Proximity pose" display-tooltip-when-elided="true" style="align-items: flex-start; width: 25%;" />
+                        <DigitalTwinMaker.Inspector.InspectorAssetField name="pose_asset_field" placeholder="Drag &amp; drop pose asset" style="align-items: stretch; right: auto; left: auto; width: auto; flex-direction: column;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="c_symmetry">
+                        <DigitalTwinMaker.Inspector.InspectorToggleField name="t_use_symmetrical_pose" label="Use symmetrical pose" style="border-left-color: rgb(103, 103, 103);" />
+                        <ui:VisualElement name="c_symmetry_parameters" style="padding-left: 2px; border-left-color: rgb(103, 103, 103); border-top-left-radius: 5px; border-left-width: 2px; margin-left: 5px;">
+                            <DigitalTwinMaker.Inspector.InspectorToggleField name="t_is_original_pose_left_based" label="Is original pose left based" style="visibility: visible; display: none;" />
+                            <DigitalTwinMaker.Inspector.InspectorToggleField name="t_create_symmetrical_pose_auto" label="Create symmetrical pose automatically" style="display: none;" />
+                            <ui:VisualElement name="symmetrical_pose_container" style="flex-direction: column;">
+                                <ui:Label text="Symmetrical pose" display-tooltip-when-elided="true" style="align-items: flex-start; width: 25%;" />
+                                <DigitalTwinMaker.Inspector.InspectorAssetField name="symmetrical_pose_asset_field" placeholder="Drag &amp; drop pose asset" style="align-items: stretch; right: auto; left: auto; width: auto; flex-direction: column;" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="c_snapping" style="padding-top: 10px;">
+                        <ui:VisualElement name="Anchored_container" style="height: auto; display: flex;">
+                            <DigitalTwinMaker.Inspector.InspectorToggleField label="Is Anchored ?" name="tf_anchored" style="visibility: visible; display: flex;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="c_anchoring_parameters" style="margin-left: 5px; padding-left: 2px; border-left-width: 2px; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 0; border-bottom-right-radius: 0; border-left-color: rgb(103, 103, 103); border-right-color: rgba(0, 0, 0, 0); border-top-color: rgba(0, 0, 0, 0); border-bottom-color: rgba(0, 0, 0, 0);">
+                            <ui:VisualElement name="AnchoringType_container" style="height: auto; display: flex;">
+                                <DigitalTwinMaker.Inspector.InspectorDropdownStringField label="Anchoring Type" name="dd_anchortype" style="visibility: visible; display: flex;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="RelativeBone_container" style="height: auto; display: flex;">
+                                <DigitalTwinMaker.Inspector.InspectorDropdownStringField label="Bone Reference" name="af_relativebone" style="visibility: visible; display: flex;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="PositionOffset_container" style="height: auto; display: flex;">
+                                <DigitalTwinMaker.Inspector.InspectorVector3Field label="Position Offset" name="vf_posoffset" style="visibility: visible; display: flex;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="RotationOffset_container" style="height: auto; display: flex;">
+                                <DigitalTwinMaker.Inspector.InspectorVector3Field label="Rotation Offset" name="vf_rotoffset" style="visibility: visible; display: flex;" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="c_selection_mode" style="padding-top: 0; margin-top: 10px;">
+                <DigitalTwinMaker.Inspector.InspectorToggleField name="t_enabled" label="On selection" />
+                <ui:VisualElement name="c_mode_parameters" style="padding-left: 2px; margin-left: 10px; border-left-color: rgb(103, 103, 103); border-left-width: 2px; border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px;">
+                    <ui:VisualElement name="pose_container" style="flex-direction: column;">
+                        <ui:Label text="Selection pose" display-tooltip-when-elided="true" style="align-items: flex-start; width: 25%;" />
+                        <DigitalTwinMaker.Inspector.InspectorAssetField name="pose_asset_field" placeholder="Drag &amp; drop pose asset" style="align-items: stretch; right: auto; left: auto; width: auto; flex-direction: column;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="c_symmetry">
+                        <DigitalTwinMaker.Inspector.InspectorToggleField name="t_use_symmetrical_pose" label="Use symmetrical pose" />
+                        <ui:VisualElement name="c_symmetry_parameters" style="padding-left: 2px; border-left-color: rgb(103, 103, 103); border-top-left-radius: 5px; border-left-width: 2px; margin-left: 5px;">
+                            <DigitalTwinMaker.Inspector.InspectorToggleField name="t_is_original_pose_left_based" label="Is original pose left based" style="display: none;" />
+                            <DigitalTwinMaker.Inspector.InspectorToggleField name="t_create_symmetrical_pose_auto" label="Create symmetrical pose automatically" style="display: none;" />
+                            <ui:VisualElement name="symmetrical_pose_container" style="flex-direction: column;">
+                                <ui:Label text="Symmetrical pose" display-tooltip-when-elided="true" style="align-items: flex-start; width: 25%;" />
+                                <DigitalTwinMaker.Inspector.InspectorAssetField name="symmetrical_pose_asset_field" placeholder="Drag &amp; drop pose asset" style="align-items: stretch; right: auto; left: auto; width: auto; flex-direction: column;" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="c_snapping" style="padding-top: 10px;">
+                        <ui:VisualElement name="Anchored_container" style="height: auto; display: flex;">
+                            <DigitalTwinMaker.Inspector.InspectorToggleField label="Is Anchored ?" name="tf_anchored" style="visibility: visible; display: flex;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="c_anchoring_parameters" style="margin-left: 5px; padding-left: 2px; border-left-width: 2px; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 0; border-bottom-right-radius: 0; border-left-color: rgb(103, 103, 103); border-right-color: rgba(0, 0, 0, 0); border-top-color: rgba(0, 0, 0, 0); border-bottom-color: rgba(0, 0, 0, 0);">
+                            <ui:VisualElement name="AnchoringType_container" style="height: auto; display: flex;">
+                                <DigitalTwinMaker.Inspector.InspectorDropdownStringField label="Anchoring Type" name="dd_anchortype" style="visibility: visible; display: flex;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="RelativeBone_container" style="height: auto; display: flex;">
+                                <DigitalTwinMaker.Inspector.InspectorDropdownStringField label="Bone Reference" name="af_relativebone" style="visibility: visible; display: flex;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="PositionOffset_container" style="height: auto; display: flex;">
+                                <DigitalTwinMaker.Inspector.InspectorVector3Field label="Position Offset" name="vf_posoffset" style="visibility: visible; display: flex;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="RotationOffset_container" style="height: auto; display: flex;">
+                                <DigitalTwinMaker.Inspector.InspectorVector3Field label="Rotation Offset" name="vf_rotoffset" style="visibility: visible; display: flex;" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="c_manipulation_mode" style="padding-top: 0; margin-top: 10px;">
+                <DigitalTwinMaker.Inspector.InspectorToggleField name="t_enabled" label="On manipulation" />
+                <ui:VisualElement name="c_mode_parameters" style="padding-left: 2px; margin-left: 10px; -unity-text-outline-width: 0; border-left-width: 2px; border-left-color: rgb(103, 103, 103); border-top-left-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px;">
+                    <ui:VisualElement name="c_no_event_warning" style="display: flex;">
+                        <ui:Label text="This mode requires an interaction on the node. Make sure that an interaction component is added before this component." display-tooltip-when-elided="true" name="Warning" style="white-space: normal; -unity-font-style: normal; color: rgb(176, 176, 176); visibility: visible; display: flex; font-size: 10px; left: 10px;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="pose_container" style="flex-direction: column;">
+                        <ui:Label text="Manipulation pose" display-tooltip-when-elided="true" style="align-items: flex-start; width: 25%;" />
+                        <DigitalTwinMaker.Inspector.InspectorAssetField name="pose_asset_field" placeholder="Drag &amp; drop pose asset" style="align-items: stretch; right: auto; left: auto; width: auto; flex-direction: column;" />
+                    </ui:VisualElement>
+                    <DigitalTwinMaker.Inspector.InspectorFloatField label="Trigger duration (s)" name="ff_trigger_duration" style="visibility: visible; display: flex;" />
+                    <ui:VisualElement name="c_symmetry" style="display: flex;">
+                        <DigitalTwinMaker.Inspector.InspectorToggleField name="t_use_symmetrical_pose" label="Use symmetrical pose" />
+                        <ui:VisualElement name="c_symmetry_parameters" style="padding-left: 2px; border-left-color: rgb(103, 103, 103); border-top-left-radius: 5px; border-left-width: 2px; margin-left: 5px;">
+                            <DigitalTwinMaker.Inspector.InspectorToggleField name="t_is_original_pose_left_based" label="Is original pose left based" style="display: none;" />
+                            <DigitalTwinMaker.Inspector.InspectorToggleField name="t_create_symmetrical_pose_auto" label="Create symmetrical pose automatically" style="display: none;" />
+                            <ui:VisualElement name="symmetrical_pose_container" style="flex-direction: column;">
+                                <ui:Label text="Symmetrical pose" display-tooltip-when-elided="true" style="align-items: flex-start; width: 25%;" />
+                                <DigitalTwinMaker.Inspector.InspectorAssetField name="symmetrical_pose_asset_field" placeholder="Drag &amp; drop pose asset" style="align-items: stretch; right: auto; left: auto; width: auto; flex-direction: column;" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="c_snapping" style="padding-top: 10px;">
+                        <ui:VisualElement name="Anchored_container" style="height: auto; display: flex;">
+                            <DigitalTwinMaker.Inspector.InspectorToggleField label="Is Anchored ?" name="tf_anchored" style="visibility: visible; display: flex;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="c_anchoring_parameters" style="margin-left: 5px; padding-left: 2px; border-left-width: 2px; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 0; border-bottom-right-radius: 0; border-left-color: rgb(103, 103, 103); border-right-color: rgba(0, 0, 0, 0); border-top-color: rgba(0, 0, 0, 0); border-bottom-color: rgba(0, 0, 0, 0);">
+                            <ui:VisualElement name="AnchoringType_container" style="height: auto; display: flex;">
+                                <DigitalTwinMaker.Inspector.InspectorDropdownStringField label="Anchoring Type" name="dd_anchortype" style="visibility: visible; display: flex;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="RelativeBone_container" style="height: auto; display: flex;">
+                                <DigitalTwinMaker.Inspector.InspectorDropdownStringField label="Bone Reference" name="af_relativebone" style="visibility: visible; display: flex;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="PositionOffset_container" style="height: auto; display: flex;">
+                                <DigitalTwinMaker.Inspector.InspectorVector3Field label="Position Offset" name="vf_posoffset" style="visibility: visible; display: flex;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="RotationOffset_container" style="height: auto; display: flex;">
+                                <DigitalTwinMaker.Inspector.InspectorVector3Field label="Rotation Offset" name="vf_rotoffset" style="visibility: visible; display: flex;" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="remove_container" style="height: auto;">
+            <ui:Button name="remove" style="background-image: url(&apos;project://database/Assets/Sprites/Bin.png?fileID=21300000&amp;guid=3e63d7f4bf0fa8a4f8567e06ed6d2379&amp;type=3#Bin&apos;); -unity-background-scale-mode: scale-to-fit; width: 19px; border-left-color: rgba(93, 93, 93, 0); border-right-color: rgba(93, 93, 93, 0); border-top-color: rgba(93, 93, 93, 0); border-bottom-color: rgba(93, 93, 93, 0); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; background-color: rgba(76, 76, 76, 0); right: 0; position: absolute; top: 5px; bottom: 0; height: 19px;" />
+        </ui:VisualElement>
+    </ui:Foldout>
+</ui:UXML>

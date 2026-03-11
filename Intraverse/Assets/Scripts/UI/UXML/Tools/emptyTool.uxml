@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:Foldout text="Foldout" name="containerFoldout" class="white-foldout">
+        <ui:Label text="Drag and drop a tool from the Tool Explorer to add a behavior" style="margin-top: 5px; width: 90%; white-space: normal; color: rgba(209, 209, 209, 255);" />
+    </ui:Foldout>
+</ui:UXML>

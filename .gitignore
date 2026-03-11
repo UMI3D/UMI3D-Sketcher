@@ -1,0 +1,11 @@
+﻿################################################################################
+# Ce fichier .gitignore a été automatiquement créé par Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
+/Intraverse/mod
+/Packages
+/Dll
+/Intraverse/dtmod
+/Intraverse/tmp
+/Dll.zip

@@ -1,0 +1,138 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="Loading" src="project://database/Assets/Scripts/UI/UXML/Resources/Loading.uxml?fileID=9197481963319205126&amp;guid=deba4feee34a6224885759147968f8c7&amp;type=3#Loading" />
+    <ui:Template name="factoryTemplateEntry" src="project://database/Assets/Scripts/UI/UXML/factoryTemplateEntry.uxml?fileID=9197481963319205126&amp;guid=3fbcdbfdc66bbdb46b0105732f6f4d1d&amp;type=3#factoryTemplateEntry" />
+    <ui:Template name="selectProjectTypeInput" src="project://database/Assets/Scripts/UI/UXML/selectProjectTypeInput.uxml?fileID=9197481963319205126&amp;guid=a5ae93670dbe24b438d4718fc3c73ac2&amp;type=3#selectProjectTypeInput" />
+    <ui:Template name="AddonView" src="project://database/Assets/Scripts/UI/UXML/AddonView.uxml?fileID=9197481963319205126&amp;guid=878611a0974401a4bb2b4f40a80523b2&amp;type=3#AddonView" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/UI_MainMenu.uss?fileID=7433441132597879392&amp;guid=b0d718152ba158547be0b0bfda3c6b3f&amp;type=3#UI_MainMenu" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/AddonView.uss?fileID=7433441132597879392&amp;guid=e9514c5f73d2af04493e4564b9244739&amp;type=3#AddonView" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/factoryTableEntry.uss?fileID=7433441132597879392&amp;guid=9e229b52872e0e947a93b92c43d85b06&amp;type=3#factoryTableEntry" />
+    <ui:VisualElement name="main-menu" style="flex-grow: 1; flex-direction: column-reverse;">
+        <ui:VisualElement name="container" style="display: flex;">
+            <ui:VisualElement name="side-menu-left" class="bck-grey-2" style="justify-content: space-between;">
+                <ui:VisualElement name="actions-menu">
+                    <ui:Button name="home-btn" tooltip="This is the home button" class="action-btn-side">
+                        <ui:VisualElement name="home-action-icon" picking-mode="Ignore" class="action-btn-side-icon" style="background-image: url(&apos;project://database/Assets/Sprites/Home.png?fileID=21300000&amp;guid=897439830a078f446b76eb2de1f88ba1&amp;type=3#Home&apos;); background-color: rgba(255, 255, 255, 0);" />
+                        <ui:Label text="Home" name="home-label" picking-mode="Ignore" class="white h4" />
+                    </ui:Button>
+                    <ui:Button name="open-btn" tooltip="Opens a saved DTM" class="action-btn-side">
+                        <ui:VisualElement name="open-action-icon" picking-mode="Ignore" class="action-btn-side-icon" style="background-color: rgba(76, 76, 76, 0); background-image: url(&apos;project://database/Assets/Sprites/Open.png?fileID=21300000&amp;guid=c9cc98afc557191489618e0da0ea3d37&amp;type=3#Open&apos;);" />
+                        <ui:Label text="Open" name="new-label" picking-mode="Ignore" class="h4" />
+                    </ui:Button>
+                    <ui:Button name="new-btn" tooltip="Creates a new project" class="action-btn-side">
+                        <ui:VisualElement name="new-action-icon" picking-mode="Ignore" class="action-btn-side-icon" style="background-color: rgba(76, 76, 76, 0); background-image: url(&apos;project://database/Assets/Sprites/New.png?fileID=21300000&amp;guid=a94c6e336b72d7d4284c4de29c23c673&amp;type=3#New&apos;);" />
+                        <ui:Label text="New" name="new-label" picking-mode="Ignore" class="h4" />
+                    </ui:Button>
+                    <ui:Button name="import-scenario-btn" class="action-btn-side">
+                        <ui:VisualElement name="import-scenario-action-icon" picking-mode="Ignore" class="action-btn-side-icon" style="background-image: url(&apos;project://database/Assets/Sprites/Factory/IconBtnImport.png?fileID=21300000&amp;guid=9072e887bcc814640a193c116884e5d9&amp;type=3#IconBtnImport&apos;); background-color: rgba(255, 255, 255, 0);" />
+                        <ui:Label text="Import" name="import-scenario-label" picking-mode="Ignore" class="white h4" />
+                    </ui:Button>
+                    <ui:Button name="new-scenario-btn" class="action-btn-side">
+                        <ui:VisualElement name="new-scenario-action-icon" picking-mode="Ignore" class="action-btn-side-icon" style="background-image: url(&apos;project://database/Assets/Sprites/Factory/IconNewScenar.png?fileID=21300000&amp;guid=6a9da74dea83e28499401ff89be71972&amp;type=3#IconNewScenar&apos;); background-color: rgba(255, 255, 255, 0); width: 35px;" />
+                        <ui:Label text="New" name="new-scenario-label" picking-mode="Ignore" class="white h4" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:Button display-tooltip-when-elided="true" name="version" style="width: 100%; flex-direction: row; justify-content: center; min-height: 32px; align-items: center; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0;">
+                    <ui:VisualElement name="version-icon" style="background-image: url(&apos;project://database/Assets/Sprites/Notification.png?fileID=21300000&amp;guid=7b4764f7b21db4e4e82c50141e056da4&amp;type=3#Notification&apos;); width: 20px; height: 20px; margin-right: 5px; -unity-background-image-tint-color: rgb(250, 167, 39); display: flex; flex-shrink: 0;" />
+                    <ui:Label text="2.9.12.260121.1455" display-tooltip-when-elided="true" name="version-number" style="flex-shrink: 0; color: rgb(192, 192, 192); -unity-text-align: middle-center; height: 20px; width: auto;" />
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement name="side-menu-right" class="bck-grey-3 table-file-date">
+                <ui:VisualElement name="project-table" class="side-menu-right-content" style="margin-top: 0; display: flex; visibility: visible; overflow: visible;">
+                    <ui:VisualElement name="refresh-and-return-header" style="height: 51px; flex-direction: row;">
+                        <ui:VisualElement style="width: 50%; flex-direction: row;">
+                            <ui:Button name="return-scenario-btn" class="bck-grey-1" style="width: 30px; height: 30px; padding-left: 1px; padding-right: 1px; margin-right: 0; margin-left: 0; margin-top: 0; margin-bottom: 0; padding-bottom: 1px; background-color: rgba(52, 52, 52, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0;">
+                                <ui:VisualElement name="return-action-icon" style="background-image: url(&apos;project://database/Assets/Sprites/Factory/back.png?fileID=21300000&amp;guid=38ef6778f7c358141adcc4b0ce362b52&amp;type=3#back&apos;); background-color: rgba(255, 255, 255, 0); width: 28px; height: 28px;" />
+                            </ui:Button>
+                            <ui:Button name="return-addon-btn" class="bck-grey-1" style="width: 30px; height: 30px; padding-left: 1px; padding-right: 1px; margin-right: 0; margin-left: 0; margin-top: 0; margin-bottom: 0; padding-bottom: 1px; background-color: rgba(52, 52, 52, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0;">
+                                <ui:VisualElement name="return-action-icon" style="background-image: url(&apos;project://database/Assets/Sprites/Factory/back.png?fileID=21300000&amp;guid=38ef6778f7c358141adcc4b0ce362b52&amp;type=3#back&apos;); background-color: rgba(255, 255, 255, 0); width: 28px; height: 28px;" />
+                            </ui:Button>
+                        </ui:VisualElement>
+                        <ui:VisualElement style="width: 50%; flex-direction: row-reverse;">
+                            <ui:Button name="refresh-scenario-btn" class="bck-grey-1" style="width: 30px; height: 30px; padding-left: 1px; padding-right: 1px; margin-right: 0; margin-left: 0; margin-top: 0; margin-bottom: 0; padding-bottom: 1px; background-color: rgba(52, 52, 52, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0;">
+                                <ui:VisualElement name="refresh-scenario-action-icon" style="background-image: url(&apos;project://database/Assets/Sprites/Factory/reload.png?fileID=21300000&amp;guid=71595a9145f8b124db76237edd2c4eb5&amp;type=3#reload&apos;); background-color: rgba(255, 255, 255, 0); width: 28px; height: 28px;" />
+                            </ui:Button>
+                            <ui:Button name="refresh-project-btn" class="bck-grey-1" style="width: 30px; height: 30px; padding-left: 1px; padding-right: 1px; margin-right: 0; margin-left: 0; margin-top: 0; margin-bottom: 0; padding-bottom: 1px; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(52, 52, 52, 0);">
+                                <ui:VisualElement name="refresh-project-action-icon" style="background-image: url(&apos;project://database/Assets/Sprites/Factory/reload.png?fileID=21300000&amp;guid=71595a9145f8b124db76237edd2c4eb5&amp;type=3#reload&apos;); background-color: rgba(255, 255, 255, 0); width: 28px; height: 28px;" />
+                            </ui:Button>
+                            <ui:Button name="refresh-addon-btn" class="bck-grey-1" style="width: 30px; height: 30px; padding-left: 1px; padding-right: 1px; margin-right: 0; margin-left: 0; margin-top: 0; margin-bottom: 0; padding-bottom: 1px; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(52, 52, 52, 0);">
+                                <ui:VisualElement name="refresh-addon-action-icon" style="background-image: url(&apos;project://database/Assets/Sprites/Factory/reload.png?fileID=21300000&amp;guid=71595a9145f8b124db76237edd2c4eb5&amp;type=3#reload&apos;); background-color: rgba(255, 255, 255, 0); width: 28px; height: 28px;" />
+                            </ui:Button>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label text="Projects" name="project-label" class="h3-orange" style="font-size: 18px;" />
+                    <ui:VisualElement name="table-description" style="width: auto; justify-content: flex-start; margin-right: 13px;">
+                        <ui:VisualElement name="table-header-name-container" style="flex-grow: 1; flex-direction: row; width: 50%; align-items: center;">
+                            <ui:Label text="Name" name="table-header-name" class="table-txt h4" style="flex-grow: 0; font-size: 16px; flex-shrink: 1; margin-right: 15px;" />
+                            <ui:VisualElement name="table-header-name-ascend" style="background-image: url(&apos;project://database/Assets/Sprites/ArrowReorderAscending.png?fileID=21300000&amp;guid=21b7dbf106e09024d8bb4c770e9756a5&amp;type=3#ArrowReorderAscending&apos;); width: 16px; height: 16px;" />
+                            <ui:VisualElement name="table-header-name-descend" style="background-image: url(&apos;project://database/Assets/Sprites/ArrowReorderDescending.png?fileID=21300000&amp;guid=eebb92f80f5d27f4aa8182e0df579741&amp;type=3#ArrowReorderDescending&apos;); width: 16px; height: 16px;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement style="flex-grow: 1; flex-direction: row; width: 50%;">
+                            <ui:VisualElement name="table-header-date1-container" style="flex-grow: 1; width: 50%; flex-direction: row; align-items: center;">
+                                <ui:Label text="Last Modification" name="table-header-date1" class="table-txt h4" style="font-size: 16px; flex-shrink: 1; flex-grow: 0; margin-right: 15px;" />
+                                <ui:VisualElement name="table-header-date1-ascend" style="background-image: url(&apos;project://database/Assets/Sprites/ArrowReorderAscending.png?fileID=21300000&amp;guid=21b7dbf106e09024d8bb4c770e9756a5&amp;type=3#ArrowReorderAscending&apos;); width: 16px; height: 16px;" />
+                                <ui:VisualElement name="table-header-date1-descend" style="background-image: url(&apos;project://database/Assets/Sprites/ArrowReorderDescending.png?fileID=21300000&amp;guid=eebb92f80f5d27f4aa8182e0df579741&amp;type=3#ArrowReorderDescending&apos;); width: 16px; height: 16px;" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="table-header-date2-container" style="flex-grow: 1; width: 50%; flex-direction: row; align-items: center;">
+                                <ui:Label text="Creation Date" name="table-header-date2" class="table-txt h4" style="font-size: 16px; flex-grow: 0; flex-shrink: 1; margin-right: 15px;" />
+                                <ui:VisualElement name="table-header-date2-ascend" style="background-image: url(&apos;project://database/Assets/Sprites/ArrowReorderAscending.png?fileID=21300000&amp;guid=21b7dbf106e09024d8bb4c770e9756a5&amp;type=3#ArrowReorderAscending&apos;); width: 16px; height: 16px;" />
+                                <ui:VisualElement name="table-header-date2-descend" style="background-image: url(&apos;project://database/Assets/Sprites/ArrowReorderDescending.png?fileID=21300000&amp;guid=eebb92f80f5d27f4aa8182e0df579741&amp;type=3#ArrowReorderDescending&apos;); width: 16px; height: 16px;" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="table-entries" style="flex-shrink: 1; flex-grow: 1; margin-bottom: 50px;">
+                        <ui:ScrollView name="table-entries-container" show-horizontal-scroller="false" show-vertical-scroller="true" style="flex-grow: 1; padding-bottom: 0; margin-bottom: 0; display: flex;" />
+                        <ui:Instance template="Loading" name="projectScenarioLoadingScreen" style="position: absolute; width: 100%; height: 100%; flex-shrink: 0; flex-grow: 1;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="new-scenario-content" style="flex-grow: 1; display: flex;">
+                        <ui:VisualElement name="scenarioNameContainer">
+                            <ui:TextField picking-mode="Ignore" label="Name" text="Name" name="scenario-name-input" class="addon-input" style="margin-right: 0; margin-left: 0;" />
+                            <ui:Label text="New Scenario Error" display-tooltip-when-elided="true" name="newScenarioError" style="padding-left: 13px; padding-right: 0; padding-top: 10px; padding-bottom: 0; white-space: normal; font-size: 18px; -unity-text-align: upper-left; color: rgb(255, 0, 0);" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="scenarioTemplateContainer" style="display: none;">
+                            <ui:VisualElement name="spacer" class="spacer" />
+                            <ui:Label text="Template" name="labelTemplate" class="h4-orange" style="display: flex;" />
+                            <ui:VisualElement name="spacer-small" class="spacer-small" style="display: flex;" />
+                            <ui:VisualElement name="template-content" style="align-items: flex-start; display: flex;">
+                                <ui:Instance template="factoryTemplateEntry" name="factoryTemplateEntry" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="scenarioProjectTypeContainer">
+                            <ui:VisualElement name="spacer" class="spacer" style="justify-content: center; display: flex;" />
+                            <ui:Label text="Template" name="labelProjectType" class="h4-orange" />
+                            <ui:VisualElement name="spacer-small" class="spacer-small" />
+                            <ui:Instance template="selectProjectTypeInput" name="scenario-type-input" style="flex-direction: row;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="scenarioAddonsContainer">
+                            <ui:VisualElement name="spacer" class="spacer" />
+                            <ui:Label text="Add-ons" name="labelAddOn" class="h4-orange" />
+                            <ui:VisualElement name="spacer-small" class="spacer-small" />
+                            <ui:Instance template="AddonView" name="AddonView" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="spacer" class="spacer" />
+                        <ui:VisualElement name="scenarioButtonsContainer" style="align-items: center;">
+                            <ui:Button text="Create" name="scenario-create" class="button-orange" style="width: 100px; height: 35px; align-items: center;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="trial-license-banner" style="background-color: rgb(255, 255, 0); min-height: 35px; justify-content: center; align-items: center; display: none;">
+            <ui:Label text="You are using a trial licence. This licence is limited to a non-commercial use of the Intraverse solution." display-tooltip-when-elided="true" name="trial-license-banner-text" style="-unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); font-size: 16px; color: rgb(0, 0, 0); -unity-font-style: bold; justify-content: flex-start; align-items: auto; display: flex;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="header" class="bck-grey-1" style="flex-direction: row; height: 75px; justify-content: space-between;">
+            <ui:VisualElement name="DTM-logo" style="width: 129px;" />
+            <ui:VisualElement name="accountFactory" style="height: 100%; flex-direction: row; align-items: center;">
+                <ui:VisualElement name="accountFactoryPicture" picking-mode="Ignore" style="height: 40px; width: 40px; background-color: rgb(128, 0, 128); border-top-left-radius: 20px; border-bottom-left-radius: 20px; border-top-right-radius: 20px; border-bottom-right-radius: 20px; margin-left: 8px; margin-right: 0; margin-top: 8px; margin-bottom: 8px; align-items: center; justify-content: center;">
+                    <ui:Label text="XX" display-tooltip-when-elided="true" name="accountFactoryInitials" picking-mode="Ignore" style="width: 30px; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; height: 20px; -unity-text-align: middle-center; font-size: 16px; -unity-font-style: bold; color: rgb(255, 255, 255);" />
+                </ui:VisualElement>
+                <ui:VisualElement picking-mode="Ignore" style="margin-left: 15px; margin-right: 15px;">
+                    <ui:Label text="Username" display-tooltip-when-elided="true" name="accountFactoryUsername" picking-mode="Ignore" style="font-size: 16px; color: rgb(255, 255, 255); padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0;" />
+                    <ui:Label text="email@mail.mail" display-tooltip-when-elided="true" name="accountFactoryEmail" picking-mode="Ignore" style="font-size: 12px; color: rgb(173, 173, 173); padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="accountFactoryMenu" style="position: absolute; top: 100%; right: 0; min-width: 100%; background-color: rgb(52, 52, 52);">
+                    <ui:Button text="Disconnect" name="accountFactoryDisconnect" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

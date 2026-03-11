@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:Button name="itemLeft">
+        <Style src="clickableAssetItem.uss" />
+        <ui:VisualElement name="itemIcon" />
+        <ui:Label text="Label" name="itemLabel" />
+    </ui:Button>
+</ui:UXML>

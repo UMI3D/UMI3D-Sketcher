@@ -1,0 +1,6 @@
+<b>Intraverse 2.5.6.220819.1500  -  <i>19/08/2022 15:00</i></b>
+
++ Update to umi3d sdk 2.5.b.220819
++ Zooming with Middle mouse and Control keys should not move focus point. 
++ When a component inspector displays a movable gizmo, focusing in the viewport should focus the component gizmo, not the object which has the component.
++ Grab for desktop users is now based on their viewpoint, no longer their head bones.

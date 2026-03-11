@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="node-dropdown" src="project://database/Assets/Scripts/UI/UXML/ProcessEditorWindow/node-dropdown.uxml?fileID=9197481963319205126&amp;guid=75fc833a9d7566f469d6d5fb87991944&amp;type=3#node-dropdown" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/ProcessEditorWindow/node-style.uss?fileID=7433441132597879392&amp;guid=f06149361b656d3429ab29563d546635&amp;type=3#node-style" />
+    <ui:VisualElement name="node" style="border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; position: absolute; left: 0; top: 0; width: 100px; align-items: center;">
+        <ui:VisualElement style="align-items: center; top: -4px;">
+            <ui:VisualElement name="node-container" style="width: 42px; height: 42px; border-top-left-radius: 50%; border-bottom-left-radius: 50%; border-top-right-radius: 50%; border-bottom-right-radius: 50%; border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px;">
+                <ui:VisualElement name="node-sub-container" style="width: 40px; height: 40px; position: absolute; top: 20px; left: 20px; transform-origin: left top;">
+                    <ui:VisualElement name="node-container" style="overflow: hidden; width: 40px; height: 40px; border-top-left-radius: 50%; border-bottom-left-radius: 50%; border-top-right-radius: 50%; border-bottom-right-radius: 50%; border-left-width: 4px; border-right-width: 4px; border-top-width: 4px; border-bottom-width: 4px; border-left-color: rgb(22, 160, 133); border-right-color: rgb(22, 160, 133); border-top-color: rgb(22, 160, 133); border-bottom-color: rgb(22, 160, 133); justify-content: center; align-items: center; position: absolute; left: -20px; top: -20px;">
+                        <ui:VisualElement name="node-container" style="overflow: hidden; width: 30px; height: 30px; border-top-left-radius: 50%; border-bottom-left-radius: 50%; border-top-right-radius: 50%; border-bottom-right-radius: 50%; border-left-width: 4px; border-right-width: 4px; border-top-width: 4px; border-bottom-width: 4px; border-left-color: rgb(22, 160, 133); border-right-color: rgb(22, 160, 133); border-top-color: rgb(22, 160, 133); border-bottom-color: rgb(22, 160, 133); justify-content: center; align-items: center;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="node-title" style="flex-direction: row; align-items: center; justify-content: flex-start;">
+                <ui:Label text="Event received" display-tooltip-when-elided="true" name="node-title-label" style="flex-grow: 1; -unity-text-align: upper-center; color: rgb(255, 255, 255); -unity-font-style: bold; white-space: normal; margin-top: 5px;" />
+            </ui:VisualElement>
+            <ui:Instance template="node-dropdown" name="event-received-input" style="width: 90px;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="port-output" class="node-port node-port-output" style="top: 12px; right: 17px;" />
+    </ui:VisualElement>
+</ui:UXML>

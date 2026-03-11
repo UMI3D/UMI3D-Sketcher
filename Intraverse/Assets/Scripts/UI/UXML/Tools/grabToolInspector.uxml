@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:Template name="cutomAssetInput" path="CustomElements/cutomAssetInput" />
+    <ui:Template name="colorInput" path="CustomElements/colorInput" />
+    <ui:Template name="dropdownMenu" path="CustomElements/dropdownMenu" />
+    <ui:Template name="custom3AxisInput" path="CustomElements/custom3AxisInput" />
+    <ui:Foldout text="Grab" name="containerFoldout" class="white-foldout inspectorSpaceForTool">
+        <Style path="Style/UI_DTM" />
+        <Style src="/Assets/Scripts/UI/UXML/input-style.uss" />
+        <ui:Foldout text="Menu settings" name="menuSettingsFoldout" class="white-foldout grey-label tool-foldout">
+            <ui:TextField picking-mode="Ignore" label="Name" value="Default Name" text="Default Name" name="nameInput" class="tool-textfield tool-input-label" />
+            <ui:Instance template="cutomAssetInput" name="iconInput" />
+        </ui:Foldout>
+        <ui:Foldout text="Ghost" name="ghostFoldout" class="white-foldout grey-label tool-foldout" style="display: none;">
+            <ui:VisualElement>
+                <ui:Toggle name="hasGhostInput" value="true" class="tool-input-label custom-toggle" />
+            </ui:VisualElement>
+            <ui:Instance template="colorInput" name="assetGhostColor" class="white-label" />
+            <ui:VisualElement />
+        </ui:Foldout>
+        <ui:Instance template="dropdownMenu" name="realeaseModeDropdown" class="white-label" style="display: none;" />
+        <ui:Foldout text="Constraints&#x9;" name="constraintsFoldout" class="white-foldout grey-label tool-foldout" style="margin-left: 15px; display: none;">
+            <ui:Instance template="dropdownMenu" name="constraintsReferentialDropdown" class="white-label" />
+            <ui:Instance template="custom3AxisInput" name="allowedAxisInput" class="white-label" />
+        </ui:Foldout>
+        <ui:VisualElement name="space" style="height: 2px;" />
+    </ui:Foldout>
+</ui:UXML> 

@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement style="align-items: flex-start; justify-content: space-between; margin-left: 15px; margin-right: 10px; flex-direction: row; white-space: nowrap;">
+        <ui:Foldout text="Foldout" name="AddonElementFoldout" value="true" style="flex-grow: 0; flex-wrap: nowrap;" />
+        <ui:VisualElement style="flex-direction: row;">
+            <ui:Button text="Refresh" display-tooltip-when-elided="true" name="AddonElementRefresh" />
+            <ui:Button text="Delete" display-tooltip-when-elided="true" name="Delete" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

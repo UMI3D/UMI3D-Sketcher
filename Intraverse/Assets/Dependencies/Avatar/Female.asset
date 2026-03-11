@@ -1,0 +1,316 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ae4a6a1ac0e18940b1cb2766bcda5cb, type: 3}
+  m_Name: Female
+  m_EditorClassIdentifier: 
+  Name: Woman
+  available: 1
+  size: 1.78
+  avatar:
+    variants:
+    - isLocalFile: 1
+      domain: 
+      path: '/private/default/Avatar_V2/avatar_v2_02.prefab.bundle '
+      format: unity_standalone_urp
+      extension: .bundle
+      isInBundle: 1
+      pathIfInBundle: Assets/3D_Content_Avatar/Prefabs/no_cloakroom/avatar_v2_02.prefab
+      metrics:
+        resolution: 100
+        size: 0
+      isInLibrary: 0
+      libraryKey: {fileID: 0}
+    - isLocalFile: 1
+      domain: 
+      path: '/private/android/Avatar_V2/avatar_v2_02.prefab.bundle '
+      format: unity_android_urp
+      extension: .bundle
+      isInBundle: 1
+      pathIfInBundle: Assets/3D_Content_Avatar/Prefabs/no_cloakroom/avatar_v2_02.prefab
+      metrics:
+        resolution: 100
+        size: 0
+      isInLibrary: 0
+      libraryKey: {fileID: 0}
+  binds:
+  - boneType: 13
+    rigName: Hips2
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 7
+    rigName: LeftUpLeg
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 9
+    rigName: LeftLeg
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 4
+    rigName: LeftFoot
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 8
+    rigName: LeftToeBase
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 17
+    rigName: RightUpLeg
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 19
+    rigName: RightLeg
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 14
+    rigName: RightFoot
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 18
+    rigName: RightToeBase
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 25
+    rigName: Spine
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 10
+    rigName: LeftShoulder
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 11
+    rigName: LeftArm
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 5
+    rigName: LeftForeArm
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 6
+    rigName: LeftHand
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 12
+    rigName: Neck
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 3
+    rigName: Head
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 20
+    rigName: RightShoulder
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 21
+    rigName: RightArm
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 15
+    rigName: RightForeArm
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 16
+    rigName: RightHand
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 24
+    rigName: Spine1
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 23
+    rigName: Spine2
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 42
+    rigName: RightHandThumb1
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 43
+    rigName: RightHandThumb2
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 44
+    rigName: RightHandThumb3
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 45
+    rigName: RightHandIndex1
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 46
+    rigName: RightHandIndex2
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 47
+    rigName: RightHandIndex3
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 48
+    rigName: RightHandMiddle1
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 49
+    rigName: RightHandMiddle2
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 50
+    rigName: RightHandMiddle3
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 51
+    rigName: RightHandRing1
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 52
+    rigName: RightHandRing2
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 53
+    rigName: RightHandRing3
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 54
+    rigName: RightHandPinky1
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 55
+    rigName: RightHandPinky2
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 56
+    rigName: RightHandPinky3
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 27
+    rigName: LeftHandThumb1
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 28
+    rigName: LeftHandThumb2
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 29
+    rigName: LeftHandThumb3
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 30
+    rigName: LeftHandIndex1
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 31
+    rigName: LeftHandIndex2
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 32
+    rigName: LeftHandIndex3
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 33
+    rigName: LeftHandMiddle1
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 34
+    rigName: LeftHandMiddle2
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 35
+    rigName: LeftHandMiddle3
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 36
+    rigName: LeftHandRing1
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 37
+    rigName: LeftHandRing2
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 38
+    rigName: LeftHandRing3
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 39
+    rigName: LeftHandPinky1
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 40
+    rigName: LeftHandPinky2
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  - boneType: 41
+    rigName: LeftHandPinky3
+    positionOffset: {x: 0, y: 0, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+  TagBindOffset: {x: 0, y: 0.5, z: 0}
+  movementSubskeletonData:
+    animatedSubkeletonBundleResource:
+      variants:
+      - isLocalFile: 1
+        domain: 
+        path: private\com.inetum.avataranimation\default\animation.prefab.bundle
+        format: unity_standalone_urp
+        extension: .bundle
+        isInBundle: 1
+        pathIfInBundle: Assets/Avatar/Animation.prefab
+        metrics:
+          resolution: 0
+          size: 2091.736
+        isInLibrary: 1
+        libraryKey: {fileID: 11400000, guid: 17171773ca6ac0a4b820190ba722becf, type: 2}
+      - isLocalFile: 1
+        domain: 
+        path: private\com.inetum.avataranimation\android\animation.prefab.bundle
+        format: unity_android_urp
+        extension: .bundle
+        isInBundle: 1
+        pathIfInBundle: Assets/Avatar/Animation.prefab
+        metrics:
+          resolution: 0
+          size: 2168.546
+        isInLibrary: 1
+        libraryKey: {fileID: 11400000, guid: 17171773ca6ac0a4b820190ba722becf, type: 2}
+    animatorStateNames:
+    - 
+  emotesSubskeletonData:
+    animatedSubkeletonBundleResource:
+      variants:
+      - isLocalFile: 1
+        domain: 
+        path: /private/com.inetum.emotes/default/emoteanimatorbundle.prefab.bundle
+        format: unity_standalone_urp
+        extension: .bundle
+        isInBundle: 1
+        pathIfInBundle: Assets/Samples/Embodiments/Models/EmoteAnimator.prefab
+        metrics:
+          resolution: 0
+          size: 231.378
+        isInLibrary: 1
+        libraryKey: {fileID: 11400000, guid: 6f914b132ea17eb498b02fc9baf6daba, type: 2}
+      - isLocalFile: 1
+        domain: 
+        path: private\com.inetum.emotes\android\emoteanimator.prefab.bundle
+        format: unity_android_urp
+        extension: .bundle
+        isInBundle: 1
+        pathIfInBundle: Assets/Samples/Embodiments/Models/EmoteAnimator.prefab
+        metrics:
+          resolution: 0
+          size: 231.409
+        isInLibrary: 1
+        libraryKey: {fileID: 11400000, guid: 6f914b132ea17eb498b02fc9baf6daba, type: 2}
+    animatorStateNames:
+    - Waving
+    - Yes
+    - No
+    - Dancing
+    - Dive Roll
+    emoteConfig: {fileID: 11400000, guid: c7c82306ebbd07b46b058592ff572e20, type: 2}

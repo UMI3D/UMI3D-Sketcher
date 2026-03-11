@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Scripts/UI/UXML/input-style.uss?fileID=7433441132597879392&amp;guid=9835e9728935de14181cf835a046daa0&amp;type=3#input-style" />
+    <Style path="Style/UI_DTM" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/Popup/OperationMaker/operation-maker-style.uss?fileID=7433441132597879392&amp;guid=1a89ea04a8c2d3842ad9a8db72ca66c6&amp;type=3#operation-maker-style" />
+    <ui:TextField picking-mode="Ignore" label="Operation name" name="operationName" class="textFieldFloat customInput" style="margin-bottom: 2px; margin-left: 0; width: 100%;" />
+    <ui:TextField picking-mode="Ignore" label="Operation label" name="operationLabel" class="textFieldFloat customInput" style="margin-bottom: 2px; margin-left: 0; width: 100%;" />
+    <ui:VisualElement style="flex-direction: row; display: none;">
+        <ui:TextField label="Detection time (VR)" value="0" text="0" name="validationTime" class="textFieldFloat customInput" style="margin-bottom: 2px; margin-left: 0; flex-grow: 1;" />
+        <ui:Label text="s" class="whiteText" />
+    </ui:VisualElement>
+</ui:UXML>

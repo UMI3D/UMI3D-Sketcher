@@ -1,0 +1,7 @@
+<b>Intraverse 2.5.12.220916.1549  -  <i>16/09/2022 15:49</i></b>
+
++ Update rooms to urp
++ Target frame rate set to 60fps
++ Remove useless button
++ Fix material overrider
++ Update to umi3d sdk 2.5.b.220916

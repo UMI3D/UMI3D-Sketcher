@@ -1,0 +1,4 @@
+<b>Intraverse 2.6.6.230405.1631 -  <i>05/04/2023 16:33</i></b>
+ 
+fix local library for bundle 
+Compatible with UMI3D SDK 2.6.r.230104

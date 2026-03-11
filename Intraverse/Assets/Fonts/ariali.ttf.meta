@@ -1,0 +1,27 @@
+fileFormatVersion: 2
+guid: cf3ce3d12bc35824c9dfefc8e6f54be3
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: Arial
+  fontNames:
+  - Arial
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: b3c400a24a4c0004e941ec6efa29dd64, type: 3}
+  - {fileID: 12800000, guid: 779850149d11ec246a606db53ec43918, type: 3}
+  - {fileID: 12800000, guid: a2e62508b5cc24147ac0e6a639cc5f37, type: 3}
+  - {fileID: 12800000, guid: 555250d9595f9b54baacacbaf49b02b0, type: 3}
+  - {fileID: 12800000, guid: 679d3cad19542c743b06184f49897632, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

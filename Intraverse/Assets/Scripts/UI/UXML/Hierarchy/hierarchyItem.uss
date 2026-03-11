@@ -1,0 +1,34 @@
+.arrowRightBck {
+}
+
+.arrowRightBck VisualElement {
+    background-image: url('/Assets/Sprites/arrow-right.png');
+    margin-left: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.arrowDownBck {
+}
+
+.arrowDownBck VisualElement {
+    background-image: url('/Assets/Sprites/arrow-down.png');
+    width: 5px;
+    height: 7px;
+}
+
+.foldoutHovered {
+    background-color: rgb(111, 111, 111);
+}
+
+.eyeBck {
+    background-image: url('/Assets/Sprites/Eye.png');
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.top {
+}
+
+.orangeBck {
+    background-color: rgb(255, 170, 42);
+}

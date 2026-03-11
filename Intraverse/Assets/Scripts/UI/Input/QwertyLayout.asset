@@ -1,0 +1,278 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0defaaa9cf895f5469a6a8ee49ccf663, type: 3}
+  m_Name: QwertyLayout
+  m_EditorClassIdentifier: 
+  escape:
+    shortcuts:
+    - inputs: 1b000000
+      control: 0
+      shift: 0
+      alt: 0
+  controls:
+    shortcuts:
+    - inputs: 31010000
+    - inputs: 32010000
+  shifts:
+    shortcuts:
+    - inputs: 30010000
+    - inputs: 2f010000
+  alts:
+    shortcuts:
+    - inputs: 34010000
+    - inputs: 33010000
+  enters:
+    shortcuts:
+    - inputs: 0d000000
+      control: 0
+      shift: 0
+      alt: 0
+    - inputs: 0d000000
+      control: 0
+      shift: 0
+      alt: 0
+  travellingForward:
+    shortcuts:
+    - inputs: 77000000
+      control: 0
+      shift: 0
+      alt: 0
+  travellingLeft:
+    shortcuts:
+    - inputs: 61000000
+      control: 0
+      shift: 0
+      alt: 0
+    - inputs: 14010000
+      control: 0
+      shift: 0
+      alt: 0
+  travellingBack:
+    shortcuts:
+    - inputs: 73000000
+      control: 0
+      shift: 0
+      alt: 0
+  travellingRight:
+    shortcuts:
+    - inputs: 64000000
+      control: 0
+      shift: 0
+      alt: 0
+    - inputs: 13010000
+      control: 0
+      shift: 0
+      alt: 0
+  travellingUp:
+    shortcuts:
+    - inputs: 11010000
+      control: 0
+      shift: 0
+      alt: 0
+  travellingDown:
+    shortcuts:
+    - inputs: 12010000
+      control: 0
+      shift: 0
+      alt: 0
+  travellingOrbitalRight:
+    shortcuts:
+    - inputs: 13010000
+      control: 1
+      shift: 0
+      alt: 0
+  travellingOrbitalLeft:
+    shortcuts:
+    - inputs: 14010000
+      control: 1
+      shift: 0
+      alt: 0
+  travellingOrbitalUp:
+    shortcuts:
+    - inputs: 11010000
+      control: 1
+      shift: 0
+      alt: 0
+  travellingOrbitalDown:
+    shortcuts:
+    - inputs: 12010000
+      control: 1
+      shift: 0
+      alt: 0
+  panoramicLeft:
+    shortcuts:
+    - inputs: 14010000
+      control: 0
+      shift: 0
+      alt: 1
+  panoramicRight:
+    shortcuts:
+    - inputs: 13010000
+      control: 0
+      shift: 0
+      alt: 1
+  panoramicUp:
+    shortcuts:
+    - inputs: 11010000
+      control: 0
+      shift: 0
+      alt: 1
+  panoramicDown:
+    shortcuts:
+    - inputs: 12010000
+      control: 0
+      shift: 0
+      alt: 1
+  transformTool:
+    shortcuts:
+    - inputs: 74000000
+      control: 0
+      shift: 0
+      alt: 0
+  cursorTool:
+    shortcuts:
+    - inputs: 63000000
+      control: 0
+      shift: 0
+      alt: 0
+  isolate:
+    shortcuts:
+    - inputs: 69000000
+      control: 1
+      shift: 0
+      alt: 0
+  nothing:
+    shortcuts:
+    - inputs: 64000000740000006d000000
+      control: 1
+      shift: 0
+      alt: 1
+  importLocalResources:
+    shortcuts:
+    - inputs: 69000000
+      control: 1
+      shift: 0
+      alt: 1
+  undo:
+    shortcuts:
+    - inputs: 7a000000
+      control: 1
+      shift: 0
+      alt: 0
+  redo:
+    shortcuts:
+    - inputs: 79000000
+      control: 1
+      shift: 0
+      alt: 0
+  selectAll:
+    shortcuts:
+    - inputs: 61000000
+      control: 1
+      shift: 0
+      alt: 0
+  startStopServer:
+    shortcuts:
+    - inputs: 70000000
+      control: 1
+      shift: 0
+      alt: 0
+  search:
+    shortcuts:
+    - inputs: 66000000
+      control: 1
+      shift: 0
+      alt: 0
+  closeProject:
+    shortcuts:
+    - inputs: 77000000
+      control: 1
+      shift: 0
+      alt: 0
+  rename:
+    shortcuts:
+    - inputs: 1b010000
+      control: 0
+      shift: 0
+      alt: 0
+  focus:
+    shortcuts:
+    - inputs: 66000000
+      control: 0
+      shift: 0
+      alt: 0
+  hide:
+    shortcuts:
+    - inputs: 68000000
+      control: 1
+      shift: 0
+      alt: 0
+  delete:
+    shortcuts:
+    - inputs: 7f000000
+      control: 0
+      shift: 0
+      alt: 0
+  save:
+    shortcuts:
+    - inputs: 73000000
+      control: 1
+      shift: 0
+      alt: 0
+  saveAs:
+    shortcuts:
+    - inputs: 73000000
+      control: 1
+      shift: 1
+      alt: 0
+  saveLocal:
+    shortcuts:
+    - inputs: 65000000
+      control: 1
+      shift: 1
+      alt: 0
+  exportToFactory:
+    shortcuts:
+    - inputs: 65000000
+      control: 1
+      shift: 0
+      alt: 0
+  cut:
+    shortcuts:
+    - inputs: 78000000
+      control: 1
+      shift: 0
+      alt: 0
+  copy:
+    shortcuts:
+    - inputs: 63000000
+      control: 1
+      shift: 0
+      alt: 0
+  paste:
+    shortcuts:
+    - inputs: 76000000
+      control: 1
+      shift: 0
+      alt: 0
+  duplicate:
+    shortcuts:
+    - inputs: 64000000
+      control: 1
+      shift: 0
+      alt: 0
+  extractSubGraph:
+    shortcuts:
+    - inputs: 65000000
+      control: 1
+      shift: 0
+      alt: 0

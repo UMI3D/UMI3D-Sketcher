@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="confirmationPopUp" class="popUp" style="top: 100px; left: 100px; width: 335px; padding-bottom: 25px; padding-right: 25px; padding-left: 25px;">
+        <Style path="Style/UI_DTM" />
+        <ui:Button name="closeConfirmationPopUp" class="closeButton" style="width: 10px; height: 10px; left: 152px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;/Assets/Sprites/Close.png&apos;);" />
+        <ui:Label text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean purus nisi, egestas sit amet nibh vel, pretium egestas libero. Ut consequat luctus tortor fringilla auctor." name="confirmationPopUpDescription" style="color: rgb(255, 255, 255); white-space: normal;" />
+        <ui:VisualElement name="spacing" style="height: 14px;" />
+        <ui:VisualElement name="buttons" style="flex-direction: row;">
+            <ui:Button text="Yes" name="confirmationPopUpOptionA" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px;" />
+            <ui:Button text="No" name="confirmationPopUpOptionB" class="popUpButton" style="margin-left: 40px; margin-right: 0; align-items: flex-start; height: 32px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

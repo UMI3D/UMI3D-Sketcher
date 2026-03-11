@@ -1,0 +1,5 @@
+<b>Intraverse 2.6.16.230706.1814 -  <i>06/07/2023 18:15</i></b>
+ 
++ Fix imported libraries id
++ Fix Material ui 
+Compatible with UMI3D SDK 2.6.p.280323

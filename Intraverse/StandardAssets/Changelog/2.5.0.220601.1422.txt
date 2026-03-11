@@ -1,0 +1,14 @@
+<b>Intraverse 2.5.0.220601.1422  -  <i>01/06/2022 14:56</i></b>
+
++ Added World Controller update : You can now navigate between environments !
++ Added a Gate Component to be able to navigate between environments in a World Controller.
++ Swapped Intraverse to URP ! Some models have been changed for them to work (the objects in the Intraverse Assets folder haven't been upgraded yet).
++ Annotations were improved to give better feedback to users.
++ Implemented a new save type : XR Stories.
++ Added the possibility to export as SCORM for an XR Story.
++ Added the Asset Explorer to the Process Editor.
++ Added a web server to be able to preview XR Stories.
++ Modified the Delete of an AbstractAsset to send less operations to user connected.
+
++ Fixed a crash happening when a user would leave an environment.
++ Fixed minor bugs with the Process Editor Tool and more.

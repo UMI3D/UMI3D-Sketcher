@@ -1,0 +1,32 @@
+{
+  "name": "com.utilities.encoder.ogg",
+  "displayName": "Utilities.Encoder.Ogg",
+  "description": "Simple library for Ogg encoding support.",
+  "keywords": [],
+  "version": "3.1.2",
+  "unity": "2021.3",
+  "documentationUrl": "https://github.com/RageAgainstThePixel/com.utilities.encoder.ogg#documentation",
+  "changelogUrl": "https://github.com/RageAgainstThePixel/com.utilities.encoder.ogg/releases",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RageAgainstThePixel/com.utilities.encoder.ogg.git"
+  },
+  "author": "Stephen Hodgson",
+  "url": "https://github.com/StephenHodgson",
+  "dependencies": {
+    "com.utilities.audio": "1.1.2"
+  },
+  "samples": [
+    {
+      "displayName": "OggRecording",
+      "description": "Contains sample scene with OggRecordingBehaviour that will progressively save clip to disk as it records, then plays back the recording.",
+      "path": "Samples~/OggRecording"
+    }
+  ],
+  "hideInEditor": false,
+  "type": "library",
+  "publishConfig": {
+    "registry": "https://package.openupm.com"
+  }
+}

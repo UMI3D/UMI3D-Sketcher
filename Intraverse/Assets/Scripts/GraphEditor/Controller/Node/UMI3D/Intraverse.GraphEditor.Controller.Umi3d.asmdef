@@ -1,0 +1,25 @@
+{
+    "name": "Intraverse.GraphEditor.Controller.Umi3d",
+    "rootNamespace": "",
+    "references": [
+        "GUID:ccabc3fe48adeb042b85f4d370907837",
+        "GUID:790b51f0603df044682ee8c2281dae2d",
+        "GUID:260f6d2a9a3243446ba8d9c686824226",
+        "GUID:86623230113704741b2575414446f181",
+        "GUID:d138a50c45267264083af6c9b49b8f23",
+        "GUID:d0bf4ea2ef3a7c74e9160b8995fd902b",
+        "GUID:6e34c4b4c3202a14eb95e0a784041765",
+        "GUID:108fc48c178584f4bbcab46278b3cbf2",
+        "GUID:608ff695b5b1d8f46a32962b70ec9792",
+        "GUID:bd1e79932365b4a42a92d7959336a91d"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

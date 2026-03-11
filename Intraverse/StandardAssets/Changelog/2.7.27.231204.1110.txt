@@ -1,0 +1,5 @@
+<b>Intraverse 2.7.27.231204.1110 -  <i>04/12/2023 11:11</i></b>
+ 
+Fix : 
+- Metadata id special characters escaped 
+Compatible with UMI3D SDK 2.7.b.231113

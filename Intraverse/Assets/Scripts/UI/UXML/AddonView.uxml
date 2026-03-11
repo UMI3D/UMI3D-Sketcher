@@ -1,0 +1,32 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Scripts/UI/UXML/AddonView.uss?fileID=7433441132597879392&amp;guid=e9514c5f73d2af04493e4564b9244739&amp;type=3#AddonView" />
+    <ui:VisualElement name="addon-search" class="addon-search" style="border-top-left-radius: 10px; border-bottom-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px;">
+        <ui:Button name="search-addon" class="addon-search-icon" style="padding-left: 1px; padding-right: 1px; margin-right: 0; margin-left: 0; margin-top: 0; margin-bottom: 0; padding-bottom: 1px; background-color: rgba(52, 52, 52, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0;">
+            <ui:VisualElement name="icon" style="background-image: url(&apos;project://database/Assets/Sprites/Factory/IconSearch.png?fileID=21300000&amp;guid=2f3d479d4369f6141bf97d6d38600ab7&amp;type=3#IconSearch&apos;); background-color: rgba(255, 255, 255, 0);" />
+        </ui:Button>
+        <ui:Button name="delete-addon" class="addon-search-icon" style="padding-left: 1px; padding-right: 1px; margin-right: 0; margin-left: 0; margin-top: 0; margin-bottom: 0; padding-bottom: 1px; background-color: rgba(52, 52, 52, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0;">
+            <ui:VisualElement name="icon" style="background-image: url(&apos;project://database/Assets/Sprites/Factory/IconCross.png?fileID=21300000&amp;guid=f097a99131b81fb45b8c35aa4aba63a0&amp;type=3#IconCross&apos;); background-color: rgba(255, 255, 255, 0); flex-shrink: 0;" />
+        </ui:Button>
+        <ui:TextField picking-mode="Ignore" text="filler text" name="addon-search-field" />
+    </ui:VisualElement>
+    <ui:VisualElement name="addon-content" style="margin-top: 5px; flex-grow: 1;">
+        <ui:VisualElement name="addon-table-header" class="addon-table-header" style="flex-shrink: 0; padding-top: 1px; padding-bottom: 1px;">
+            <ui:Button name="addon-table-header-selected" style="flex-grow: 0; width: 40px; flex-shrink: 0; flex-direction: row; justify-content: flex-start; overflow: visible; border-left-width: 0; border-left-color: rgb(255, 255, 255);">
+                <ui:VisualElement name="sort-down" style="background-image: url(&apos;project://database/Assets/Sprites/ArrowReorderDescending.png?fileID=21300000&amp;guid=eebb92f80f5d27f4aa8182e0df579741&amp;type=3#ArrowReorderDescending&apos;); width: 16px; height: 16px; margin-left: 8px; -unity-background-scale-mode: scale-to-fit; flex-shrink: 0; visibility: visible; display: flex; top: 1px;" />
+                <ui:VisualElement name="sort-up" style="background-image: url(&apos;project://database/Assets/Sprites/ArrowReorderAscending.png?fileID=21300000&amp;guid=21b7dbf106e09024d8bb4c770e9756a5&amp;type=3#ArrowReorderAscending&apos;); width: 16px; height: 16px; margin-left: 8px; -unity-background-scale-mode: scale-to-fit; flex-shrink: 0; visibility: visible; top: 1px;" />
+            </ui:Button>
+            <ui:Button text="Name" name="addon-table-header-name" style="width: 240px; flex-shrink: 0; flex-direction: row; justify-content: flex-start;">
+                <ui:VisualElement name="sort-down" style="background-image: url(&apos;project://database/Assets/Sprites/ArrowReorderDescending.png?fileID=21300000&amp;guid=eebb92f80f5d27f4aa8182e0df579741&amp;type=3#ArrowReorderDescending&apos;); width: 16px; height: 16px; margin-left: 40px; -unity-background-scale-mode: scale-to-fit; top: 1px;" />
+                <ui:VisualElement name="sort-up" style="background-image: url(&apos;project://database/Assets/Sprites/ArrowReorderAscending.png?fileID=21300000&amp;guid=21b7dbf106e09024d8bb4c770e9756a5&amp;type=3#ArrowReorderAscending&apos;); width: 16px; height: 16px; margin-left: 40px; -unity-background-scale-mode: scale-to-fit; top: 1px;" />
+            </ui:Button>
+            <ui:Label text="Version" name="addon-table-header-version" style="width: 120px;" />
+            <ui:Button text="Size" name="addon-table-header-size" style="width: 120px; flex-shrink: 0; flex-direction: row; justify-content: flex-start;">
+                <ui:VisualElement name="sort-down" style="background-image: url(&apos;project://database/Assets/Sprites/ArrowReorderDescending.png?fileID=21300000&amp;guid=eebb92f80f5d27f4aa8182e0df579741&amp;type=3#ArrowReorderDescending&apos;); width: 16px; height: 16px; margin-left: 40px; -unity-background-scale-mode: scale-to-fit; top: 1px;" />
+                <ui:VisualElement name="sort-up" style="background-image: url(&apos;project://database/Assets/Sprites/ArrowReorderAscending.png?fileID=21300000&amp;guid=21b7dbf106e09024d8bb4c770e9756a5&amp;type=3#ArrowReorderAscending&apos;); width: 16px; height: 16px; margin-left: 40px; -unity-background-scale-mode: scale-to-fit; flex-shrink: 0; margin-right: auto; top: 1px;" />
+            </ui:Button>
+            <ui:Label text="Description" name="addon-table-header-description" style="width: 300px;" />
+        </ui:VisualElement>
+        <ui:ScrollView scroll-deceleration-rate="0,135" elasticity="0,1" name="addon-table-container" focusable="true" vertical-scroller-visibility="AlwaysVisible" style="flex-shrink: 1; margin-bottom: 50px; border-left-color: rgb(63, 63, 66); border-right-color: rgb(63, 63, 66); border-top-color: rgb(63, 63, 66); border-bottom-color: rgb(63, 63, 66); border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px; max-height: 500px;" />
+        <ui:ListView focusable="True" name="old" style="flex-grow: 1; flex-shrink: 0; margin-bottom: 50px; border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px; border-left-color: rgb(63, 63, 66); border-right-color: rgb(63, 63, 66); border-top-color: rgb(63, 63, 66); border-bottom-color: rgb(63, 63, 66); display: none;" />
+    </ui:VisualElement>
+</ui:UXML>

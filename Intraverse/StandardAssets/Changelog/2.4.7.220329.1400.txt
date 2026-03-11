@@ -1,0 +1,22 @@
+<b>Dreamtime 2.4.7.220329.1400  -  <i>29/03/2022 11:47</i></b>
+
++ Added Changelogs !
++ Moved multiple Components inside Add-Ons (Immersive Learning, Tactical Football Training, Yacht).
++ Separated local and connected to factory difference between saves (a local user won't ever be able to restore a factory user save).
++ Added Compatibility for the new Dreamtime Logs API on Azure. Added Command Lines to be able to choose between api or local logs.
++ Added a Factory button on the main menu to connect and disconnect from the factory.
++ Swapped the connection to the factory from a JSON to a Form (More Secure and fixing special characters on passwords).
++ There is now a <b>Cancel Button</b> when downloading a scenario, to stop the download.
++ F2 Shortcut (Rename) is now functionnal.
++ Logs Loops are now handled inside the Console and on the bar at the bottom of the screen.
++ Added Compatibility with new Resources Mod inside Add-Ons.
+
+
+
++ Fixed a bug when undoing and redoing the drag & drop of a hierarchical asset in the hierarchy.
++ Fixed a Unity bug where pressing Q or D in the viewport would select an input inside the inspector.
++ Fixed a bug where the Add-On Pop-Up would wait that the Factory returns the list of Add-Ons before showing the Pop-Up, and added a loading screen.
++ Fixed the Process Editor <i>And Condition</i> not working when receiving an event.
++ Fixed a bug when adding an android bundle to the scene (the name was missing in the error).
++ Fixed the cleanup of the RandomLoopNode from the Process Editor.
++ Fixed the <i>Apply</i> button inside the Settings Pop-Up to apply to the current scene settings.

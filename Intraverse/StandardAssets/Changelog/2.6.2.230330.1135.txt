@@ -1,0 +1,13 @@
+<b>Intraverse 2.6.2.230330.1135 -  <i>30/03/2023 11:08</i></b>
+ 
+Features :
+- Update to sdk 2.6 preview
+- ExperiencesManager : architecture to save and load experiences inside environments
+- UMI3DCollaborationUser.metadata is now a json object
+- Operations can be performed when redirections are made with Component Gate
+- New licence system (save token when launching app for a certain time)
+- New launching parameters (for coming hub in next release)
+
+Fix:
+- Addon dependency 
+Compatible with UMI3D SDK 2.6.r.230104

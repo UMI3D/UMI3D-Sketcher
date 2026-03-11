@@ -1,0 +1,32 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="/Assets/Scripts/UI/UXML/ProcessEditorWindow/node-style.uss" />
+    <ui:VisualElement name="node" style="position: absolute; width: 100px; align-items: center;">
+        <ui:VisualElement style="align-items: center; top: -7px;">
+            <ui:VisualElement name="choose-medal-container" style="width: 50px; height: 209px; position: absolute; background-color: rgb(140, 140, 140); border-bottom-right-radius: 25px; border-left-color: rgb(238, 146, 6); border-right-color: rgb(238, 146, 6); border-top-color: rgb(238, 146, 6); border-bottom-color: rgb(238, 146, 6); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; border-top-right-radius: 25px; border-bottom-left-radius: 25px; border-top-left-radius: 25px; overflow: hidden; top: -161px; display: none;">
+                <ui:Button display-tooltip-when-elided="true" name="choose-gold-medal-btn" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; width: 46px; height: 46px; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-color: rgba(228, 228, 228, 0); align-items: center; justify-content: center;">
+                    <ui:VisualElement class="gold-medal-bck" style="width: 33px; height: 33px;" />
+                </ui:Button>
+                <ui:Button display-tooltip-when-elided="true" name="choose-silver-medal-btn" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; width: 46px; height: 36px; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-color: rgba(228, 228, 228, 0); align-items: center; justify-content: center;">
+                    <ui:VisualElement class="silver-medal-bck" style="width: 33px; height: 33px;" />
+                </ui:Button>
+                <ui:Button display-tooltip-when-elided="true" name="choose-bronze-medal-btn" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; width: 46px; height: 36px; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-color: rgba(228, 228, 228, 0); align-items: center; justify-content: center;">
+                    <ui:VisualElement class="bronze-medal-bck" style="width: 33px; height: 33px;" />
+                </ui:Button>
+                <ui:Button display-tooltip-when-elided="true" name="choose-error-medal-btn" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; width: 46px; height: 46px; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-color: rgba(228, 228, 228, 0); align-items: center; justify-content: center;">
+                    <ui:VisualElement class="error-medal-bck" style="width: 33px; height: 33px;" />
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement name="node-container" class="node-yellow-border" style="overflow: hidden; border-top-left-radius: 50%; border-bottom-left-radius: 50%; border-top-right-radius: 50%; border-bottom-right-radius: 50%; border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; width: 50px; height: 50px; align-items: center; justify-content: center; background-color: rgb(26, 26, 26);">
+                <ui:VisualElement name="medal-preview" class="gold-medal-bck" style="width: 37px; height: 37px;" />
+            </ui:VisualElement>
+            <ui:Button display-tooltip-when-elided="true" name="choose-medal-button" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; width: 20px; height: 20px; position: absolute; border-top-left-radius: 50%; border-bottom-left-radius: 50%; border-top-right-radius: 50%; border-bottom-right-radius: 50%; border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px; background-color: rgb(26, 26, 26); border-left-color: rgb(238, 146, 6); border-right-color: rgb(238, 146, 6); border-top-color: rgb(238, 146, 6); border-bottom-color: rgb(238, 146, 6); top: -2px; left: 58px; align-items: center; justify-content: center;">
+                <ui:VisualElement style="background-image: url(&apos;/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/settings.png&apos;); width: 17px; height: 17px;" />
+            </ui:Button>
+            <ui:VisualElement name="node-title" style="flex-direction: column; align-items: center; justify-content: flex-start; margin-top: 2px;">
+                <ui:Label text="Achievement" display-tooltip-when-elided="true" name="node-title-label" style="flex-grow: 1; -unity-text-align: upper-center; color: rgb(255, 255, 255); -unity-font-style: bold; white-space: normal; margin-top: 5px;" />
+                <ui:TextField picking-mode="Ignore" value="Name" text="Name" name="achievement-name-field" class="node-text-field" style="width: 90px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="port-input" class="node-port node-port-input" style="top: 12px; left: 13px;" />
+    </ui:VisualElement>
+</ui:UXML>

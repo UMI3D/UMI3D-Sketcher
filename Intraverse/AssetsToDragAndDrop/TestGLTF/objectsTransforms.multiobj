@@ -1,0 +1,69 @@
+{
+    "name": "Axelle_Very_Very_Very_LowRes",
+    "objects": [
+        {
+            "name": "Base",
+            "parent": "null",
+            "path": "base.gltf",
+            "position": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "rotation": [
+                0.7071067811865757,
+                -0.7071067811865757,
+                0.0,
+                0.0
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+	{
+            "name": "Glass",
+            "parent": "Base",
+            "path": "glass.gltf",
+            "position": [
+                0.0,
+                0.0,
+                1.5
+            ],
+            "rotation": [
+                0.7071067811865757,
+                -0.7071067811865757,
+                0.0,
+                0.0
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+	{
+            "name": "Arm",
+            "parent": "Base",
+            "path": "arm.gltf",
+            "position": [
+                0.0,
+                0.0,
+                1.0
+            ],
+            "rotation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        }
+
+    ]
+}

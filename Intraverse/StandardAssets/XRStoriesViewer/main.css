@@ -1,0 +1,132 @@
+body {
+	margin: 0;
+	background-color: #000;
+	color: #fff;
+	font-family: Monospace;
+	font-size: 13px;
+	line-height: 24px;
+	overscroll-behavior: none;
+}
+
+a {
+	color: #ff0;
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+button {
+	cursor: pointer;
+	text-transform: uppercase;
+}
+
+#info {
+	position: absolute;
+	top: 0px;
+	width: 100%;
+	padding: 10px;
+	box-sizing: border-box;
+	text-align: center;
+	-moz-user-select: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	z-index: 1; /* TODO Solve this in HTML */
+}
+
+a, button, input, select {
+	pointer-events: auto;
+}
+
+.dg.ac {
+	-moz-user-select: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	z-index: 2 !important; /* TODO Solve this in HTML */
+}
+
+#overlay {
+	position: absolute;
+	font-size: 16px;
+	z-index: 2;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	background: rgba(0,0,0,0.7);
+}
+
+	#overlay button {
+		background: transparent;
+		border: 0;
+		border: 1px solid rgb(255, 255, 255);
+		border-radius: 4px;
+		color: #ffffff;
+		padding: 12px 18px;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+
+#notSupported {
+	width: 50%;
+	margin: auto;
+	background-color: #f00;
+	margin-top: 20px;
+	padding: 10px;
+}
+
+
+.pct {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+}
+
+.quality-button-container {
+	position: absolute;
+	bottom: 20px;
+	padding: 6px;
+	border: 1px solid rgb(255, 255, 255);
+	border-radius: 4px;
+	background: rgb(0, 193, 216) none repeat scroll 0% 0%;
+	color: rgb(255, 255, 255);
+	font: 13px sans-serif;
+	text-align: center;
+	opacity: 0.5;
+	outline: currentcolor none medium;
+	z-index: 999;
+	cursor: pointer;
+	right: 20px;
+	width: 100px;
+}
+
+.quality-button-container > button {
+	padding: 0;
+	width: 100%;
+	background-color: rgba(0, 0, 0, 0);
+	color: white;
+	height: 20px;
+	border : none;
+	margin-top : 3px;
+	margin-bottom : 3px;
+}
+
+
+.bottom-border {
+	background-color:white;
+	height : 1px;
+	width : 100%;
+	margin-right: 3px;
+	margin-left: 3px;
+}

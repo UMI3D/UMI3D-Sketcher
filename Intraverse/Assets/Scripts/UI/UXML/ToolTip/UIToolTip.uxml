@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Scripts/UI/UXML/Main.uss?fileID=7433441132597879392&amp;guid=06c0d2f0575535049b3c8895b58971aa&amp;type=3#Main" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/UI_MainMenu.uss?fileID=7433441132597879392&amp;guid=b0d718152ba158547be0b0bfda3c6b3f&amp;type=3#UI_MainMenu" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/ToolTip/ToolTip.uss?fileID=7433441132597879392&amp;guid=dae7868cfa6dd9740bca53b0bebe700c&amp;type=3#ToolTip" />
+    <ui:VisualElement class="tooltip_std" />
+</ui:UXML>

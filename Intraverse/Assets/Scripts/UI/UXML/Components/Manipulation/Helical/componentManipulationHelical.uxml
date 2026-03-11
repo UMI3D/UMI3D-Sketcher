@@ -1,0 +1,47 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="customVector3Field" src="project://database/Assets/Scripts/UI/UXML/Resources/CustomElements/customVector3Field.uxml?fileID=9197481963319205126&amp;guid=82464293a14791c4689af129d2f07d75&amp;type=3#customVector3Field" />
+    <ui:Template name="dropdownMenu" src="project://database/Assets/Scripts/UI/UXML/Resources/CustomElements/dropdownMenu.uxml?fileID=9197481963319205126&amp;guid=64071a5f9c1425349a8be627c7ec0ad3&amp;type=3#dropdownMenu" />
+    <ui:Template name="customRangeVector2Field" src="project://database/Assets/Scripts/UI/UXML/Resources/CustomElements/customRangeVector2Field.uxml?fileID=9197481963319205126&amp;guid=b8dadc19e46f2924aa745447b2ae1f27&amp;type=3#customRangeVector2Field" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/Resources/Style/UI_DTM.uss?fileID=7433441132597879392&amp;guid=0230b64f16886934aad943e9966e0854&amp;type=3#UI_DTM" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/input-style.uss?fileID=7433441132597879392&amp;guid=9835e9728935de14181cf835a046daa0&amp;type=3#input-style" />
+    <ui:Foldout text="Helical" class="white-foldout inspectorSpaceWithVector3">
+        <ui:TextField picking-mode="Ignore" label="Name" value="filler text" text="filler text" name="nameInput" class="textFieldFloat" />
+        <ui:Foldout text="Interaction zone" value="true" class="white-foldout componentFoldout">
+            <ui:VisualElement name="properties">
+                <ui:Instance template="customVector3Field" name="interactionBoxPosition" />
+                <ui:VisualElement name="interactionBoxRadiusContaine" style="flex-direction: row;">
+                    <ui:TextField picking-mode="Ignore" label="Distance (m)" value="0" text="0" name="interactionBoxRadius" class="textFieldFloat customInput" style="margin-bottom: 2px; margin-left: 0; width: 97%;" />
+                    <ui:Label text="m" style="-unity-text-align: middle-left;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:Foldout>
+        <ui:Foldout text="Translation" value="true" class="white-foldout componentFoldout">
+            <ui:VisualElement name="properties">
+                <ui:Instance template="customVector3Field" name="translationCenter" />
+                <ui:Instance template="customVector3Field" name="translationAxis" style="width: 97%;" />
+                <DigitalTwinMaker.Inspector.InspectorFloatField name="translationSpeed" label="Speed (m/s)" />
+            </ui:VisualElement>
+        </ui:Foldout>
+        <ui:Foldout text="Position" value="true" class="white-foldout componentFoldout">
+            <ui:VisualElement name="properties">
+                <ui:Instance template="customRangeVector2Field" name="distanceRange" />
+                <ui:VisualElement name="currentPositionContainer" style="flex-direction: row;">
+                    <ui:TextField picking-mode="Ignore" label="Initial" value="0" text="0" name="currentPosition" class="textFieldFloat customInput" style="margin-bottom: 2px; width: 97%; margin-left: 0;" />
+                    <ui:Label text="m" style="-unity-text-align: middle-left;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="screwPitchContainer" style="flex-direction: row;">
+                    <ui:TextField picking-mode="Ignore" label="Screw Pitch" value="0" text="0" name="screwPitch" class="textFieldFloat customInput" style="margin-bottom: 2px; width: 95%; margin-left: 0;" />
+                    <ui:Label text="mm/tr" style="-unity-text-align: middle-left;" />
+                </ui:VisualElement>
+                <ui:Instance template="dropdownMenu" name="interactionMode" />
+                <ui:Instance template="dropdownMenu" name="rotationMode" />
+            </ui:VisualElement>
+        </ui:Foldout>
+        <ui:Foldout text="Operations" name="operationContainer" class="white-foldout componentFoldout" />
+        <ui:Button name="addOperation" style="width: 13px; height: 13px; margin-left: 5px; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; background-color: rgba(0, 0, 0, 0); background-image: url(&apos;project://database/Assets/Sprites/Add.png?fileID=21300000&amp;guid=8de94573b85c4484e8a4f5824947dc6a&amp;type=3#Add&apos;); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: 0;" />
+        <ui:Label text="Operations does not support multi edition" name="operationNotMultiEditable" style="margin-top: 3px; margin-bottom: 3px; color: rgb(255, 170, 42); white-space: normal;" />
+        <ui:VisualElement style="height: 21px;">
+            <ui:Button name="remove" style="background-image: url(&apos;project://database/Assets/Sprites/Bin.png?fileID=21300000&amp;guid=3e63d7f4bf0fa8a4f8567e06ed6d2379&amp;type=3#Bin&apos;); -unity-background-scale-mode: scale-to-fit; width: 19px; border-left-color: rgba(93, 93, 93, 0); border-right-color: rgba(93, 93, 93, 0); border-top-color: rgba(93, 93, 93, 0); border-bottom-color: rgba(93, 93, 93, 0); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; background-color: rgba(76, 76, 76, 0); right: 0; position: absolute; top: 5px; bottom: 0; height: 19px;" />
+        </ui:VisualElement>
+    </ui:Foldout>
+</ui:UXML>

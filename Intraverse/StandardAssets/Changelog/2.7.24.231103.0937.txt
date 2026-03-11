@@ -1,0 +1,4 @@
+<b>Intraverse 2.7.24.231103.0937 -  <i>03/11/2023 09:38</i></b>
+ 
+Fix : - unexpected disconnection from server 
+Compatible with UMI3D SDK 2.7.b.231004

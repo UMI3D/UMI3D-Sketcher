@@ -1,0 +1,978 @@
+using DigitalTwinMaker;
+using DigitalTwinMaker.Component;
+using DigitalTwinMaker.Scene;
+using Intraverse.GraphEditor.Common;
+using Intraverse.GraphEditor.Common.Interface;
+using Intraverse.GraphEditor.Common.Model;
+using Intraverse.GraphEditor.Common.Serializer;
+using Intraverse.GraphEditor.Controller;
+using Intraverse.GraphEditor.Controller.Node.Flow;
+using Intraverse.GraphEditor.Controller.Node.SubGraphNode;
+using Intraverse.GraphEditor.Controller.Node.Variable;
+using Intraverse.GraphEditor.Implementation.Controller.UndoRedo;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using umi3d.edk;
+using UnityEngine;
+using UnityEngine.Events;
+
+namespace Intraverse.GraphEditor.Implementation.Controller
+{
+    public class IntraverseGraphEditorController : GraphEditorController
+    {
+
+        /// <summary>
+        /// Call one frame after server start.
+        /// </summary>
+        private UnityEvent onServerStart = new();
+
+        /// <summary>
+        /// Was modified since last diff ?
+        /// </summary>
+        private bool wasModified = false;
+
+        /// <summary>
+        /// Define default nodes created when a graph is created.
+        /// </summary>
+        private readonly List<(Type nodeType, Vector2 position)> defaultNodes = new()
+        {
+            (typeof(GraphEditor.Controller.Node.Umi3d.LifeCycle.OnStartNode), new(-200, -100)),
+            (typeof(GraphEditor.Controller.Node.Umi3d.LifeCycle.OnUpdateNode), new(-200, 100)),
+        };
+
+        #region Methods
+
+        internal IntraverseGraphEditorController() : base()
+        {
+            if (Common.GraphEditor.controller is not null)
+                throw new Exception();
+
+            Common.GraphEditor.controller = this;
+
+            PlayAPI.onReset.AddListener(Reset);
+            PlayAPI.onUMI3DStopped.AddListener(ResetScene);
+            PlayAPI.onUMI3DLaunched.AddListener(OnServerStartWithDelay);
+        }
+
+        protected override void LoadModules()
+        {
+            base.LoadModules();
+
+            GraphObjectSerializer.AddModule(new IntraverseEntitySerializer());
+
+            GraphObjectConverter.AddModule(new UMI3DNodeObjectConverter());
+        }
+
+        private void DefineEvents()
+        {
+            EventModule.Common.IntraverseEvent.GetOrCreate("On Server Start", this.onServerStart, 1);
+            EventModule.Common.IntraverseEvent.GetOrCreate("On Server Stop", PlayAPI.onUMI3DStopped, 2);
+            EventModule.Common.IntraverseEvent.GetOrCreate("On User Active", UMI3DServer.Instance.OnUserActive, 3, "User");
+            EventModule.Common.IntraverseEvent.GetOrCreate("On User Leave", UMI3DServer.Instance.OnUserLeave, 4, "User");
+        }
+
+        private async void OnServerStartWithDelay()
+        {
+            await Task.Yield();
+            this.onServerStart?.Invoke();
+        }
+
+        public void AddGraphToObject(AbstractAsset asset, ulong graphId)
+        {
+            if (asset is null)
+                return;
+
+            AbstractComponent component = new ComponentGraph();
+            if (asset.AddComponent(component))
+            {
+                component.ReceiveMessage(new InformationComponentGraph { graphId = (int)graphId });
+                //UndoRedoManager.AddUndo(new ComponentAddUndoRedoAction(asset, component, componentInfo));
+
+                Debug.Log("TODO : undo redo");
+            }
+        }
+
+        /// <summary>
+        /// Reset all scene modifications when server stops.
+        /// </summary>
+        private async void ResetScene()
+        {
+            await Task.Yield();
+
+            foreach (AbstractAsset asset in TwinPlayer.Instance.GetAllAssets())
+            {
+                ResetAssetProperties(asset);
+            }
+
+            foreach (GenericPart part in TwinPlayer.Instance.GetAllParts())
+            {
+                ResetAssetProperties(part);
+            }
+
+            ResetGlobalVariableValues();
+        }
+
+        private void ResetAssetProperties(AbstractAsset asset)
+        {
+            asset.SetPositionRotationScale();
+
+            if (asset.model is not null)
+            {
+                asset.model.isPartOfNavmesh = asset.PartOfNavMesh;
+                asset.model.isTraversable = asset.Traversable;
+                asset.model.isBlockingInteraction = asset.BlockingInteraction;
+            }
+            else if (asset.subModel is not null)
+            {
+                asset.subModel.isPartOfNavmesh = asset.PartOfNavMesh;
+                asset.subModel.isTraversable = asset.Traversable;
+                asset.subModel.isBlockingInteraction = asset.BlockingInteraction;
+            }
+
+            asset.object3D.objectActive.SetValue(asset.IsVisibleForMemory());
+        }
+
+        /// <summary>
+        /// Export a graph to a file
+        /// </summary>
+        /// <param name="graphId"></param>
+        /// <param name="path"></param>
+        public async void ExportGraphAsync(ulong graphId, string path, Action<bool> onFinish)
+        {
+            GraphController graphController = this.graphControllers.GetEntity(graphId);
+
+            if (graphController is null)
+            {
+                PlayAPI.Log("Impossible to export graph, no graph found with id " + graphId, LOG_SEVERITY.High);
+                onFinish?.Invoke(false);
+                return;
+            }
+
+            IntraverseGraphData exportedGraph = new()
+            {
+                GraphEditorVersion = GraphEditorVersion.Version,
+                SketcherLoaderVersion = TwinPlayer.Instance.dTMInOutCreator.currentInOutVersion,
+                Graph = graphController.Graph
+            };
+
+            bool success = false;
+
+            await Task.Run(() =>
+            {
+                try
+                {
+                    string data = JsonConvert.SerializeObject(exportedGraph, Formatting.Indented);
+                    System.IO.File.WriteAllText(path, data);
+                    success = true;
+                }
+                catch (Exception ex)
+                {
+                    PlayAPI.Log("Impossible to export graph, error while saving.\n" + ex.Message, LOG_SEVERITY.High);
+                }
+            });
+
+            onFinish?.Invoke(success);
+        }
+
+        /// <summary>
+        /// Import graph from files
+        /// </summary>
+        /// <param name="paths"></param>
+        public async void ImportGraphAsync(IEnumerable<string> paths)
+        {
+            Common.GraphEditor.isLoading = true;
+
+            foreach (string path in paths)
+            {
+                IntraverseGraphData graph = await ReadGraphFile(path);
+
+                if (graph is null)
+                    continue;
+
+                try
+                {
+                    DuplicateGraph(graph.Graph, false);
+                }
+                catch (Exception ex)
+                {
+                    PlayAPI.Log($"Impossible to load graph from {path}. {ex.Message}", LOG_SEVERITY.High);
+                }
+            }
+
+            Common.GraphEditor.isLoading = false;
+        }
+
+        public async void ReplaceGraphAsync(ulong graphId, string path, Action<bool> onFinish)
+        {
+            IntraverseGraphData data = await ReadGraphFile(path);
+
+            if (data is null)
+            {
+                PlayAPI.Log($"Impossible to replace graph {graphId} from {path}.", LOG_SEVERITY.High);
+                onFinish?.Invoke(false);
+                return;
+            }
+
+            GraphController graph = GetGraphController(graphId);
+
+            if (graph is null)
+            {
+                PlayAPI.Log($"Impossible to replace graph, no graph found with id {graph}.", LOG_SEVERITY.High);
+                onFinish?.Invoke(false);
+                return;
+            }
+
+            bool success = false;
+
+            try
+            {
+                graph.ReplaceGraph(data.Graph);
+                NotifyGraphVariableModified(data.Graph);
+
+                success = true;
+
+            }
+            catch (Exception ex)
+            {
+                PlayAPI.Log($"Impossible to replace graph. {ex.Message}", LOG_SEVERITY.High);
+            }
+
+            onFinish?.Invoke(success);
+        }
+
+        private async Task<IntraverseGraphData> ReadGraphFile(string path)
+        {
+            IntraverseGraphData graph = null;
+
+            if (!System.IO.File.Exists(path))
+                return null;
+
+            await Task.Run(() =>
+            {
+                try
+                {
+                    string data = System.IO.File.ReadAllText(path);
+                    graph = JsonConvert.DeserializeObject<IntraverseGraphData>(data);
+                }
+                catch (Exception)
+                {
+                    PlayAPI.Log($"{path} is not a valid file for a graph", LOG_SEVERITY.High);
+                    graph = null;
+                }
+            });
+
+            return graph;
+        }
+
+        #region GraphEditorController
+
+        #region Node
+
+        /// <summary>
+        /// Duplicates nodes with their data.
+        /// </summary>
+        /// <param name="graphId"></param>
+        /// <param name="nodeIds"></param>
+        /// <param name="positions"></param>
+        /// <returns></returns>
+        public IEnumerable<GraphNode> DuplicateNodes(ulong graphId, IEnumerable<GraphNode> nodes, IEnumerable<Vector2> positions)
+        {
+            try
+            {
+                List<GraphNode> nodesToCopy = nodes.Select(node => this.graphControllers.GetEntity(node.GraphId).Entities.GetEntity<GraphNode>(node.Id)).ToList();
+                List<GraphNode> nodesCreated = CreateNodes(graphId, nodesToCopy.Select(n => n.Type), positions).ToList();
+
+                UnityEngine.Debug.Assert(nodesToCopy.Count == nodesCreated.Count, "Copied nodes count and created nodes count are differents. This might cause issues");
+
+                for (int i = 0; i < nodesCreated.Count(); i++)
+                {
+                    if (i < nodesToCopy.Count())
+                    {
+                        GraphNode copy = nodesCreated.ElementAt(i), template = nodesToCopy.ElementAt(i);
+
+                        for (int j = 0; j < template.Inputs.Count; j++)
+                        {
+                            if (j < copy.Inputs.Count)
+                            {
+                                GraphAnchor input = copy.Inputs[j];
+                                GraphAnchor templateInput = template.Inputs[j];
+                                base.SetNodeInputValue(graphId, copy.Id, input.Id, templateInput.Data); // use base not to create undo/redo
+                                if ((templateInput.Links?.Count() ?? 0) > 0)
+                                    foreach (GraphLink link in templateInput.Links)
+                                    {
+                                        int otherIndex = nodesToCopy.FindIndex(n => n.Outputs.Any(o => o.Id == link.From));
+                                        if (otherIndex != -1)
+                                        {
+                                            GraphNode newOther = nodesCreated[otherIndex];
+                                            int anchorIndex = nodesToCopy[otherIndex].Outputs.FindIndex(o => o.Id == link.From);
+                                            if (anchorIndex != -1)
+                                            {
+                                                GraphAnchor output = newOther.Outputs[anchorIndex];
+                                                if (!input.Links.Any(l => l.From == output.Id))
+                                                {
+                                                    GraphLink newLink = base.CreateLink(graphId, output.Id, input.Id);
+                                                }
+                                            }
+                                        }
+                                    }
+                            }
+                        }
+
+                        for (int j = 0; j < template.Outputs.Count; j++)
+                        {
+                            if (j < copy.Outputs.Count)
+                                base.SetNodeInputValue(graphId, copy.Id, copy.Outputs[j].Id, template.Outputs[j].Data); // use base not to create undo/redo
+                        }
+                    }
+                }
+
+                return nodesCreated;
+            }
+            catch (Exception ex)
+            {
+                PlayAPI.Log("Impossible to duplicate nodes", LOG_SEVERITY.High);
+                Debug.LogException(ex);
+
+                return new List<GraphNode>();
+            }
+        }
+
+        /// <summary>
+        /// Duplicates nodes with their data.
+        /// </summary>
+        /// <param name="graphId"></param>
+        /// <param name="nodeIds"></param>
+        /// <param name="positions"></param>
+        /// <returns></returns>
+        public IEnumerable<GraphNode> ExtractNodes(ulong graphId, IEnumerable<GraphNode> nodes, string newGraphName)
+        {
+            try
+            {
+                List<GraphNode> nodesToCopy = nodes.Select(node => this.graphControllers.GetEntity(node.GraphId).Entities.GetEntity<GraphNode>(node.Id)).ToList();
+
+                Vector2 centerOfMass = Vector2.zero;
+                Vector2 top = nodesToCopy.First().Position;
+                Vector2 bottom = top;
+
+                foreach (GraphNode node in nodesToCopy)
+                {
+                    centerOfMass += node.Position;
+
+                    if (top.x > node.Position.x)
+                        top.x = node.Position.x;
+                    if (top.y > node.Position.y)
+                        top.y = node.Position.y;
+
+                    if (bottom.x < node.Position.x)
+                        bottom.x = node.Position.x;
+                    if (bottom.y < node.Position.y)
+                        bottom.y = node.Position.y;
+                }
+
+                centerOfMass /= nodesToCopy.Count;
+                top -= centerOfMass;
+                bottom -= centerOfMass;
+
+                //Create new graph
+                Graph created = base.CreateGraph();
+                created.Name = newGraphName;
+
+                GraphController graphController = GetGraphController(graphId);
+                IEnumerable<GraphEditor.Controller.Interface.INodeController> nodeControllers = graphController.NodeControllers.GetEntities();
+
+                //Add needed local variable
+                Dictionary<ulong, GraphVariable> variableMaps = new();
+                nodesToCopy.ForEach(n => CheckIfVariableNeeded(n, graphId, created.Id, variableMaps));
+
+                //Create node in new graph
+                List<GraphNode> nodesCreated = CreateNodes(created.Id, nodesToCopy.Select(n => n.Type), nodesToCopy.Select(n => (Vector2)n.Position - centerOfMass)).ToList();
+                UnityEngine.Debug.Assert(nodesToCopy.Count == nodesCreated.Count, "Copied nodes count and created nodes count are different. This might cause issues");
+
+                Dictionary<ulong, (ulong, GraphNode)> InputVariableMap = new();
+                Dictionary<ulong, (ulong, GraphNode)> OutputVariableMap = new();
+                List<(ulong, ulong)> InputLinks = new();
+                List<(ulong, ulong)> OutputLinks = new();
+
+                //Create link in new graph and apply data
+                for (int i = 0; i < nodesCreated.Count(); i++)
+                {
+                    if (i < nodesToCopy.Count())
+                    {
+                        GraphNode copy = nodesCreated.ElementAt(i), template = nodesToCopy.ElementAt(i);
+
+                        for (int j = 0; j < template.Inputs.Count; j++)
+                        {
+                            if (j < copy.Inputs.Count)
+                            {
+                                GraphAnchor input = copy.Inputs[j];
+                                GraphAnchor templateInput = template.Inputs[j];
+                                base.SetNodeInputValue(created.Id, copy.Id, input.Id, templateInput.Data); // use base not to create undo/redo
+
+                                if ((templateInput.Links?.Count() ?? 0) > 0)
+                                    foreach (GraphLink link in templateInput.Links)
+                                    {
+                                        int otherIndex = nodesToCopy.FindIndex(n => n.Outputs.Any(o => o.Id == link.From));
+                                        if (otherIndex != -1)
+                                        {
+                                            GraphNode newOther = nodesCreated[otherIndex];
+                                            int anchorIndex = nodesToCopy[otherIndex].Outputs.FindIndex(o => o.Id == link.From);
+                                            if (anchorIndex != -1)
+                                            {
+                                                GraphAnchor output = newOther.Outputs[anchorIndex];
+                                                if (!input.Links.Any(l => l.From == output.Id))
+                                                {
+                                                    GraphLink _ = base.CreateLink(created.Id, output.Id, input.Id);
+                                                }
+                                            }
+
+                                            continue;
+                                        }
+
+                                        //Link is between extract nodes and not extracted nodes
+                                        //Create input and link it inside the new graph
+                                        ulong variableId;
+
+                                        ExtractNodes_CreateInput(created.Id, link.To, input.Id, graphController, InputVariableMap, top, copy.Position, j, out variableId);
+
+                                        //List input links to create in old graph
+                                        InputLinks.Add((link.From, variableId));
+                                    }
+                            }
+                        }
+
+                        for (int j = 0; j < template.Outputs.Count; j++)
+                        {
+                            GraphAnchor output = copy.Outputs[j];
+                            GraphAnchor templateOutput = template.Outputs[j];
+
+                            if (j < copy.Outputs.Count)
+                                base.SetNodeInputValue(created.Id, copy.Id, output.Id, templateOutput.Data); // use base not to create undo/redo
+
+                            if ((templateOutput.Links?.Count() ?? 0) > 0)
+                                foreach (GraphLink link in templateOutput.Links)
+                                {
+                                    int otherIndex = nodesToCopy.FindIndex(n => n.Inputs.Any(o => o.Id == link.To));
+                                    if (otherIndex != -1)
+                                    {
+                                        //link handled by inputs
+                                        continue;
+                                    }
+                                    //Link is between extract nodes and not extracted nodes
+                                    //Create input and link it inside the new graph
+                                    ulong variableId;
+
+                                    ExtractNodes_CreateOutput(created.Id, link.From, output.Id, graphController, OutputVariableMap, bottom, copy.Position, j, out variableId);
+
+                                    //List input links to create in old graph
+                                    OutputLinks.Add((link.To, variableId));
+
+                                }
+                        }
+                    }
+                }
+
+                //Create subGraph node in old graph
+                GraphNode subGraphNode = CreateSubGraphNode(graphId, centerOfMass, created.Id);
+                SubGraphNode subGraphController = graphController.NodeControllers.GetEntity<SubGraphNode>(subGraphNode.Id);
+
+                foreach ((ulong outputId, ulong variableId) in InputLinks)
+                {
+                    ulong anchorId = subGraphController.MapsVariableInputId[variableId];
+                    GraphLink newLink = base.CreateLink(graphId, outputId, anchorId);
+                }
+
+                foreach ((ulong inputId, ulong variableId) in OutputLinks)
+                {
+                    ulong anchorId = subGraphController.MapsVariableOutputId[variableId];
+                    GraphLink newLink = base.CreateLink(graphId, anchorId, inputId);
+                }
+
+                //Delete nodes in old graph
+                DeleteNodes(graphId, nodesToCopy.Select(n => n.Id).ToArray());
+
+                return nodesCreated;
+            }
+            catch (Exception ex)
+            {
+                PlayAPI.Log("Impossible to duplicate nodes", LOG_SEVERITY.High);
+                Debug.LogException(ex);
+
+                return new List<GraphNode>();
+            }
+        }
+
+        /// <summary>
+        /// Auxiliary method of ExtractNodes.
+        /// Create input if needed.
+        /// </summary>
+        private void ExtractNodes_CreateInput(ulong graphId, ulong anchorTo, ulong inputId, GraphController graphController, Dictionary<ulong, (ulong, GraphNode)> InputVariableMap, Vector2 top, Vector2 position, int index, out ulong variableId)
+        {
+            GraphNode getNode;
+            if (InputVariableMap.ContainsKey(anchorTo))
+            {
+                (variableId, getNode) = InputVariableMap[anchorTo];
+            }
+            else
+            {
+                GraphAnchor to = graphController.Entities.GetEntity<GraphAnchor>(anchorTo);
+
+                string name = !string.IsNullOrEmpty(to.Name) ? to.Name : "Input " + (InputVariableMap.Count() + 1).ToString();
+
+                GraphVariable inVariable = CreateVariable(graphId, name, to.Type, null, GraphVariableType.Input);
+
+                variableId = inVariable.Id;
+                getNode = CreateVariableNode(graphId, new Vector2(top.x - 300 + index * 20, position.y + index * 20), (graphId, variableId), false);
+
+                InputVariableMap.Add(anchorTo, (variableId, getNode));
+            }
+
+            GraphLink _ = base.CreateLink(graphId, getNode.Outputs.First().Id, inputId);
+        }
+
+        /// <summary>
+        /// Auxiliary method of ExtractNodes.
+        /// Create output if needed.
+        /// </summary>
+        private void ExtractNodes_CreateOutput(ulong graphId, ulong anchorFrom, ulong outputId, GraphController graphController, Dictionary<ulong, (ulong, GraphNode)> OutputVariableMap, Vector2 bottom, Vector2 position, int index, out ulong variableId)
+        {
+            GraphNode onValueChangedNode;
+            if (OutputVariableMap.ContainsKey(anchorFrom))
+            {
+                (variableId, _) = OutputVariableMap[anchorFrom];
+                //base.CreateLink(graphId, outputId, onValueChangedNode.Inputs[0].Id);
+            }
+            else
+            {
+                GraphAnchor from = graphController.Entities.GetEntity<GraphAnchor>(anchorFrom);
+
+                string name = !string.IsNullOrEmpty(from.Name) ? from.Name : "Output " + (OutputVariableMap.Count() + 1).ToString();
+
+                GraphVariable outVariable = CreateVariable(graphId, name, from.Type, null, GraphVariableType.Output);
+
+                variableId = outVariable.Id;
+
+                GraphNode setNode = CreateVariableNode(graphId, new Vector2(bottom.x + 420 + (index * 20), position.y + (index * 20)), (graphId, variableId), true);
+                onValueChangedNode = CreateOnValueChangedNode(graphId, new Vector2(bottom.x + 200 + (index * 20), position.y + (index * 20)));
+
+                //First link on value change node 
+                base.CreateLink(graphId, outputId, onValueChangedNode.Inputs[0].Id);
+
+                //Then link Setter
+                base.CreateLink(graphId, onValueChangedNode.Outputs[0].Id, setNode.Inputs[0].Id);
+                if (setNode.Inputs.Count > 2)
+                    base.CreateLink(graphId, onValueChangedNode.Outputs[1].Id, setNode.Inputs[2].Id);
+
+                OutputVariableMap.Add(anchorFrom, (outVariable.Id, onValueChangedNode));
+            }
+        }
+
+        /// <summary>
+        /// Create A local variable if needed
+        /// </summary>
+        /// <param name="template"></param>
+        /// <param name="graphId"></param>
+        /// <param name="newGraphId"></param>
+        /// <param name="variableMaps"></param>
+        /// <returns></returns>
+        private void CheckIfVariableNeeded(GraphNode template, ulong graphId, ulong newGraphId, Dictionary<ulong, GraphVariable> variableMaps)
+        {
+            GraphController gController = GetGraphController(graphId);
+            GraphEditor.Controller.Interface.INodeController nodeController = gController.GetNodeController(template.Id);
+
+            (ulong graphId, ulong varId) variable;
+
+            switch (nodeController)
+            {
+                case GetVariableNode getVariableNode:
+                    variable = getVariableNode.VariableToObserve;
+                    break;
+                case SetVariableNode setVariableNode:
+                    variable = setVariableNode.VariableToObserve;
+                    break;
+                default:
+                    return;
+            }
+
+            if (variable.graphId != 0 && !variableMaps.ContainsKey(variable.varId))
+            {
+                GraphVariable variableData = new(GetVariable(variable.graphId, variable.varId));
+                CreateVariableFromSave(newGraphId, variableData);
+                variableMaps[variable.varId] = variableData;
+            }
+        }
+
+        public override GraphNode CreateGetVariableNode(ulong graphId, Vector2 position, (ulong graphId, ulong id) variable)
+            => CreateVariableNode(graphId, position, variable, false);
+
+        public override GraphNode CreateSetVariableNode(ulong graphId, Vector2 position, (ulong graphId, ulong id) variable)
+            => CreateVariableNode(graphId, position, variable, true);
+
+        private GraphNode CreateVariableNode(ulong graphId, Vector2 position, (ulong graphId, ulong id) variable, bool isSetter)
+        {
+            List<GraphNode> nodes = CreateNodes(graphId,
+                new List<string> { isSetter ? typeof(SetVariableNode).AssemblyQualifiedName : typeof(GetVariableNode).AssemblyQualifiedName },
+                new List<Vector2> { position }).ToList();
+
+            GraphNode node = nodes.FirstOrDefault();
+
+            if (node is not null)
+            {
+                base.SetNodeInputValue(graphId, node.Id, node.Inputs[isSetter ? 1 : 0].Id, GraphObjectSerializer.TrySerialize(variable));
+            }
+
+            return nodes.FirstOrDefault();
+        }
+
+        private GraphNode CreateOnValueChangedNode(ulong graphId, Vector2 position)
+        {
+            List<GraphNode> nodes = CreateNodes(graphId,
+                new List<string> { typeof(OnValueChangedNode).AssemblyQualifiedName },
+                new List<Vector2> { position }).ToList();
+
+            return nodes.FirstOrDefault();
+        }
+
+        /// <inheritdoc/>
+        public override IEnumerable<GraphNode> CreateNodes(ulong graphId, IEnumerable<string> nodeTypes, IEnumerable<Vector2> positions)
+        {
+            var res = base.CreateNodes(graphId, nodeTypes, positions) as GraphNode[];
+
+            if (UndoRedoManager.CanUndoOrRedo && res.Length > 0)
+            {
+                var action = new CreateDeleteNodeUndoRedoAction(graphId, true, res, null);
+                UndoRedoManager.AddUndo(action);
+            }
+
+            this.wasModified = true;
+
+            return res;
+        }
+
+        /// <inheritdoc/>
+        public override (GraphNode[], GraphLink[]) DeleteNodes(ulong graphId, params ulong[] nodeIds)
+        {
+            (GraphNode[] deletedNodes, GraphLink[] deletedLinks) = base.DeleteNodes(graphId, nodeIds);
+
+            if (UndoRedoManager.CanUndoOrRedo)
+            {
+                var action = new CreateDeleteNodeUndoRedoAction(graphId, false, deletedNodes, deletedLinks);
+                UndoRedoManager.AddUndo(action);
+            }
+
+            this.wasModified = true;
+
+            return (deletedNodes, deletedLinks);
+        }
+
+        /// <inheritdoc/>
+        public override (string, string) SetNodeInputValue(ulong graphId, ulong nodeId, ulong anchorId, string value)
+        {
+            (string oldValue, string newValue) = base.SetNodeInputValue(graphId, nodeId, anchorId, value);
+
+            if (UndoRedoManager.CanUndoOrRedo && (!string.IsNullOrEmpty(oldValue) || !string.IsNullOrEmpty(newValue)))
+            {
+                var action = new SetNodeInputUndoRedoAction(graphId, anchorId, nodeId, oldValue, newValue);
+                UndoRedoManager.AddUndo(action);
+            }
+
+            this.wasModified = true;
+
+            return (oldValue, newValue);
+        }
+
+        /// <inheritdoc/>
+        public override List<(ulong, Vector2, Vector2)> MoveNodes(ulong graphId, List<(ulong, Vector2)> positions)
+        {
+            List<(ulong, Vector2, Vector2)> res = base.MoveNodes(graphId, positions);
+
+            if (UndoRedoManager.CanUndoOrRedo && res.Count > 0)
+            {
+                var action = new MoveNodeUndoRedoAction(graphId, res);
+                UndoRedoManager.AddUndo(action);
+            }
+
+            this.wasModified = true;
+
+            return res;
+        }
+
+        /// <inheritdoc/>
+        public override List<(ulong, Vector2, Vector2, string)> MoveNodesWithArg(ulong graphId, List<(ulong, Vector2, string)> positions)
+        {
+            List<(ulong, Vector2, Vector2, string)> res = base.MoveNodesWithArg(graphId, positions);
+
+            if (UndoRedoManager.CanUndoOrRedo && res.Count > 0)
+            {
+                var action = new MoveNodeWithArgUndoRedoAction(graphId, res);
+                UndoRedoManager.AddUndo(action);
+            }
+
+            this.wasModified = true;
+
+            return res;
+        }
+
+        #endregion
+
+        #region Link
+
+        /// <inheritdoc/>
+        public override GraphLink CreateLink(ulong graphId, ulong fromAnchorId, ulong toAnchorId)
+        {
+            GraphLink res = base.CreateLink(graphId, fromAnchorId, toAnchorId);
+
+            if (res is not null && UndoRedoManager.CanUndoOrRedo)
+            {
+                var action = new CreateDeleteLinkUndoRedoAction(graphId, res, true);
+                UndoRedoManager.AddUndo(action);
+            }
+
+            this.wasModified = true;
+
+            return res;
+        }
+
+        /// <inheritdoc/>
+        public override GraphLink DeleteLink(ulong graphId, ulong linkId)
+        {
+            GraphLink deletedLink = base.DeleteLink(graphId, linkId);
+
+            if (deletedLink is not null && UndoRedoManager.CanUndoOrRedo)
+            {
+                var action = new CreateDeleteLinkUndoRedoAction(graphId, deletedLink, false);
+                UndoRedoManager.AddUndo(action);
+            }
+
+            this.wasModified = true;
+
+            return deletedLink;
+        }
+
+        #endregion
+
+        #region Graph
+
+        /// <inheritdoc/>
+        public override Graph CreateGraph()
+        {
+            Graph created = base.CreateGraph();
+
+            if (UndoRedoManager.CanUndoOrRedo && created is not null)
+            {
+                var action = new CreateDeleteGraphUndoRedoAction(created, true);
+                UndoRedoManager.AddUndo(action);
+            }
+
+            this.wasModified = true;
+
+            IEnumerable<string> defaultNodeTypes = this.defaultNodes.Select(e => e.nodeType.AssemblyQualifiedName);
+            IEnumerable<Vector2> defaultNodePositions = this.defaultNodes.Select(e => e.position);
+
+            base.CreateNodes(created.Id, defaultNodeTypes, defaultNodePositions);
+
+            return created;
+        }
+
+        /// <inheritdoc/>
+        public override Graph DuplicateGraph(ulong templateId)
+        {
+            Graph duplicate = base.DuplicateGraph(templateId);
+
+            if (UndoRedoManager.CanUndoOrRedo && duplicate is not null)
+            {
+                var action = new CreateDeleteGraphUndoRedoAction(duplicate, true);
+                UndoRedoManager.AddUndo(action);
+            }
+
+            return duplicate;
+        }
+
+        /// <inheritdoc/>
+        public override Graph DeleteGraph(ulong graphId)
+        {
+            Graph deleted = base.DeleteGraph(graphId);
+
+            if (UndoRedoManager.CanUndoOrRedo && deleted is not null)
+            {
+                var action = new CreateDeleteGraphUndoRedoAction(deleted, false);
+                UndoRedoManager.AddUndo(action);
+            }
+
+            this.wasModified = true;
+
+            return deleted;
+        }
+
+        /// <inheritdoc/>
+        public override (Graph oldGraph, Graph newGraph) SetGraphProperties(Graph graph)
+        {
+            (Graph oldValue, Graph newValue) res = base.SetGraphProperties(graph);
+
+            if (UndoRedoManager.CanUndoOrRedo && res is not (null, null))
+            {
+                var action = new SetGraphPropertiesUndoRedoAction(res.oldValue, res.newValue);
+                UndoRedoManager.AddUndo(action);
+            }
+
+            this.wasModified = true;
+
+            return res;
+        }
+
+        #endregion
+
+        #region Variable
+
+        /// <inheritdoc/>
+        public override GraphVariable CreateVariable(ulong graphId, string name, string type, string defaultValue, GraphVariableType variableType, string filter = "")
+        {
+            GraphVariable created = base.CreateVariable(graphId, name, type, defaultValue, variableType, filter);
+
+            if (UndoRedoManager.CanUndoOrRedo && created is not null)
+            {
+                var action = new CreateDeleteVariableUndoRedoAction(graphId, created, true);
+                UndoRedoManager.AddUndo(action);
+            }
+
+            this.wasModified = true;
+
+            return created;
+        }
+
+        /// <inheritdoc/>
+        public override GraphVariable DeleteVariable(ulong graphId, ulong variableId)
+        {
+            GraphVariable deleted = base.DeleteVariable(graphId, variableId);
+
+            if (UndoRedoManager.CanUndoOrRedo && deleted is not null)
+            {
+                var action = new CreateDeleteVariableUndoRedoAction(graphId, deleted, false);
+                UndoRedoManager.AddUndo(action);
+            }
+
+            this.wasModified = true;
+
+            return deleted;
+        }
+
+        internal void CreateVariableFromSave(ulong graphId, GraphVariable variable)
+        {
+            if (graphId == 0)
+            {
+                this.variables.Register(variable.Id, variable);
+
+                Common.GraphEditor.NotifyViewSetEntity(graphId, variable);
+            }
+            else
+            {
+                GraphController controller = this.graphControllers.GetEntity(graphId);
+
+                if (controller is null)
+                {
+                    Debug.Log("Impossible to create a variable from save, no graph found with id " + graphId);
+                    return;
+                }
+
+                controller.RegisterEntity(variable.Id, variable);
+                controller.Graph.Variables.Add(variable);
+
+                Common.GraphEditor.NotifyViewSetEntity(graphId, variable);
+            }
+        }
+
+        /// <inheritdoc/>
+        public override (GraphVariable, GraphVariable) SetVariable(ulong graphId, GraphVariable copy)
+        {
+            (GraphVariable oldVar, GraphVariable newVar) = base.SetVariable(graphId, copy);
+
+            if (UndoRedoManager.CanUndoOrRedo && oldVar is not null && newVar is not null)
+            {
+                var action = new SetVariableUndoRedoAction(graphId, oldVar, newVar);
+                UndoRedoManager.AddUndo(action);
+            }
+
+            this.wasModified = true;
+
+            return (oldVar, newVar);
+        }
+
+        #endregion
+
+        #region Load and Save
+
+        internal void SetCurrentState()
+        {
+            this.wasModified = false;
+        }
+
+        internal Gfi.Utils.Json.JSONObject GetDiffSave()
+        {
+            if (this.wasModified)
+            {
+                var diffJson = new Gfi.Utils.Json.JSONObject();
+
+                diffJson.AddField("type", DiffType.GraphEditor.ToString());
+                diffJson.AddField("information", Gfi.Utils.Json.JsonUtility.PreSerialize(new GraphEditorDataJsonEntity
+                {
+                    data = SaveEditor().Replace("\"", "¶") // Temporary solution : our serializer doesn't support " character ...
+                }));
+
+                return diffJson;
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        internal List<Operation> ReceiveDiff(Gfi.Utils.Json.JSONObject json)
+        {
+            try
+            {
+                if (json.HasField("information"))
+                {
+                    var data = Gfi.Utils.Json.JsonUtility.Deserialize(json.GetField("information")) as GraphEditorDataJsonEntity;
+
+                    LoadEditor(data.data.Replace("¶", "\"")); // Temporary solution : our serializer doesn't support " character ...
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError("Impossible to load Graph Editor from diff");
+                Debug.LogException(ex);
+
+                Reset();
+            }
+
+            return new();
+        }
+
+        private class GraphEditorDataJsonEntity : Gfi.Utils.Json.JsonEntity
+        {
+            public string data;
+        }
+
+        public override void Reset()
+        {
+            base.Reset();
+
+            this.wasModified = false;
+
+            DefineEvents();
+        }
+
+        #endregion
+
+        public override void NotifyError(string message)
+        {
+            DigitalTwinMaker.Console.Log(message, LOG_SEVERITY.High, true);
+        }
+
+        #endregion
+
+        #endregion
+    }
+}

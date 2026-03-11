@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="factoryTableEntry.uss" />
+    <ui:VisualElement name="addon-entry" class="addon-entry">
+        <ui:VisualElement name="addon-select" style="width: 20px; align-items: center; flex-direction: row; justify-content: flex-end; flex-shrink: 0;">
+            <ui:VisualElement name="lock-icon" style="-unity-background-scale-mode: scale-to-fit; background-image: url(&apos;/Assets/Sprites/Factory/AddOnLock.png&apos;); width: 10px; height: 10px; flex-shrink: 0; display: none; margin-left: 3px; margin-right: 3px; margin-top: 3px; margin-bottom: 3px;" />
+            <ui:Toggle name="addon-select-toggle" style="width: 10px; height: 10px; margin-left: 3px; margin-right: 3px; margin-top: 3px; margin-bottom: 3px; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; display: none; background-color: rgb(0, 0, 0);" />
+        </ui:VisualElement>
+        <ui:VisualElement name="addon-local" style="width: 20px; align-items: center; flex-direction: row; justify-content: flex-start; flex-shrink: 0;">
+            <ui:VisualElement name="download-icon" style="-unity-background-scale-mode: scale-to-fit; background-image: url(&apos;/Assets/Sprites/Factory/AddOnImported.png&apos;); width: 10px; height: 10px; flex-shrink: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; margin-left: 3px; margin-right: 3px; margin-top: 3px; margin-bottom: 3px; align-items: center;" />
+        </ui:VisualElement>
+        <ui:Label text="Label" name="addon-entry-name" style="padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; width: 240px; -unity-font: url(&apos;/Assets/Fonts/ArialUnicodeMS.ttf&apos;);" />
+        <ui:Label text="Label" name="addon-entry-version" style="padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; width: 120px; -unity-font: url(&apos;/Assets/Fonts/ArialUnicodeMS.ttf&apos;);" />
+        <ui:Label text="Label" name="addon-entry-size" style="padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; width: 120px; -unity-font: url(&apos;/Assets/Fonts/ArialUnicodeMS.ttf&apos;);" />
+        <ui:Label text="Label" name="addon-entry-description" style="padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; width: 300px; -unity-font: url(&apos;/Assets/Fonts/ArialUnicodeMS.ttf&apos;); flex-grow: 1;" />
+    </ui:VisualElement>
+</ui:UXML>

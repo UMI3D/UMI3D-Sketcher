@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="/Assets/Scripts/UI/UXML/ProcessEditorWindow/node-style.uss" />
+    <Style src="/Assets/Scripts/UI/UXML/ProcessEditorWindow/Window/graph-editor-style.uss" />
+    <ui:VisualElement style="padding-left: 5px; padding-right: 5px; padding-top: 5px; padding-bottom: 5px; flex-direction: row; align-items: center;">
+        <ui:TextField picking-mode="Ignore" label="Title" name="title-input" class="node-text-field-inspector" style="flex-grow: 1;" />
+    </ui:VisualElement>
+    <ui:VisualElement style="padding-left: 5px; padding-right: 5px; padding-top: 5px; padding-bottom: 5px; flex-direction: row; align-items: center;">
+        <ui:TextField picking-mode="Ignore" label="Header" name="header-field" class="node-text-field-inspector node-text-field-multi-lines" style="flex-grow: 1;" />
+    </ui:VisualElement>
+    <ui:VisualElement style="padding-left: 5px; padding-right: 5px; padding-top: 5px; padding-bottom: 5px; flex-direction: row; align-items: center;">
+        <ui:TextField picking-mode="Ignore" label="Number" name="node-number-field" class="node-text-field-inspector" style="flex-grow: 1;" />
+    </ui:VisualElement>
+        <ui:VisualElement style="flex-direction: row; padding-left: 5px; padding-right: 5px; padding-top: 5px; padding-bottom: 5px;">
+        <ui:Label text="Show previous answers" display-tooltip-when-elided="true" style="margin-right: 10px; color: rgb(178, 178, 178); width: 40%; white-space: normal;" />
+        <ui:Toggle name="show-answer-toggle" />
+    </ui:VisualElement>
+    <ui:VisualElement style="flex-direction: row; padding-left: 5px; padding-right: 5px; padding-top: 5px; padding-bottom: 5px;">
+        <ui:Label text="Options" display-tooltip-when-elided="true" style="color: rgba(178, 178, 178, 255);" />
+    </ui:VisualElement>
+    <ui:VisualElement style="flex-direction: row-reverse; padding-left: 5px; padding-right: 5px; padding-top: 5px; padding-bottom: 5px;">
+        <ui:VisualElement name="option-container" style="width: 90%;" />
+    </ui:VisualElement>
+    <ui:VisualElement style="flex-direction: row-reverse; padding-left: 5px; padding-right: 5px; padding-top: 5px; padding-bottom: 5px;">
+        <ui:Button text="Add new option" display-tooltip-when-elided="true" name="add-new-option-btn" class="default-button" />
+    </ui:VisualElement>
+</ui:UXML>

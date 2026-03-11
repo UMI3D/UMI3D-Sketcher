@@ -1,0 +1,24 @@
+{
+    "name": "Intraverse.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:919af1504662be74691a5a7b145bab2e",
+        "GUID:d0bf4ea2ef3a7c74e9160b8995fd902b",
+        "GUID:89213498fb676074da665aae640937e9",
+        "GUID:29a403b1410bc9e44b9b0cbcfde58e71",
+        "GUID:9a5b54b24c1b60b428d078cd8b4e1f86",
+        "GUID:6e34c4b4c3202a14eb95e0a784041765",
+        "GUID:0acc523941302664db1f4e527237feb3"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

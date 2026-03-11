@@ -1,0 +1,10 @@
+<b>Intraverse 2.7.22.231023.1441 -  <i>23/10/2023 14:42</i></b>
+ 
+Fix :
+- Save/Load of Process events
+- Process events not raised
+
+Feature :
+- Update PoseSelector component
+- Hide legs on VR Browsers 
+Compatible with UMI3D SDK 2.7.b.231004

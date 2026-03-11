@@ -1,0 +1,104 @@
+using DigitalTwinMaker.Scene;
+using System.Collections.Generic;
+
+namespace DigitalTwinMaker
+{
+    public class AssetTraversableUndoRedoAction : AbstractUndoRedoAction
+    {
+        #region Fields
+
+        private readonly List<int> id = new List<int>();
+        private readonly List<string> name = new List<string>();
+        private readonly bool value;
+
+        #endregion
+
+        #region Constructor
+
+        public AssetTraversableUndoRedoAction(List<AbstractAsset> assets, bool value)
+        {
+            foreach (AbstractAsset asset in assets)
+            {
+                if (asset.Traversable != value)
+                {
+                    if (asset is GenericPart part)
+                    {
+                        id.Add(part.Product.id);
+                        name.Add(part.Name);
+                    }
+                    else
+                    {
+                        id.Add(asset.id);
+                        name.Add(null);
+                    }
+                }
+            }
+
+            this.value = value;
+        }
+
+        public AssetTraversableUndoRedoAction(AbstractAsset asset, bool value)
+        {
+            if (asset is GenericPart part)
+            {
+                id.Add(part.Product.id);
+                name.Add(part.Name);
+            }
+            else
+            {
+                id.Add(asset.id);
+                name.Add(null);
+            }
+
+            this.value = value;
+        }
+
+        #endregion
+
+        #region Undo/Redo
+
+        public override void Undo()
+        {
+            var assets = new List<AbstractAsset>();
+            AbstractAsset asset;
+
+            for (int i = 0; i < id.Count; i++)
+            {
+                asset = UndoRedoManager.GetAsset(id[i], name[i], "Passing its Set Traversable undo.");
+
+                if (asset != null)
+                    assets.Add(asset);
+            }
+
+            if (assets.Count == 1)
+                PlayAPI.SetTraversable(assets[0], !value);
+            else if (assets.Count > 1)
+                PlayAPI.SetTraversable(assets, !value);
+
+            UndoRedoManager.CanUndoOrRedo = true;
+        }
+
+        public override void Redo()
+        {
+            var assets = new List<AbstractAsset>();
+            AbstractAsset asset;
+
+            for (int i = 0; i < id.Count; i++)
+            {
+                asset = UndoRedoManager.GetAsset(id[i], name[i], "Passing its Set Traversable redo.");
+
+                if (asset != null)
+                    assets.Add(asset);
+            }
+
+            if (assets.Count == 1)
+                PlayAPI.SetTraversable(assets[0], value);
+            else if (assets.Count > 1)
+                PlayAPI.SetTraversable(assets, value);
+
+            UndoRedoManager.CanUndoOrRedo = true;
+        }
+
+        #endregion
+    }
+}

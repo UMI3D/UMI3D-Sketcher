@@ -1,0 +1,48 @@
+newmtl Standard_6
+Ka 0.501961 0.501961 0.501961
+Kd 0.501961 0.501961 0.501961
+Ks 0 0 0
+d 1
+Ns 0
+newmtl Standard_2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0 0 0
+d 1
+Ns 0
+newmtl Standard_3
+Ka 0 0 1
+Kd 0 0 1
+Ks 0 0 0
+d 1
+Ns 0
+newmtl Standard_5
+Ka 0.627451 0.419608 0.184314
+Kd 0.627451 0.419608 0.184314
+Ks 0 0 0
+d 1
+Ns 0
+newmtl Standard_0
+Ka 0 0.341176 0.964706
+Kd 0 0.341176 0.964706
+Ks 0 0 0
+d 1
+Ns 0
+newmtl Standard_4
+Ka 0.74902 0.74902 0.74902
+Kd 0.74902 0.74902 0.74902
+Ks 0 0 0
+d 1
+Ns 0
+newmtl Standard_1
+Ka 0.905882 0.443137 0.0313726
+Kd 0.905882 0.443137 0.0313726
+Ks 0 0 0
+d 1
+Ns 0
+newmtl Standard
+Ka 0.792157 0.819608 0.929412
+Kd 0.792157 0.819608 0.929412
+Ks 0 0 0
+d 1
+Ns 0

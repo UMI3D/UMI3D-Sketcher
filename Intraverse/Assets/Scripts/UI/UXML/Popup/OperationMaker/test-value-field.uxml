@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:Template name="mathComparatorField" path="CustomElements/mathComparatorField" />
+    <ui:VisualElement name="test-value-field" style="flex-direction: row; justify-content: space-between; overflow: visible;">
+        <Style src="operation-maker-style.uss" />
+        <ui:TextField picking-mode="Ignore" value="filler text" text="filler text" name="firstValueToCompareTo" class="operation-maker-textfield" style="color: rgb(255, 255, 255); width: 60px; border-left-color: rgb(35, 35, 35); border-right-color: rgb(35, 35, 35); border-top-color: rgb(35, 35, 35); border-bottom-color: rgb(35, 35, 35); border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0;" />
+        <ui:Instance template="mathComparatorField" name="firstComparatorField" />
+        <ui:Label text="value" style="margin-left: 5px; margin-right: 5px; color: rgb(255, 255, 255);" />
+        <ui:Instance template="mathComparatorField" name="secondComparatorField" />
+        <ui:TextField picking-mode="Ignore" value="filler text" text="filler text" name="secondValueToCompareTo" class="operation-maker-textfield" style="color: rgb(255, 255, 255); width: 60px; border-left-color: rgb(35, 35, 35); border-right-color: rgb(35, 35, 35); border-top-color: rgb(35, 35, 35); border-bottom-color: rgb(35, 35, 35); border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px; margin-right: 0; margin-top: 0; margin-bottom: 0; margin-left: 0;" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+<<<<<<< HEAD:Intraverse/Assets/Dependencies/UMI3D SDK/Common/UserCapture/Editor/PoseSetter/Resources/PoseSetterEditorWindow.uxml.meta
+guid: e1ce4a7be6f70fd449eba94d8f01d287
+=======
+guid: 3a75870256292b44a9f7919c9b89ec46
+>>>>>>> Desactivates HandPoseAnimator:Intraverse/Assets/Scripts/UI/UXML/Components/componentPoseSelector.uxml.meta
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 13804, guid: 0000000000000000e000000000000000, type: 0}

@@ -1,0 +1,320 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8197601681346776170
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8197601681346776169}
+  - component: {fileID: 8197601681346776183}
+  - component: {fileID: 8197601681346776168}
+  - component: {fileID: 8197601681346776182}
+  - component: {fileID: 8197601681346776181}
+  - component: {fileID: 8197601681346776180}
+  m_Layer: 0
+  m_Name: Embodiment Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8197601681346776169
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8197601681346776170}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1.9316406, y: 0.063964844, z: 4.666992}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8197601681346776183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8197601681346776170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fb479d9fd7339e40aedca23f7ba663a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Avatars:
+  - variants:
+    - isLocalFile: 1
+      domain: 
+      path: private\com.inetum.avatar\default\avatar.bundle
+      format: unity_standalone
+      extension: .bundle
+      isInBundle: 1
+      pathIfInBundle: assets/avatar/malewithoutlegs.prefab
+      metrics:
+        resolution: 0
+        size: 0
+      isInLibrary: 1
+      libraryKey: {fileID: 11400000, guid: 5b4ad25cc22fde04bb3e00bb1f20ef03, type: 2}
+    - isLocalFile: 1
+      domain: 
+      path: \public\android\Avatar\avatar_android.bundle
+      format: unity_android
+      extension: .bundle
+      isInBundle: 1
+      pathIfInBundle: Assets/avatars/malewithoutleg_android.prefab
+      metrics:
+        resolution: 0
+        size: 0
+      isInLibrary: 0
+      libraryKey: {fileID: 0}
+  - variants:
+    - isLocalFile: 1
+      domain: 
+      path: \public\default\Avatar_Pc\avatar_f.prefab.bundle
+      format: unity_standalone
+      extension: .bundle
+      isInBundle: 1
+      pathIfInBundle: Assets/3DContent_avatar/Prefabs/Avatar_F.prefab
+      metrics:
+        resolution: 0
+        size: 0
+      isInLibrary: 0
+      libraryKey: {fileID: 0}
+    - isLocalFile: 1
+      domain: 
+      path: \public\android\Avatar\avatar_f.prefab.bundle
+      format: unity_android
+      extension: .bundle
+      isInBundle: 1
+      pathIfInBundle: Assets/3DContent_avatar/Prefabs/Avatar_F.prefab
+      metrics:
+        resolution: 0
+        size: 0
+      isInLibrary: 0
+      libraryKey: {fileID: 0}
+  - variants:
+    - isLocalFile: 1
+      domain: 
+      path: \public\default\Avatar_Pc\avatar_m.prefab.bundle
+      format: unity_standalone
+      extension: .bundle
+      isInBundle: 1
+      pathIfInBundle: Assets/3DContent_avatar/Prefabs/Avatar_M.prefab
+      metrics:
+        resolution: 0
+        size: 0
+      isInLibrary: 0
+      libraryKey: {fileID: 0}
+    - isLocalFile: 1
+      domain: 
+      path: \public\android\Avatar\avatar_m.prefab.bundle
+      format: unity_android
+      extension: .bundle
+      isInBundle: 1
+      pathIfInBundle: Assets/3DContent_avatar/Prefabs/Avatar_M.prefab
+      metrics:
+        resolution: 0
+        size: 0
+      isInLibrary: 0
+      libraryKey: {fileID: 0}
+  avartChoice:
+  - Holo
+  - Woman
+  - Man
+  scale: 1.7
+  bindRig: 1
+  binds:
+  - binds:
+    - boneType: left_shoulder
+      rigName: DEF-upper_arm.L
+      positionOffset: {x: 0, y: 0, z: 0}
+      rotationOffset: {x: 0, y: 0, z: 90}
+    - boneType: left_elbow
+      rigName: DEF-forearm.L
+      positionOffset: {x: 0, y: 0, z: 0}
+      rotationOffset: {x: 0, y: 0, z: 90}
+    - boneType: left_wrist
+      rigName: DEF-hand.L
+      positionOffset: {x: 0, y: 0, z: 0}
+      rotationOffset: {x: 0, y: 0, z: 90}
+    - boneType: right_shoulder
+      rigName: DEF-upper_arm.R
+      positionOffset: {x: 0, y: 0, z: 0}
+      rotationOffset: {x: 0, y: 0, z: -90}
+    - boneType: right_elbow
+      rigName: DEF-forearm.R
+      positionOffset: {x: 0, y: 0, z: 0}
+      rotationOffset: {x: 0, y: 0, z: -90}
+    - boneType: right_wrist
+      rigName: DEF-hand.R
+      positionOffset: {x: 0, y: 0, z: 0}
+      rotationOffset: {x: 0, y: 0, z: -90}
+    - boneType: head
+      rigName: DEF-spine.006
+      positionOffset: {x: 0, y: -0.05, z: 0}
+      rotationOffset: {x: 0, y: 0, z: 0}
+    - boneType: neck
+      rigName: DEF-spine.005
+      positionOffset: {x: 0, y: 0, z: 0}
+      rotationOffset: {x: 0, y: 0, z: 0}
+  - binds:
+    - boneType: left_shoulder
+      rigName: f_LeftArm
+      positionOffset: {x: -0.01, y: -0.02, z: 0}
+      rotationOffset: {x: 90, y: 0, z: 90}
+    - boneType: left_elbow
+      rigName: f_LeftForeArm
+      positionOffset: {x: 0.03, y: -0.02, z: 0}
+      rotationOffset: {x: 90, y: 0, z: 90}
+    - boneType: left_wrist
+      rigName: f_LeftHand
+      positionOffset: {x: 0.01, y: -0.02, z: 0}
+      rotationOffset: {x: 90, y: 0, z: 90}
+    - boneType: right_shoulder
+      rigName: f_RightArm
+      positionOffset: {x: 0.01, y: -0.02, z: 0}
+      rotationOffset: {x: 90, y: 0, z: -90}
+    - boneType: right_elbow
+      rigName: f_RightForeArm
+      positionOffset: {x: -0.03, y: -0.02, z: 0}
+      rotationOffset: {x: 90, y: 0, z: -90}
+    - boneType: right_wrist
+      rigName: f_RightHand
+      positionOffset: {x: -0.01, y: -0.02, z: 0}
+      rotationOffset: {x: 90, y: 0, z: -90}
+    - boneType: head
+      rigName: f_Head
+      positionOffset: {x: 0, y: -0.06, z: 0}
+      rotationOffset: {x: 0, y: 0, z: 0}
+    - boneType: neck
+      rigName: f_Neck
+      positionOffset: {x: 0, y: -0.02, z: 0}
+      rotationOffset: {x: 0, y: 0, z: 0}
+    - boneType: torso
+      rigName: f_Hips
+      positionOffset: {x: 0, y: -0.18, z: 0}
+      rotationOffset: {x: 0, y: 0, z: 0}
+  - binds:
+    - boneType: left_shoulder
+      rigName: m_LeftArm
+      positionOffset: {x: -0.01, y: -0.02, z: 0}
+      rotationOffset: {x: 90, y: 0, z: 90}
+    - boneType: left_elbow
+      rigName: m_LeftForeArm
+      positionOffset: {x: 0.03, y: -0.02, z: 0}
+      rotationOffset: {x: 90, y: 0, z: 90}
+    - boneType: left_wrist
+      rigName: m_LeftHand
+      positionOffset: {x: 0.01, y: -0.02, z: 0}
+      rotationOffset: {x: 90, y: 0, z: 90}
+    - boneType: right_shoulder
+      rigName: m_RightArm
+      positionOffset: {x: 0.01, y: -0.02, z: 0}
+      rotationOffset: {x: 90, y: 0, z: -90}
+    - boneType: right_elbow
+      rigName: m_RightForeArm
+      positionOffset: {x: -0.03, y: -0.02, z: 0}
+      rotationOffset: {x: 90, y: 0, z: -90}
+    - boneType: right_wrist
+      rigName: m_RightHand
+      positionOffset: {x: -0.01, y: -0.02, z: 0}
+      rotationOffset: {x: 90, y: 0, z: -90}
+    - boneType: head
+      rigName: m_Head
+      positionOffset: {x: 0, y: -0.06, z: 0}
+      rotationOffset: {x: 0, y: 0, z: 0}
+    - boneType: neck
+      rigName: m_Neck
+      positionOffset: {x: 0, y: -0.02, z: 0}
+      rotationOffset: {x: 0, y: 0, z: 0}
+    - boneType: torso
+      rigName: m_Hips
+      positionOffset: {x: 0, y: -0.18, z: 0}
+      rotationOffset: {x: 0, y: 0, z: 0}
+  positionOffset: {x: 0, y: 0.05, z: 0}
+  rotationOffset: {x: 0, y: 180, z: 0}
+--- !u!114 &8197601681346776168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8197601681346776170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce2cbb502d5bc514f9ce040afe8ecead, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  embodimentsScene: {fileID: 0}
+--- !u!114 &8197601681346776182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8197601681346776170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50d91774462b16b43ae5b60496c4bdcc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  IsSubInteraction: 0
+  Display:
+    name: avatarForm
+    description: 
+    icon2D:
+      variants: []
+    icon3D:
+      variants: []
+  Fields:
+  - {fileID: 8197601681346776181}
+  onFormCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &8197601681346776181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8197601681346776170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 547c750eecfc98541987eac284b11ebd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  IsSubInteraction: 0
+  Display:
+    name: avatar list
+    description: 
+    icon2D:
+      variants: []
+    icon3D:
+      variants: []
+  value: Man
+  options:
+  - Man
+  - Woman
+  onChange:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &8197601681346776180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8197601681346776170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5248d0dccbfe8cd4b84e6df72a09431c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  avatarForm: {fileID: 8197601681346776182}
+  collaborativeServer: {fileID: 0}

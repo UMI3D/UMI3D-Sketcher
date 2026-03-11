@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="hierarchy-tool-item" style="justify-content: space-between; height: 20px; flex-direction: row; align-items: center;">
+        <Style path="Style/UI_DTM" />
+        <ui:VisualElement name="hierarchy-vertical-dot-bis" style="width: 5px; height: 23px; position: absolute; left: 10px; margin-top: 3px; top: -3px;">
+            <ui:VisualElement name="hierarchy-vertical-dot-down-bis" style="background-image: url(&apos;/Assets/Sprites/hierarchy-dot-vertical.png&apos;); height: 11px; display: flex;" />
+            <ui:VisualElement name="hierarchy-vertical-dot-down-bis" style="background-image: url(&apos;/Assets/Sprites/hierarchy-dot-vertical.png&apos;); height: 12px; display: flex;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="hierarchy-vertical-dot" style="width: 5px; height: 23px; position: relative; left: 10px; margin-top: 3px;">
+            <ui:VisualElement name="hierarchy-vertical-dot-up" style="background-image: url(&apos;/Assets/Sprites/hierarchy-dot-vertical.png&apos;); height: 11px;" />
+            <ui:VisualElement name="hierarchy-vertical-dot-down" style="background-image: url(&apos;/Assets/Sprites/hierarchy-dot-vertical.png&apos;); height: 12px; display: none;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="hierarchy-horizontal-dot" style="width: 23px; height: 5px; background-image: url(&apos;/Assets/Sprites/hierarchy-dot-horizontal.png&apos;); margin-left: 8px; margin-top: 0;" />
+        <ui:VisualElement name="hierarchy-tool-icon" class="toolbox-icon" style="width: 15px; height: 15px; margin-left: 5px; background-color: rgba(38, 38, 38, 0);" />
+        <ui:Button name="exploreToggle" style="border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; width: 14px; height: 14px; margin-left: 0; margin-top: 0; margin-bottom: 0; margin-right: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; background-color: rgba(0, 0, 0, 0); min-width: 14px;">
+            <ui:VisualElement name="icon" style="width: 7px; height: 7px; margin-left: auto; margin-right: auto; margin-top: auto; margin-bottom: auto;" />
+        </ui:Button>
+        <ui:Label text="Label" name="itemName" style="-unity-font: url(&apos;/Assets/Fonts/ArialUnicodeMS.ttf&apos;); color: rgb(142, 142, 142); margin-left: 10px; flex-grow: 1; overflow: hidden; display: flex;" />
+        <ui:TextField picking-mode="Ignore" value="filler text" text="filler text" name="itemChangeNameInput" class="texfieldModifyName" style="height: 95%; min-height: 0; display: none; visibility: visible; font-size: 12px; flex-grow: 1; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; border-left-width: 0; border-top-left-radius: 0;" />
+    </ui:VisualElement>
+    <ui:VisualElement name="reorganizationBorder" style="height: 3px; padding-left: 20px;">
+        <Style path="Style/UI_DTM" />
+    </ui:VisualElement>
+</ui:UXML>

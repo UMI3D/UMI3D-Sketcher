@@ -1,0 +1,415 @@
+TextField {
+    --unity-cursor-color: white;
+}
+
+.default-button {
+    border-left-color: rgb(178, 178, 178);
+    border-right-color: rgb(178, 178, 178);
+    border-top-color: rgb(178, 178, 178);
+    border-bottom-color: rgb(178, 178, 178);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-top-left-radius: 3px;
+    border-bottom-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+    background-color: rgb(34, 34, 34);
+    color: rgb(178, 178, 178);
+}
+
+.default-button:hover {
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-top-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+    color: rgb(255, 255, 255);
+}
+
+.default-button:active {
+    color: rgb(34, 34, 34);
+    background-color: rgb(178, 178, 178);
+}
+
+.default-label-button {
+    -unity-text-align: middle-center;
+    margin-bottom: 5px;
+}
+
+.default-label-button-active {
+    color: rgb(255, 255, 255);
+    background-color: rgb(178, 178, 178);
+}
+
+.graph-tab-selected {
+    background-color: rgb(112, 111, 111);
+    border-left-color: rgb(161, 161, 161);
+    border-right-color: rgb(161, 161, 161);
+    border-top-color: rgb(161, 161, 161);
+    border-bottom-color: rgb(161, 161, 161);
+    border-top-width: 1px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    width: 200px;
+    height: 30px;
+    justify-content: center;
+    align-items: center;
+    margin-left: 5px;
+    margin-right: 5px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    color: rgb(34, 34, 34);
+    border-bottom-width: 0;
+    margin-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.graph-tab-unselected {
+    height: 30px;
+    width: 200px;
+    background-color: rgb(29, 29, 29);
+    margin-left: 5px;
+    margin-right: 5px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    justify-content: center;
+    align-items: center;
+    border-left-color: rgb(111, 111, 112);
+    border-right-color: rgb(111, 111, 112);
+    border-top-color: rgb(111, 111, 112);
+    border-bottom-color: rgb(111, 111, 112);
+    border-top-width: 1px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    color: rgb(178, 178, 178);
+    margin-top: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    margin-bottom: 0;
+    border-bottom-width: 0;
+}
+
+.btn-play {
+    background-image: url('/Assets/Process/Sprites/play.png');
+}
+
+.btn-stop {
+    background-image: url('/Assets/Process/Sprites/stop.png');
+}
+
+.dropdownMenu {
+    position: absolute;
+    border-left-color: rgb(32, 32, 32);
+    border-right-color: rgb(32, 32, 32);
+    border-top-color: rgb(32, 32, 32);
+    border-bottom-color: rgb(32, 32, 32);
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    background-color: rgb(52, 52, 52);
+}
+
+.dropdownMenu > .unity-button {
+    background-color: rgba(0, 0, 0, 0);
+    color: white;
+    border-width: 0;
+    height: 14px;
+    -unity-text-align: middle-left;
+    padding: 0;
+}
+
+.dropdownMenu > Label {
+    color: white;
+}
+
+.header-inspector {
+    height: 24px;
+    padding-right: 10px;
+    padding-left: 10px;
+    background-color: rgb(111, 111, 112);
+    min-height: 24px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.inspector-text-field {
+    width: 100%;
+    align-items: flex-start;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 5px;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.inspector-text-field > Label {
+    min-width: 0;
+    color: rgb(255, 255, 255);
+    -unity-text-align: upper-left;
+    padding-left: 5px;
+}
+
+.inspector-text-field > #unity-text-input {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-left-color: rgb(140, 140, 140);
+    border-right-color: rgb(140, 140, 140);
+    border-top-color: rgb(140, 140, 140);
+    border-bottom-color: rgb(140, 140, 140);
+    background-color: rgb(34, 34, 34);
+    width: 136px;
+    -unity-text-align: upper-center;
+    color: rgb(178, 178, 178);
+}
+
+.inspector-float-field {
+    width: 100%;
+    align-items: flex-start;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 5px;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.inspector-float-field > Label {
+    min-width: 0;
+    color: rgb(255, 255, 255);
+    -unity-text-align: upper-left;
+    padding-left: 5px;
+    flex-grow: 1;
+}
+
+.inspector-float-field > #unity-text-input {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-left-color: rgb(140, 140, 140);
+    border-right-color: rgb(140, 140, 140);
+    border-top-color: rgb(140, 140, 140);
+    border-bottom-color: rgb(140, 140, 140);
+    background-color: rgb(34, 34, 34);
+    width: 40px;
+    -unity-text-align: upper-center;
+    color: rgb(178, 178, 178);
+    min-width: 0;
+    flex-grow: 0;
+}
+
+.default-list-view {
+}
+
+.default-list-view #unity-content {
+    padding: 0;
+    padding-left: 5px;
+    flex-grow: 1;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.default-list-view {
+    padding: 0;
+    flex-grow: 1;
+}
+
+.default-list-view .unity-list-view__item:hover {
+    background-color: rgba(255, 0, 0, 0);
+}
+
+.default-scroll-view {
+}
+
+.default-scroll-view #unity-content-container {
+    padding: 0;
+    padding-left: 5px;
+    padding-right: 5px;
+    flex-grow: 1;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.search-input {
+    background-color: rgb(34, 34, 34);
+}
+
+.search-input > #unity-text-input {
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    color: rgb(217, 217, 217);
+    background-color: rgb(34, 34, 34);
+}
+
+.scroll-view-tab {
+}
+
+.scroll-view-tab #unity-slider {
+    display: none;
+}
+
+.scroll-view-tab Scroller {
+    height: 0;
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+}
+
+.scroll-view-tab #unity-content-container {
+    align-items: flex-end;
+}
+
+.scroll-view-tab #unity-content-container {
+    align-items: flex-end;
+}
+
+.scroll-view-tab #unity-low-button {
+    position: absolute;
+    top: -20px;
+    background-image: url('project://database/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/left-arrow.png?fileID=21300000&guid=c77f6853770cbce47ae6ec6a6783e73a&type=3#left-arrow');
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.scroll-view-tab #unity-low-button:hover {
+    background-color: none;
+}
+
+.scroll-view-tab #unity-high-button {
+    position: absolute;
+    top: -20px;
+    background-image: url('project://database/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/right-arrow.png?fileID=21300000&guid=615f14d25eef5684e8ad3de77c721e2c&type=3#right-arrow');
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.scroll-view-tab #unity-high-button:hover {
+    background-color: none;
+}
+
+.connection-element {
+}
+
+.connection-element:hover {
+    color: rgb(255, 0, 0);
+    background-color: rgb(255, 209, 0);
+}
+
+.enable-undo {
+}
+
+.enable-undo > VisualElement {
+    background-image: url('project://database/Assets/Sprites/Undo.png?fileID=21300000&guid=a1be544db1676044d93bd0ed326919f7&type=3#Undo');
+}
+
+.enable-redo {
+}
+
+.enable-redo > VisualElement {
+    background-image: url('project://database/Assets/Sprites/Redo.png?fileID=21300000&guid=fc2a51bb1275f5944b5d26700745747b&type=3#Redo');
+}
+
+.disable-undo {
+}
+
+.disable-undo > VisualElement {
+    background-image: url('project://database/Assets/Sprites/GreyedUndo.png?fileID=21300000&guid=cff88545abe109442a1b65b180f9a18e&type=3#GreyedUndo');
+}
+
+.disable-redo {
+}
+
+.disable-redo > VisualElement {
+    background-image: url('project://database/Assets/Sprites/GreyedRedo.png?fileID=21300000&guid=068e28b0f734e4748a3925168fc2371f&type=3#GreyedRedo');
+}
+
+.snap-mode-btn-disabled {
+    background-image: url('project://database/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/snap-grid-disabled-icon.png?fileID=21300000&guid=30a9921b6a5d4e24881ac54d838a9c2b&type=3#snap-grid-disabled-icon');
+}
+
+.snap-mode-btn-enabled {
+    background-image: url('project://database/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/snap-grid-icon.png?fileID=21300000&guid=9baa4964c4c706e4eb2ee73dc02b3f20&type=3#snap-grid-icon');
+}
+
+.snap-mode-btn {
+    border-left-color: rgb(178, 178, 178);
+    border-right-color: rgb(178, 178, 178);
+    border-top-color: rgb(178, 178, 178);
+    border-bottom-color: rgb(178, 178, 178);
+    width: 22px;
+    height: 22px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    background-color: rgba(255, 255, 255, 0);
+}
+
+.open-close-process-section-btn {
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    width: 10px;
+    height: 10px;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(255, 255, 255);
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-left: 0;
+    margin-right: 5px;
+    margin-top: 0;
+    margin-bottom: 0;
+    -unity-text-align: middle-center;
+    -unity-slice-left: 0;
+    -unity-slice-top: 0;
+    -unity-slice-right: 0;
+    -unity-slice-bottom: 0;
+}
+
+.process-foldout-btn-close {
+    background-image: url('project://database/Assets/Sprites/arrow-right-white.png?fileID=21300000&guid=606e077a6af352e4ba37dafb6a8a5146&type=3#arrow-right-white');
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+}
+
+.process-foldout-btn-open {
+    background-image: url('project://database/Assets/Sprites/arrow-down-white.png?fileID=21300000&guid=c883735379ea54d4b89111632fd57439&type=3#arrow-down-white');
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.white-toggle {
+}
+
+.white-toggle > Label {
+    color: rgb(255, 255, 255);
+}

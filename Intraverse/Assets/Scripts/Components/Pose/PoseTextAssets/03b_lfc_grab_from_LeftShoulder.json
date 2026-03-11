@@ -1,0 +1,224 @@
+{
+  "$type": "umi3d.common.userCapture.description.PoseDto, UMI3D.Common.UserCapture",
+  "bones": {
+    "$type": "System.Collections.Generic.List`1[[umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture]], mscorlib",
+    "$values": [
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 11,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": 0.204320669,
+          "Y": -0.524166763,
+          "Z": -0.226080149,
+          "W": -0.7952296
+        }
+      },
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 5,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": 0.0439331979,
+          "Y": -0.756136239,
+          "Z": -0.326131463,
+          "W": -0.5656555
+        }
+      },
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 6,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": -0.288743377,
+          "Y": 0.624774,
+          "Z": 0.5530947,
+          "W": 0.4694371
+        }
+      },
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 30,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": -0.135186136,
+          "Y": 0.674863,
+          "Z": 0.647268832,
+          "W": 0.3276093
+        }
+      },
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 31,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": 0.0538421869,
+          "Y": 0.686160564,
+          "Z": 0.7120495,
+          "W": 0.138817623
+        }
+      },
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 32,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": 0.17814514,
+          "Y": 0.6648154,
+          "Z": 0.7254253,
+          "W": 0.00655595958
+        }
+      },
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 33,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": -0.168326616,
+          "Y": 0.667369,
+          "Z": 0.630312264,
+          "W": 0.35915345
+        }
+      },
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 34,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": 0.0411864519,
+          "Y": 0.6870363,
+          "Z": 0.70937,
+          "W": 0.151918009
+        }
+      },
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 35,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": 0.09845498,
+          "Y": 0.6811917,
+          "Z": 0.719584,
+          "W": 0.09210758
+        }
+      },
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 39,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": -0.07757205,
+          "Y": 0.683884561,
+          "Z": 0.6726786,
+          "W": 0.271640241
+        }
+      },
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 40,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": 0.0621858537,
+          "Y": 0.685454845,
+          "Z": 0.7136858,
+          "W": 0.13014479
+        }
+      },
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 41,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": 0.129033282,
+          "Y": 0.676066339,
+          "Z": 0.7230021,
+          "W": 0.0596069545
+        }
+      },
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 36,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": -0.09924963,
+          "Y": 0.6810763,
+          "Z": 0.663713455,
+          "W": 0.292863965
+        }
+      },
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 37,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": 0.08475856,
+          "Y": 0.6830311,
+          "Z": 0.7175896,
+          "W": 0.1065366
+        }
+      },
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 38,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": 0.148120061,
+          "Y": 0.672142863,
+          "Z": 0.724399745,
+          "W": 0.0391159952
+        }
+      },
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 27,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": -0.366560519,
+          "Y": 0.803167343,
+          "Z": 0.30348444,
+          "W": 0.3584035
+        }
+      },
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 28,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": -0.06627351,
+          "Y": 0.632515,
+          "Z": 0.4838168,
+          "W": 0.601210356
+        }
+      },
+      {
+        "$type": "umi3d.common.userCapture.description.BoneDto, UMI3D.Common.UserCapture",
+        "boneType": 29,
+        "rotation": {
+          "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+          "X": -0.0662735254,
+          "Y": 0.632515,
+          "Z": 0.4838168,
+          "W": 0.601210356
+        }
+      }
+    ]
+  },
+  "anchor": {
+    "$type": "umi3d.common.userCapture.description.PoseAnchorDto, UMI3D.Common.UserCapture",
+    "bone": 10,
+    "position": {
+      "$type": "umi3d.common.Vector3Dto, UMI3D.Common.Core",
+      "X": -0.06105766,
+      "Y": 1.43831468,
+      "Z": -0.0357053876
+    },
+    "rotation": {
+      "$type": "umi3d.common.Vector4Dto, UMI3D.Common.Core",
+      "X": 0.0,
+      "Y": 0.0,
+      "Z": 0.0,
+      "W": 1.0
+    }
+  },
+  "index": 0
+}

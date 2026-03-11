@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
+    <Style src="ComponentPreLoaderStyle.uss" />
+    <ui:VisualElement style="padding-left: 5px; padding-right: 5px; padding-top: 5px; padding-bottom: 5px;">
+        <ui:Label text="Component Preloader" style="font-size: 14px; -unity-font-style: bold; border-bottom-width: 5px; margin-top: 10px; margin-bottom: 10px;" />
+        <ui:Foldout text="Help" value="false" style="margin-bottom: 10px;">
+            <ui:Label text="This script allows you to add components with default configuration on AbstractAssetPrefab.&#10;For string attributes, keyword can be used, they must be written between &apos;{{&apos; and &apos;}}&apos;.&#10;Keywords available :&#10; &#x9;- {{ instance }} : will be replaced by the number of instance of the same prefab" display-tooltip-when-elided="true" name="helpText" style="white-space: normal; -unity-font-style: normal; font-size: 12px;" />
+        </ui:Foldout>
+        <uie:ObjectField label="Asset" name="assetInput" type="UnityEngine.GameObject, UnityEngine.CoreModule" />
+        <ui:TextField picking-mode="Ignore" label="Component Assembly" name="componentAssemblyInput" />
+        <ui:TextField picking-mode="Ignore" label="Component Type" name="componentTypeInput" />
+        <ui:TextField picking-mode="Ignore" label="Component Information Type" name="componentInformationTypeInput" />
+        <ui:Button text="Find customizable parameters" display-tooltip-when-elided="true" name="searchBtn" style="margin-top: 5px; margin-bottom: 5px;" />
+        <ui:Label text="------------ Parameters ------------" display-tooltip-when-elided="true" style="margin-top: 20px; margin-bottom: 20px; -unity-text-align: upper-center;" />
+        <ui:VisualElement name="dataContainer" />
+        <ui:Label text="error&#10;" display-tooltip-when-elided="true" name="errorMessage" style="color: rgb(248, 185, 0); white-space: normal;" />
+    </ui:VisualElement>
+</ui:UXML>

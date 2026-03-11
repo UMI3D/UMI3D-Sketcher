@@ -1,0 +1,4 @@
+<b>Intraverse 2.5.7.220823.0940  -  <i>23/08/2022 09:40</i></b>
+
++ Update to umi3d sdk 2.5.b.220822
++ Mumble update

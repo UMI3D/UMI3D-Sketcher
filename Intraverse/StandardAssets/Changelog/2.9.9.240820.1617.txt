@@ -1,0 +1,40 @@
+<b>Intraverse 2.9.9.240820.1617 -  <i>20/08/2024 16:17</i></b>
+ 
+Known issues :
+    - Importing a graph with sub graph can have issues. Subgraph node can lost link to graph or graph is set but there are no inputs/outputs. Delete the sub graph node and recreate it to "fix" this issue.
+ 
+Features 
+    - [Graph Editor] 3D objects, component and resources can be drag and drop to graph component variables.
+    - [Graph Editor] Find Object/Objects By Name Nodes
+    - [Graph Editor] Get Variable Node : in graph instances, you can hover value output to see current variable value
+    - [Graph Editor] Node documentation opens with a double click on "?" icon instead of a simple click previously
+    - [Graph Editor] Send Mail Node
+    - [Graph Editor] Node text fields are now multine
+    - [Graph Editor] Add nodes to transform positions and rotations from world space to local and vice versa : Invert Rotation, Multiply Rotation, Local To World Position, World To Local Position
+    - [Graph Editor] Get User Transform Node
+    - [Graph Editor] Get User Info returns now user size
+
+    - [Component] Simplify UI for Component Graph
+    - [Component] Add a User filter component
+
+    - [Skybox] Fix skybox artefact
+    - [Skybox] Improve loading time of cubemap skybox
+    
+    - [Other] Batchmode : loaded addons are logged
+    - [Other] Update SDK (user movements should be smoother when number of users > 20)
+ 
+Fixes 
+    - [Graph Editor] Many fixes with list related nodes (list : add/remove or list operation)
+    - [Graph Editor] Prevent from multiple interactions loading and add or remove null to a list only creates a copy of the list.
+    - [Graph Editor] Resync users when no users specified for Add Interaction and AddInteractionToTool nodes
+    - [Graph Editor] Fix global variables not reset
+    - [Graph Editor] Fix copy/paste a picture makes Intarverse crash
+    - [Graph Editor] Fix copying nodes make copy/past break for other apps
+    - [Graph Editor] Prevent opening empty graph when clicking on "runtime (graph instances)"
+    - [Graph Editor] Fix graph variable not visible in get/set variable dropdown for graph instances
+
+    - [UI] Prevent undesired opening of material editor pop when a save is opened
+
+    - [Component] Fix Component Gate : spawn point and box collider preview 
+Compatible with Loader 0.4.0 
+Compatible with UMI3D SDK 2.9.b.240805

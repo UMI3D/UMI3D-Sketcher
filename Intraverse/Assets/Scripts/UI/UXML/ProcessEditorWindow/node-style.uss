@@ -1,0 +1,268 @@
+.node-selected {
+    border-left-color: rgb(238, 146, 6);
+    border-right-color: rgb(238, 146, 6);
+    border-top-color: rgb(238, 146, 6);
+    border-bottom-color: rgb(238, 146, 6);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+}
+
+.node-hover {
+    border-left-color: rgb(140, 140, 140);
+    border-right-color: rgb(140, 140, 140);
+    border-top-color: rgb(140, 140, 140);
+    border-bottom-color: rgb(140, 140, 140);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+}
+
+.node-port-input {
+    left: 1px;
+    top: 50px;
+}
+
+.node-port-output {
+    right: 3px;
+    top: 50px;
+}
+
+.node-port {
+    width: 12px;
+    height: 12px;
+    border-top-left-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-right-radius: 50%;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-top-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+    background-color: rgb(140, 140, 140);
+    position: absolute;
+}
+
+.node-port:hover {
+    width: 10px;
+    height: 10px;
+    border-top-left-radius: 50%;
+    border-bottom-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom-right-radius: 50%;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: rgb(0, 0, 0);
+    border-right-color: rgb(0, 0, 0);
+    border-top-color: rgb(0, 0, 0);
+    border-bottom-color: rgb(0, 0, 0);
+    position: absolute;
+}
+
+.line {
+    height: 2px;
+    background-color: rgb(140, 140, 140);
+    position: absolute;
+}
+
+.line-start-end {
+    width: 20px;
+}
+
+.node-text-field {
+    width: 177px;
+    align-items: flex-start;
+}
+
+.node-text-field > Label {
+    min-width: 0;
+    color: rgb(255, 255, 255);
+    width: 67px;
+    -unity-text-align: upper-center;
+}
+
+.node-text-field > #unity-text-input {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-left-color: rgb(140, 140, 140);
+    border-right-color: rgb(140, 140, 140);
+    border-top-color: rgb(140, 140, 140);
+    border-bottom-color: rgb(140, 140, 140);
+    background-color: rgb(26, 26, 26);
+    width: 136px;
+    -unity-text-align: upper-center;
+    color: rgb(255, 255, 255);
+}
+
+.node-selected-blue {
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(52, 152, 219);
+    border-left-color: rgb(52, 152, 219);
+    border-right-color: rgb(52, 152, 219);
+    border-top-color: rgb(52, 152, 219);
+}
+
+.node-selected-purple {
+    border-left-color: rgb(142, 68, 173);
+    border-right-color: rgb(142, 68, 173);
+    border-top-color: rgb(142, 68, 173);
+    border-bottom-color: rgb(142, 68, 173);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+}
+
+.node-selected-red {
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-top-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+}
+
+.node-selected-green {
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-top-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+}
+
+.node-selected-green-random {
+    border-left-color: rgb(46, 204, 113);
+    border-right-color: rgb(46, 204, 113);
+    border-top-color: rgb(46, 204, 113);
+    border-bottom-color: rgb(46, 204, 113);
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+}
+
+.node-selected-emeraude {
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-top-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+}
+
+.gold-medal-bck {
+    background-image: url('/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/gold-medal.png');
+}
+
+.silver-medal-bck {
+    background-image: url('/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/silver-medal.png');
+}
+
+.bronze-medal-bck {
+    background-image: url('/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/bronze-medal.png');
+}
+
+.error-medal-bck {
+    background-image: url('/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/error-medal.png');
+}
+
+.node-yellow-border {
+    border-left-color: rgb(238, 146, 6);
+    border-right-color: rgb(238, 146, 6);
+    border-top-color: rgb(238, 146, 6);
+    border-bottom-color: rgb(238, 146, 6);
+}
+
+.node-selected-yellow {
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-top-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+}
+
+.node-selected-white {
+    border-left-color: rgb(140, 140, 140);
+    border-right-color: rgb(140, 140, 140);
+    border-top-color: rgb(140, 140, 140);
+    border-bottom-color: rgb(140, 140, 140);
+}
+
+.node-text-field-inspector {
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    height: 20px;
+}
+
+.node-text-field-inspector > Label {
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-left: 0;
+    margin-right: 10px;
+    margin-top: 0;
+    margin-bottom: 0;
+    width: 40%;
+    min-width: 0;
+    -unity-text-align: middle-left;
+    color: rgb(178, 178, 178);
+}
+
+.node-text-field-inspector > #unity-text-input {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-left-color: rgb(140, 140, 140);
+    border-right-color: rgb(140, 140, 140);
+    border-top-color: rgb(140, 140, 140);
+    border-bottom-color: rgb(140, 140, 140);
+    background-color: rgb(26, 26, 26);
+    color: rgb(255, 255, 255);
+}
+
+.node-text-field-multi-lines {
+    height: 60px;
+    white-space: normal;
+}
+
+.node-text-field-multi-lines > #unity-text-input {
+    -unity-text-align: upper-left;
+    flex-grow: 0;
+    width: 60%;
+    max-width: 60%;
+}
+
+.option-entry {
+    padding-left: 5px;
+    padding-right: 5px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    border-top-left-radius: 3px;
+    border-bottom-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: rgb(178, 178, 178);
+    border-right-color: rgb(178, 178, 178);
+    border-top-color: rgb(178, 178, 178);
+    border-bottom-color: rgb(178, 178, 178);
+    margin-bottom: 5px;
+}

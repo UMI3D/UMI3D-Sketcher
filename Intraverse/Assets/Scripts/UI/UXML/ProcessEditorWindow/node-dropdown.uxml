@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:VisualElement style="height: 20px; width: 100%; flex-direction: row;">
+        <ui:Label display-tooltip-when-elided="true" name="customDropdownLabel" style="color: rgb(255, 255, 255); -unity-text-align: middle-left; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0;" />
+        <ui:VisualElement name="node-dropdown" style="height: 20px; width: 100%; justify-content: center; background-color: rgb(26, 26, 26); border-left-color: rgb(140, 140, 140); border-right-color: rgb(140, 140, 140); border-top-color: rgb(140, 140, 140); border-bottom-color: rgb(140, 140, 140); border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px;">
+            <ui:Label text="Lorem ipsum" display-tooltip-when-elided="true" name="dropdownLabel" style="flex-grow: 1; -unity-text-align: middle-left; color: rgb(255, 255, 255); overflow: hidden; margin-left: 5px; margin-right: 15px; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0;" />
+            <ui:Button display-tooltip-when-elided="true" name="customDropdownOpenBtn" style="margin-left: 0; margin-right: 5px; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; width: 10px; height: 10px; position: absolute; right: 0; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-color: rgba(228, 228, 228, 0); background-image: url(&apos;/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/dropdown-arrow.png&apos;);" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

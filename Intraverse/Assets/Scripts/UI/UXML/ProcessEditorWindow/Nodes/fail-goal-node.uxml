@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="/Assets/Scripts/UI/UXML/ProcessEditorWindow/node-style.uss" />
+    <ui:VisualElement name="node" style="border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; position: absolute; left: 0; top: 0; align-items: center; width: 100px;">
+        <ui:VisualElement style="top: -3px; align-items: center;">
+            <ui:VisualElement name="node-container" style="width: 42px; height: 42px; border-top-left-radius: 50%; border-bottom-left-radius: 50%; border-top-right-radius: 50%; border-bottom-right-radius: 50%; border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px;">
+                <ui:VisualElement name="node-sub-container" style="width: 40px; height: 40px; position: absolute; left: 20px; top: 20px;">
+                    <ui:VisualElement name="node-container-circle" style="overflow: hidden; width: 40px; height: 40px; border-top-left-radius: 50%; border-bottom-left-radius: 50%; border-top-right-radius: 50%; border-bottom-right-radius: 50%; border-left-width: 8px; border-right-width: 8px; border-top-width: 8px; border-bottom-width: 8px; border-left-color: rgb(192, 57, 43); border-right-color: rgb(192, 57, 43); border-top-color: rgb(192, 57, 43); border-bottom-color: rgb(192, 57, 43); justify-content: center; align-items: center; position: absolute; left: -20px; top: -20px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="node-title" style="flex-direction: row; align-items: center; justify-content: flex-start; margin-top: 5px;">
+                <ui:Label text="Goal fail" display-tooltip-when-elided="true" name="node-title-label" style="flex-grow: 1; -unity-text-align: upper-center; color: rgb(255, 255, 255); -unity-font-style: bold;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="port-input" class="node-port node-port-output" style="top: 12px; left: 17px;" />
+    </ui:VisualElement>
+</ui:UXML>

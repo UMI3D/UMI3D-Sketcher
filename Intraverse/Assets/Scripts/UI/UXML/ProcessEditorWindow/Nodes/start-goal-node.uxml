@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="/Assets/Scripts/UI/UXML/ProcessEditorWindow/node-style.uss" />
+    <ui:VisualElement name="node" style="border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; position: absolute; left: 0; top: 0; align-items: center; width: 100px;">
+        <ui:VisualElement style="align-items: center; top: -5px;">
+            <ui:VisualElement name="node-container" style="overflow: hidden; height: 44px; border-top-left-radius: 50%; border-bottom-left-radius: 50%; border-top-right-radius: 50%; border-bottom-right-radius: 50%; justify-content: center; align-items: center; width: 44px; border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px;">
+                <ui:VisualElement name="node-sub-container" class="node-selected-black" style="overflow: hidden; height: 40px; border-top-left-radius: 50%; border-bottom-left-radius: 50%; border-top-right-radius: 50%; border-bottom-right-radius: 50%; border-left-width: 8px; border-right-width: 8px; border-top-width: 8px; border-bottom-width: 8px; border-left-color: rgb(255, 255, 255); border-right-color: rgb(255, 255, 255); border-top-color: rgb(255, 255, 255); border-bottom-color: rgb(255, 255, 255); justify-content: center; align-items: center; width: 40px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="node-title" style="flex-direction: row; align-items: center; justify-content: flex-start;">
+                <ui:Label text="Start" display-tooltip-when-elided="true" name="node-title-label" style="flex-grow: 1; -unity-text-align: upper-center; color: rgb(255, 255, 255); -unity-font-style: bold; white-space: normal; margin-top: 5px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="port-output" class="node-port node-port-output" style="top: 12px; right: 17px;" />
+    </ui:VisualElement>
+</ui:UXML>

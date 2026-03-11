@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="assetsLibraryItem" style="justify-content: space-between; padding-left: 15px;">
+        <Style src="assetsLibraryItem.uss" />
+        <ui:VisualElement name="foldoutAsset" style="flex-direction: row; justify-content: flex-start;">
+            <ui:VisualElement style="flex-direction: row; flex-grow: 1; align-items: center; height: 21px; display: flex;">
+                <ui:Button name="exploreToggle" style="background-color: rgba(93, 93, 93, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; width: 15px; height: 15px; margin-left: 10px; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0;">
+                    <ui:VisualElement style="width: 7px; height: 7px; margin-left: auto; margin-right: auto; margin-top: auto; margin-bottom: auto;" />
+                </ui:Button>
+                <ui:VisualElement name="itemIcon" style="width: 12px; height: 10px; background-image: url('/Assets/Sprites/AssetExplorer/asset-library-folder.png');" />
+                <ui:Label text="Project" name="itemName" style="-unity-font: url('/Assets/Fonts/ArialUnicodeMS.ttf'); color: rgb(143, 143, 143); margin-left: 10px; font-size: 12px; display: flex; flex-grow: 1;" />
+                <ui:TextField picking-mode="Ignore" value="filler text" text="filler text" name="itemChangeNameInput" class="texfieldModifyName" style="width: 120px; height: 95%; min-height: 0; display: none;" />
+            </ui:VisualElement>
+            <ui:Button text="" name="hideToggle" class="eyeBack eyeBck" style="background-color: rgb(35, 35, 35); width: 8px; height: 13px; -unity-font-style: bold; color: rgb(255, 255, 255); display: none;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="foldoutContent" />
+        <ui:VisualElement name="foldoutResearchContent" />
+    </ui:VisualElement>
+    <ui:VisualElement name="reorganizationBorderAsset" style="height: 3px; margin-left: 20px;">
+        <Style src="assetsLibraryItem.uss" />
+    </ui:VisualElement>
+</ui:UXML>

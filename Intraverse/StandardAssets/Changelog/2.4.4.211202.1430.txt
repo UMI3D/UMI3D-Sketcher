@@ -1,0 +1,21 @@
+<b>Dreamtime 2.4.4.211202.1430  -  <i>02/12/2021 14:30</i></b>
+
++ Focus input to rename improved.
++ Loading Android Bundles now show error when importing without default format.
++ Home screen : Home button greyed when on home.
++ Hierarchy reorganisation fixed for undo redo and common problems.
++ Use the rotation of the Spawn Point to rotate the user correctly facing like the spawn point model.
++ Moving a pop-up and closing it has been fixed.
++ Save and Save diff won't collide with each other anymore.
++ Orthographic mode and camera rotation improved.
++ Assets Library Search now properly works.
++ When 2 pop-up are open, the most front pop-up is now the one closed (except for some exceptions).
++ Assets Explorer Search fixed.
++ Scene resolution scale problems are fixed with screen > 100% scale.
++ Hierarchical asset on add-on now works properly.
++ Library Folders renaming and creation improved.
++ Check for name duplicate when loading a Product inside the hierarchy.
++ Standard Assets are now not saved if not used in the save (save 185~0 Mo on each save).
++ Fixed more freezes when loading/saving.
++ Manipulation Button input correctly projected on heaset trigger button.
++ Scale Gizmo improved.

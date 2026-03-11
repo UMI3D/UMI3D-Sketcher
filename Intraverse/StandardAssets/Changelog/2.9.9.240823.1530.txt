@@ -1,0 +1,6 @@
+<b>Intraverse 2.9.9.240823.1530 -  <i>23/08/2024 15:31</i></b>
+ 
+Fixes :
+	- get emotes and poses from distant environments 
+Compatible with Loader 0.4.0 
+Compatible with UMI3D SDK 2.9.b.240805

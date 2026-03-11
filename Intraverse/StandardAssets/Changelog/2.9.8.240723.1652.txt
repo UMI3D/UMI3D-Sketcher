@@ -1,0 +1,9 @@
+<b>Intraverse 2.9.8.240723.1652 -  <i>23/07/2024 16:54</i></b>
+ 
+Feature
+      - [Graph Editor] Selected nodes in a graph can be extracted into a subGraph with Ctrl-E shortcut.
+
+Intraverse SDK
+    - [AbstractAvatarLocalDisplayMode/CreateLocalBinding][Modified] Fixing bindings management for fingers when binding has custom rigging offsets. 
+Compatible with Loader 0.4.0 
+Compatible with UMI3D SDK 2.9.b.240712

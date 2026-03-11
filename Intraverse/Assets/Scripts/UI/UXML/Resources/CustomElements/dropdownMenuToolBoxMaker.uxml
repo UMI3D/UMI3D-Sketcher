@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="customDropdown" style="height: 20px; flex-direction: row-reverse; justify-content: space-between; margin-right: 0; margin-top: 3px; align-items: center;">
+        <ui:Label text="Label" name="dropdownLabel" class="dropdownLabel" style="height: 18px; padding-top: 1px; padding-bottom: 1px; flex-grow: 1; -unity-text-align: middle-left; overflow: hidden; padding-right: 15px;">
+            <ui:Button name="customDropdownOpenBtn" style="width: 8px; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-image: url(&apos;/Assets/Sprites/arrow-down.png&apos;); -unity-background-scale-mode: scale-to-fit; background-color: rgba(93, 93, 93, 0); position: absolute; right: 4px; -unity-text-align: middle-center; height: 4px; top: 7px;" />
+        </ui:Label>
+        <ui:Label text="Default Label" name="customDropdownLabel" class="textFieldFloat" style="width: 60px; padding-left: 1px; padding-right: 5px; padding-top: 1px; padding-bottom: 1px; overflow: hidden;" />
+    </ui:VisualElement>
+</ui:UXML>

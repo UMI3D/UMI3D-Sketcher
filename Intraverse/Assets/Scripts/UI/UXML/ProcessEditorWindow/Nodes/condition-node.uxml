@@ -1,0 +1,38 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="node-dropdown" src="project://database/Assets/Scripts/UI/UXML/ProcessEditorWindow/node-dropdown.uxml?fileID=9197481963319205126&amp;guid=75fc833a9d7566f469d6d5fb87991944&amp;type=3#node-dropdown" />
+    <ui:Template name="mathComparatorField" src="project://database/Assets/Scripts/UI/UXML/Resources/CustomElements/mathComparatorField.uxml?fileID=9197481963319205126&amp;guid=bedd0e3857e7e1d4c9dc65de5ebb3066&amp;type=3#mathComparatorField" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/ProcessEditorWindow/node-style.uss?fileID=7433441132597879392&amp;guid=f06149361b656d3429ab29563d546635&amp;type=3#node-style" />
+    <ui:VisualElement name="node" style="border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; position: absolute; left: 1px; top: 0; width: 220px; height: 136px; background-image: url(&apos;project://database/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/node-bck.png?fileID=21300000&amp;guid=cc469dd0d22c2634c981f7490dbf374e&amp;type=3#node-bck&apos;); overflow: visible;">
+        <ui:VisualElement name="node-container" style="overflow: visible; border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; background-color: rgb(26, 26, 26); width: 220px; height: 114px; border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px;">
+            <ui:VisualElement name="node-title" style="height: 24px; background-color: rgb(52, 152, 219); flex-direction: row; align-items: center; justify-content: flex-start; padding-left: 10px; padding-right: 10px; padding-top: 5px; padding-bottom: 5px; border-top-right-radius: 3px; border-top-left-radius: 3px;">
+                <ui:Label text="Condition" display-tooltip-when-elided="true" name="node-title-label" style="flex-grow: 1; -unity-text-align: upper-center; color: rgb(255, 255, 255); display: flex;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="node-content" style="justify-content: flex-start; align-items: flex-start; flex-grow: 1; flex-direction: row;">
+                <ui:VisualElement style="flex-grow: 1; align-items: flex-end;">
+                    <ui:VisualElement style="flex-direction: row; align-items: center; width: 90%; margin-top: 7px;">
+                        <ui:Label text="Variable :" display-tooltip-when-elided="true" style="color: rgb(255, 255, 255);" />
+                        <ui:Instance template="node-dropdown" name="variable-dropdown" style="flex-grow: 1;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement style="flex-direction: row; width: 90%; align-items: center; justify-content: space-between; margin-top: 21px;">
+                        <ui:VisualElement name="first-field-container" style="width: 30px;">
+                            <ui:TextField picking-mode="Ignore" value="0" text="0&#10;" name="first-value-field" class="node-text-field" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; width: 100%;" />
+                        </ui:VisualElement>
+                        <ui:Instance template="mathComparatorField" name="first-comparator-field" />
+                        <ui:Label text="value" display-tooltip-when-elided="true" style="color: rgb(255, 255, 255); padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0;" />
+                        <ui:Instance template="mathComparatorField" name="second-comparator-field" />
+                        <ui:VisualElement name="second-field-container" style="width: 30px;">
+                            <ui:TextField picking-mode="Ignore" value="0" text="0&#10;" name="second-value-field" class="node-text-field" style="width: 100%; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement>
+                    <ui:Label text="Then" display-tooltip-when-elided="true" style="color: rgb(52, 152, 219); -unity-font-style: normal; -unity-text-align: upper-right; margin-top: 47px; width: 52px; padding-right: 13px;" />
+                    <ui:Label text="Else" display-tooltip-when-elided="true" style="color: rgb(52, 152, 219); -unity-font-style: normal; -unity-text-align: upper-right; margin-top: 0; width: 52px; padding-right: 13px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="port-output-then" class="node-port node-port-output" style="top: 72px; right: -6px;" />
+        <ui:VisualElement name="port-output-else" class="node-port node-port-output" style="top: 92px; right: -6px;" />
+        <ui:VisualElement name="port-input" class="node-port node-port-input" style="left: -6px; top: 52px;" />
+    </ui:VisualElement>
+</ui:UXML>

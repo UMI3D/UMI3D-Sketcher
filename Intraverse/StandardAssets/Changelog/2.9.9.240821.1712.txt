@@ -1,0 +1,7 @@
+<b>Intraverse 2.9.9.240821.1712 -  <i>21/08/2024 17:14</i></b>
+ 
+Fixes :
+	- [Other] Avatars from distant environments not moving
+	- [Other] Use the request Proxy settings 
+Compatible with Loader 0.4.0 
+Compatible with UMI3D SDK 2.9.b.240805

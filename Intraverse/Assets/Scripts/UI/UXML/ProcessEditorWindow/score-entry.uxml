@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="score-entry-style.uss" />
+    <Style src="Window/graph-editor-style.uss" />
+    <ui:VisualElement name="score-entry" style="width: 100%; border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; background-color: rgba(26, 26, 26, 0); border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px; border-left-color: rgb(178, 178, 178); border-right-color: rgb(178, 178, 178); border-top-color: rgb(178, 178, 178); border-bottom-color: rgb(178, 178, 178); padding-left: 5px; padding-right: 5px; padding-top: 5px; padding-bottom: 5px; margin-bottom: 5px;">
+        <ui:TextField picking-mode="Ignore" label="Score name" value="name" text="name" name="variable-name-field" class="score-text-field" style="width: 100%;" />
+        <ui:VisualElement style="flex-direction: row; width: 100%;">
+            <ui:TextField picking-mode="Ignore" label="Min" value="0" text="0" name="score-min-field" class="score-text-field" style="width: 50%;" />
+            <ui:TextField picking-mode="Ignore" label="Max" value="10" text="10" name="score-max-field" class="score-text-field" style="width: 50%;" />
+        </ui:VisualElement>
+        <ui:TextField picking-mode="Ignore" label="Start value" value="1" text="1" name="start-value-field" class="score-text-field" style="width: 50%;" />
+        <ui:TextField picking-mode="Ignore" label="Weight" value="1" text="1" name="score-weight-field" class="score-text-field" style="width: 50%;" />
+        <ui:VisualElement style="flex-grow: 1; flex-direction: row-reverse;">
+            <ui:Button text="Delete" display-tooltip-when-elided="true" name="variable-delete-btn" class="default-button" style="width: 100px; height: 18px; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

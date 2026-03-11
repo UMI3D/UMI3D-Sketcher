@@ -1,0 +1,64 @@
+<b>Intraverse 2.9.7.240717.1557 -  <i>17/07/2024 15:57</i></b>
+ 
+Migration from 2.9.6 :
+    - [Inspector] Warning : previously local variables were displayed in Graph component. Now only graph inputs are displayed inside this component. However, to keep your old saves working, overrided graph variables continue to be displayed.
+    - Ready Player Me 2.9.0.4 or earlier must be updated to 2.9.0.5
+
+Features 
+    - [Graph Editor] Add a new anchor to the InstantPose node, allowing to customize the interpolating pose transition duration.
+    - [Graph Editor] Added two nodes for avatar management :
+        - OnAvatarInstanciated :  Triggered when a user receives an avatar from the current Avatar Manager
+        - ChangeAvatarLocalDisplayMode : Change the appearance of the avatar of a user on their own browser
+    - [Graph Editor] Add a  Set Interaction Distance node to set interaction distance for interactions added via Add Interaction To Object node
+    - [Graph Editor] Graphs are displayed in a tree view
+    - [Graph Editor] Add Teleport User Via Gate node
+    - [Graph Editor] Add Create String Parameter node
+    - [Graph Editor] Add Translate, Rotate and Scale nodes
+    - [Graph Editor] Import/Export/Replace graph from files.
+    - [Graph Editor] Add a "Learning/Score" node
+
+    - [Inspector] Operation Maker Toolbox used for basic interaction components is simplified
+
+Fixes 
+    - [Graph Editor] : fix save loading with sub graphs
+    - [Graph Editor] : fix errors with SpawnObject Node sometimes when server stops
+    - [Graph Editor] Fix Ctrl+A selecting all nodes when a textfield was focused
+    - [Graph Editor] : fix "Display Guide" of Operation  node not working as expected
+    - [Graph Editor] : Fix Ctrl + A selected all object scenes
+    - [Graph Editor] : Duplicated or pasted nodes are now selected
+    - [Graph Editor] : fix get variable node in duplicated graph returning variables from original graph
+    - [Graph Editor] Fix duplication broken
+    - [Graph Editor] Fix : Sequence node input "Outputs" not interactable
+    - [Graph Editor] Fix Set Text Node not working when text was null
+    - [Graph Editor] Fix rare situations where it was impossible to open graph editor because of graph flow display errors
+    - [Graph Editor] Contextual menu loses focus sometimes when a node search begins
+    - [Graph Editor] Fix variable of type list not displayed correctly in the variable inspector
+
+    - [Asset Explorer] Graph instances are not displayed in asset explorer
+
+    - [UI] : Fix file explorer causing endless loading screen sometimes
+
+    - [Other] Avatar manager changes to display avatar after 20 received tracking frames
+    - [Other] logs added in batchmode to monitor startup duration.
+
+    - [Node Manual] : Remove duplicate nodes
+
+    - [Main Menu] Fix : main menu is not interactable when authentification popup is open
+
+Intraverse SDK :
+    - [AbstractAsset.IsDestroyed][Added] : Property added to know if the object has been destroyed or not
+    - [InstantPoseNode][Modified] Add a new anchor to the InstantPose node, allowing to customize the interpolating pose transition duration.
+    - [AvatarManager][Modified]
+       - Avatar manager changes to display avatar after 20 received tracking frames
+       - Added OnAvatarReady event
+       - Provide the possibility to cleanly change the AvatarManager (e.g. for RPM addon)
+       - Bindings now reset when removed (Required SDK update to 240712)
+    - [AvatarLocalDisplayMode][Added] Define several type of way to display the avatar of a user in their own browser. Implemented are : Full body, No body, Full body no head, Upper body no head.
+    - [AvatarInstance] Keep all information about an instanciated avatar (owner, template instanciated and actual model) in a new structure
+    - [GraphAnchor.Build][Modified] Fix error raised when a anchor of type enum was created without default value.
+    - [EnumSerializerModule.Build][Deserialize] Fix error raised when trying to deserialize a an enum from an empty string
+    - [LabelEnumMapper] Add a class to rename enum for front end
+    - [MumbleTester.CreateMumbleAudioPlayerFromPrefab][Modified] method sets protected virtual
+    - [Inspector] CustomDropdown.AddChoice : add security when a choice already added tries to be added (CustomDropdown is an obsolete class, InspectorDropdownStringField or InspectorDropdownObjectField should be used instead) 
+Compatible with Loader 0.4.0 
+Compatible with UMI3D SDK 2.9.b.240712

@@ -1,0 +1,19 @@
+{
+    "name": "Intraverse.GraphEditor.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:790b51f0603df044682ee8c2281dae2d",
+        "GUID:ccabc3fe48adeb042b85f4d370907837"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,5 @@
+<b>Intraverse 2.9.11.240913.1130 -  <i>13/09/2024 11:30</i></b>
+ 
+ 
+Compatible with Loader 0.4.0 
+Compatible with UMI3D SDK 2.9.b.240826

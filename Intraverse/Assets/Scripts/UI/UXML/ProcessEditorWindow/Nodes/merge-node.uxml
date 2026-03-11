@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="/Assets/Scripts/UI/UXML/ProcessEditorWindow/node-style.uss" />
+    <ui:VisualElement name="node" style="border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; position: absolute; left: 0; top: 0; width: 60px; height: 43px; background-image: url(&apos;/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/node-bck.png&apos;); background-color: rgba(0, 0, 0, 0); -unity-background-image-tint-color: rgba(0, 0, 0, 0.73); align-items: center;">
+        <ui:VisualElement name="node-container" style="overflow: hidden; border-top-left-radius: 3px; border-bottom-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; background-color: rgb(26, 26, 26); width: 55px; height: 36px; border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px;">
+            <ui:VisualElement name="node-title" style="height: 2px; flex-direction: row; align-items: center; justify-content: flex-start; display: none;" />
+            <ui:VisualElement name="node-content" style="flex-grow: 1; flex-direction: column; align-items: center; justify-content: center; -unity-background-scale-mode: scale-and-crop;">
+                <ui:VisualElement name="merge-bck" style="background-image: url(&apos;/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/merge-node-bck.png&apos;); width: 41px; height: 21px; -unity-background-scale-mode: scale-and-crop;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="port-output" class="node-port node-port-output" style="right: 0; top: 12px; left: 50px;" />
+        <ui:VisualElement name="port-input" class="node-port node-port-input" style="top: 12px; left: -4px;" />
+    </ui:VisualElement>
+</ui:UXML>

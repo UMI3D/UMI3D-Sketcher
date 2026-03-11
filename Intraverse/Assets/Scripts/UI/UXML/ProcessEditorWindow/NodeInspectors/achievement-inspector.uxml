@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="node-dropdown" src="/Assets/Scripts/UI/UXML/ProcessEditorWindow/node-dropdown.uxml" />
+    <Style src="/Assets/Scripts/UI/UXML/ProcessEditorWindow/node-style.uss" />
+    <ui:VisualElement style="padding-left: 5px; padding-right: 5px; padding-top: 5px; padding-bottom: 5px; flex-direction: row; align-items: center;">
+        <ui:Label text="Associated score" display-tooltip-when-elided="true" style="margin-right: 10px; color: rgb(178, 178, 178); width: 40%;" />
+        <ui:Instance template="node-dropdown" name="associated-score-dropdown" style="flex-grow: 1;" />
+    </ui:VisualElement>
+    <ui:VisualElement style="flex-direction: row; padding-left: 5px; padding-right: 5px; padding-top: 5px; padding-bottom: 5px;">
+        <ui:Label text="Users shared" display-tooltip-when-elided="true" style="margin-right: 10px; color: rgb(178, 178, 178); width: 40%;" />
+        <ui:Toggle name="for-all-users-toggle" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:Template name="dropdownMenu" path="CustomElements/dropdownMenu" />
+    <ui:Template name="customVector3Field" path="CustomElements/customVector3Field" />
+    <ui:Foldout text="Repair Ventouse Component" class="white-foldout inspectorSpaceWithVector3">
+        <ui:VisualElement name="space" style="height: 2px;" />
+        <ui:Instance template="dropdownMenu" name="dataSource" />
+        <ui:Instance template="dropdownMenu" name="dataEntry" />
+        <ui:VisualElement name="space" style="height: 1px; background-color: rgb(43, 43, 43); margin-top: 5px; margin-bottom: 5px;" />
+        <ui:TextField picking-mode="Ignore" label="Suction cup" value="filler text" text="filler text" name="ventouseNameInput" class="textFieldFloat" />
+        <ui:Instance template="customVector3Field" name="axeVentouseInput" />
+        <ui:VisualElement name="space" style="height: 1px; background-color: rgb(43, 43, 43); margin-top: 5px; margin-bottom: 5px;" />
+        <ui:TextField picking-mode="Ignore" label="Tightening ring" value="filler text" text="filler text" name="visNameInput" class="textFieldFloat" />
+        <ui:Instance template="customVector3Field" name="axeVisInput" />
+        <ui:VisualElement style="height: 21px;">
+            <ui:Button name="remove" style="background-image: url(&apos;/Assets/Sprites/Bin.png&apos;); -unity-background-scale-mode: scale-to-fit; width: 19px; border-left-color: rgba(93, 93, 93, 0); border-right-color: rgba(93, 93, 93, 0); border-top-color: rgba(93, 93, 93, 0); border-bottom-color: rgba(93, 93, 93, 0); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; background-color: rgba(76, 76, 76, 0); right: 0; position: absolute; top: 5px; bottom: 0; height: 19px;" />
+        </ui:VisualElement>
+    </ui:Foldout>
+</ui:UXML>

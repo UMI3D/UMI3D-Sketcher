@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="itemLeft">
+        <Style src="draggableAssetItem.uss" />
+        <ui:VisualElement name="itemIcon" class="itemIcon" style="-unity-background-scale-mode: stretch-to-fill;" />
+        <ui:Label text="Label" name="itemLabel" class="itemLabel" />
+        <ui:TextField picking-mode="Ignore" value="filler text" text="filler text" name="itemChangeNameInput" class="texfieldModifyName" style="height: 18px; min-height: 0; display: none; visibility: visible; font-size: 12px; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; border-left-width: 0; border-top-left-radius: 0;" />
+    </ui:VisualElement>
+</ui:UXML>

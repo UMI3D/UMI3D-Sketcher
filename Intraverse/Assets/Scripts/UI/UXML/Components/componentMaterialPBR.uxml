@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="customPBRMaterialInput" src="/Assets/Scripts/UI/UXML/Resources/CustomElements/customPBRMaterialInput.uxml" />
+    <ui:Foldout text="Material" class="inspectorSpace white-foldout" style="-unity-font: url(&apos;/Assets/Fonts/ArialUnicodeMS.ttf&apos;); color: rgba(255, 255, 255, 0.95);">
+        <ui:Instance template="customPBRMaterialInput" name="materialInput" />
+        <ui:VisualElement style="flex-wrap: wrap-reverse;">
+            <ui:Button name="remove" style="background-image: url(&apos;/Assets/Sprites/Bin.png&apos;); -unity-background-scale-mode: scale-to-fit; width: 19px; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-color: rgba(93, 93, 93, 0);" />
+        </ui:VisualElement>
+    </ui:Foldout>
+</ui:UXML>

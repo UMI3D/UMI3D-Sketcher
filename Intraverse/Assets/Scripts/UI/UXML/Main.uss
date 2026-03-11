@@ -1,0 +1,40 @@
+:root {
+    font-size : 12px;
+    -unity-font: url('/Assets/Fonts/ArialUnicodeMS.ttf');
+}
+
+.settingsMenuButton {
+    padding-left: 5px;
+    padding-right: 5px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    background-color: rgba(255, 255, 255, 0);
+    font-size: 14px;
+    -unity-text-align: upper-left;
+    color: rgb(255, 255, 255);
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.settingsMenuButtonSelected {
+    background-color: rgba(255, 255, 255, 0.53);
+    color: rgb(0, 0, 0);
+}
+
+.settingsMenuButton:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.settingsMenuButtonSelected:hover {
+    background-color: rgba(255, 255, 255, 0.53);
+}

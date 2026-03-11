@@ -1,0 +1,11 @@
+<b>Dreamtime 2.4.3.211115.1100  -  <i>15/11/2021 11:00</i></b>
+
++ Dreamtime Save unzipping doesn't go beyond 100%.
++ Repared Gizmo when in local/center/pivot mode.
++ Point & Click improved on manips.
++ Fixed scenario still present in the Project Scenario list after being deleted from the factory.
++ Standard Asset "Text" sorting layer modified to appear in front of special shader object and when seen from 80~89°.
+
+
++ Fixed the ghost of the Manipulation Grab.
++ Fixed a bug of the hierarchy and the asset search shown together (only one should be shown at once).

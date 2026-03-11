@@ -1,0 +1,6 @@
+<b>Intraverse 2.5.26.221118.1216 -  <i>18/11/2022 12:16</i></b>
+ 
+Add personnalized message in invitation notification.
+Fix in grab component.
+Fix in user kick. 
+Compatible with UMI3D SDK 2.5.b.221118

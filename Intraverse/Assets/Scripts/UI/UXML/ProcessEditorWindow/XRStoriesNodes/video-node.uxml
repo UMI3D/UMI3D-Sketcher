@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="customVideoInputNode" src="/Assets/Scripts/UI/UXML/Resources/CustomElements/customVideoInputNode.uxml" />
+    <Style src="/Assets/Scripts/UI/UXML/ProcessEditorWindow/node-style.uss" />
+    <ui:VisualElement name="node" style="border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; position: absolute; left: 0; top: 0; width: 220px; height: 145px; align-items: center; background-image: url(&apos;/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/node-bck.png&apos;);">
+        <ui:VisualElement name="node-container" style="overflow: hidden; border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; background-color: rgb(26, 26, 26); width: 200px; height: 125px; border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px;">
+            <ui:VisualElement name="node-title" style="height: 25px; background-color: rgb(142, 68, 173); flex-direction: row; align-items: center; justify-content: flex-start;">
+                <ui:VisualElement style="background-image: url(&apos;/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/video-node-icon.png&apos;); width: 22px; height: 22px; margin-left: 18px;" />
+                <ui:Label text="Video" display-tooltip-when-elided="true" style="color: rgb(255, 255, 255); -unity-text-align: upper-center; margin-left: 49px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="node-content" style="justify-content: center; align-items: center; flex-grow: 1; padding-left: 5px; padding-right: 5px; padding-top: 5px; padding-bottom: 5px;">
+                <ui:Instance template="customVideoInputNode" name="video-resource-input" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="port-input" class="node-port node-port-input" style="top: 52px; left: 4px;" />
+        <ui:VisualElement name="port-output" class="node-port node-port-output" style="right: 4px; top: 52px;" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,17 @@
+{
+    "name": "Utilities.Encoding.Wav",
+    "rootNamespace": "Utilities.Encoding.Wav",
+    "references": [
+        "GUID:52dae70b6ca3a3640b68d477c5caf174",
+        "GUID:204fc3ed92e96274ba889d4313210681"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

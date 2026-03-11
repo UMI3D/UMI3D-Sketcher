@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="customTextureInput" src="project://database/Assets/Scripts/UI/UXML/Resources/CustomElements/customTextureInput.uxml?fileID=9197481963319205126&amp;guid=35455dc7f4ed40747a97b4495958831a&amp;type=3#customTextureInput" />
+    <Style src="project://database/Assets/Scripts/UI/Inspector/InspectorField/inspector-field-style.uss?fileID=7433441132597879392&amp;guid=ca80918453e77bb48980edfe8dcbdb79&amp;type=3#inspector-field-style" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/Resources/CustomElements/customPBRMaterialInputStyle.uss?fileID=7433441132597879392&amp;guid=1da1328b4ce48dc4dab8965a05027715&amp;type=3#customPBRMaterialInputStyle" />
+    <DigitalTwinMaker.Inspector.CustomPBRMaterialInput>
+        <DigitalTwinMaker.Inspector.InspectorColorField name="mainColorInput" label="Main Color" open="false" class="custom-pbr-material-base-input" />
+        <ui:Instance template="customTextureInput" name="mainTextureInput" class="custom-pbr-material-base-input" style="margin-bottom: 5px;" />
+        <DigitalTwinMaker.Inspector.InspectorColorField name="emissiveColorInput" label="Emissive Color" useAlpha="false" open="false" class="custom-pbr-material-base-input" />
+        <ui:Instance template="customTextureInput" name="cubeMapInput" class="custom-pbr-material-base-input" style="margin-bottom: 5px;" />
+        <ui:Instance template="customTextureInput" name="normalMapInput" class="custom-pbr-material-base-input" />
+        <DigitalTwinMaker.Inspector.InspectorSliderField name="metallicSlider" label="Metallic" class="custom-pbr-material-base-input" />
+        <DigitalTwinMaker.Inspector.InspectorSliderField name="smoothnessSlider" label="Smoothness" class="custom-pbr-material-base-input" />
+        <DigitalTwinMaker.Inspector.InspectorSliderField name="normalMapSlider" label="Normal Map Scale" class="custom-pbr-material-base-input" />
+        <ui:Instance template="customTextureInput" name="channelMapInput" class="custom-pbr-material-base-input" style="margin-bottom: 5px;" />
+        <DigitalTwinMaker.Inspector.InspectorVector2Field name="mainOffset" label="Offset" class="custom-pbr-material-base-input" />
+        <DigitalTwinMaker.Inspector.InspectorVector2Field name="mainTilling" label="Tilling" class="custom-pbr-material-base-input" />
+        <ui:VisualElement name="materialIcon" class="custom-pbr-material-base-input" style="width: 75px; height: 75px; background-image: url(&apos;project://database/Assets/Sprites/Components/mat_default_preview.png?fileID=21300000&amp;guid=2c3771213626f3d4b85e8b5d5cc2e5f9&amp;type=3#mat_default_preview&apos;); margin-left: auto; margin-right: auto; border-top-left-radius: 3px; border-bottom-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; background-color: rgb(93, 93, 93);" />
+        <ui:Label text="Glass material" name="materialName" class="white custom-pbr-material-base-input" />
+    </DigitalTwinMaker.Inspector.CustomPBRMaterialInput>
+</ui:UXML>

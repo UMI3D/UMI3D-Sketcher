@@ -1,0 +1,29 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:Template name="dropdownMenuNoLabel" path="CustomElements/dropdownMenuNoLabel" />
+    <ui:VisualElement class="whiteText" style="height: 25px; flex-direction: row; border-left-color: rgb(35, 35, 35); border-right-color: rgb(35, 35, 35); border-top-color: rgb(35, 35, 35); border-bottom-color: rgb(35, 35, 35); border-bottom-width: 1px;">
+        <Style path="Style/UI_DTM" />
+        <Style src="/Assets/Scripts/UI/UXML/input-style.uss" />
+        <Style src="operation-maker-style.uss" />
+        <ui:VisualElement name="selectionContainer" style="width: 30px; align-items: center; justify-content: center; border-left-color: rgb(35, 35, 35); border-right-color: rgb(35, 35, 35); border-top-color: rgb(35, 35, 35); border-bottom-color: rgb(35, 35, 35); border-right-width: 1px;">
+            <ui:Toggle name="selectionToggle" class="toggle-off" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="testNameContainer" style="align-items: center; justify-content: center; width: 154px; border-left-color: rgb(35, 35, 35); border-right-color: rgb(35, 35, 35); border-top-color: rgb(35, 35, 35); border-bottom-color: rgb(35, 35, 35); border-right-width: 1px; color: rgb(255, 255, 255);">
+            <ui:TextField picking-mode="Ignore" text="&#10;" name="testNameInput" class="operation-maker-textfield" style="width: 90%; height: 16px; border-left-color: rgb(250, 250, 250); border-right-color: rgb(250, 250, 250); border-top-color: rgb(250, 250, 250); border-bottom-color: rgb(250, 250, 250);" />
+        </ui:VisualElement>
+        <ui:VisualElement name="thingContainer" style="width: 100px; align-items: center; justify-content: center; border-right-width: 1px; border-left-color: rgb(35, 35, 35); border-right-color: rgb(35, 35, 35); border-top-color: rgb(35, 35, 35); border-bottom-color: rgb(35, 35, 35);">
+            <ui:Instance template="dropdownMenuNoLabel" name="thingDropdownInput" style="width: 90%;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="topicContainer" style="width: 100px; align-items: center; justify-content: center; border-left-color: rgb(35, 35, 35); border-right-color: rgb(35, 35, 35); border-top-color: rgb(35, 35, 35); border-bottom-color: rgb(35, 35, 35); border-right-width: 1px;">
+            <ui:Instance template="dropdownMenuNoLabel" name="topicDropdownInput" style="width: 90%;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="testField" style="border-left-color: rgb(35, 35, 35); border-right-color: rgb(35, 35, 35); border-top-color: rgb(35, 35, 35); border-bottom-color: rgb(35, 35, 35); border-right-width: 1px; align-items: center; justify-content: center; width: 220px;">
+            <ui:Toggle name="expectedValueInput" class="toggle-off" />
+        </ui:VisualElement>
+        <ui:VisualElement name="errorLevelContainer" style="width: 100px; align-items: center; justify-content: center; border-right-width: 1px; border-left-color: rgb(35, 35, 35); border-right-color: rgb(35, 35, 35); border-top-color: rgb(35, 35, 35); border-bottom-color: rgb(35, 35, 35);">
+            <ui:Instance template="dropdownMenuNoLabel" name="errorLevelInput" style="width: 90%;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="errorMessageContainer" style="align-items: center; justify-content: center; border-left-color: rgb(35, 35, 35); border-right-color: rgb(35, 35, 35); border-top-color: rgb(35, 35, 35); border-bottom-color: rgb(35, 35, 35); flex-grow: 1;">
+            <ui:TextField picking-mode="Ignore" text="&#10;" name="errorMessageInput" class="operation-maker-textfield" style="width: 90%; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; height: 16px; border-left-color: rgb(250, 250, 250); border-right-color: rgb(250, 250, 250); border-top-color: rgb(250, 250, 250); border-bottom-color: rgb(250, 250, 250);" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

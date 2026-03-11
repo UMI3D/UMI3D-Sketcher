@@ -1,0 +1,53 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="customVector3Field" src="project://database/Assets/Scripts/UI/UXML/Resources/CustomElements/customVector3Field.uxml?fileID=9197481963319205126&amp;guid=82464293a14791c4689af129d2f07d75&amp;type=3#customVector3Field" />
+    <ui:Template name="customRangeVector2Field" src="project://database/Assets/Scripts/UI/UXML/Resources/CustomElements/customRangeVector2Field.uxml?fileID=9197481963319205126&amp;guid=b8dadc19e46f2924aa745447b2ae1f27&amp;type=3#customRangeVector2Field" />
+    <ui:Template name="dropdownMenu" src="project://database/Assets/Scripts/UI/UXML/Resources/CustomElements/dropdownMenu.uxml?fileID=9197481963319205126&amp;guid=64071a5f9c1425349a8be627c7ec0ad3&amp;type=3#dropdownMenu" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/Resources/Style/UI_DTM.uss?fileID=7433441132597879392&amp;guid=0230b64f16886934aad943e9966e0854&amp;type=3#UI_DTM" />
+    <ui:Foldout text="Repair Ventouse Component" class="white-foldout inspectorSpaceWithVector3">
+        <ui:TextField picking-mode="Ignore" label="Name" value="filler text" text="filler text" name="nameInput" class="textFieldFloat" />
+        <ui:Foldout text="Interaction zone" value="true" class="white-foldout componentFoldout">
+            <ui:VisualElement name="properties">
+                <ui:Instance template="customVector3Field" name="interactionBoxPosition" />
+                <ui:VisualElement style="flex-direction: row;">
+                    <ui:TextField picking-mode="Ignore" label="Distance" value="0" text="0" name="interactionBoxRadius" class="textFieldFloat customInput" style="margin-bottom: 2px; width: 97%;" />
+                    <ui:Label text="m" style="-unity-text-align: middle-left;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:Foldout>
+        <ui:Foldout text="Translation axis" value="true" class="white-foldout componentFoldout">
+            <ui:VisualElement name="properties" />
+            <ui:Instance template="customVector3Field" name="offset" style="display: none;" />
+            <ui:Instance template="customVector3Field" name="axis" />
+        </ui:Foldout>
+        <ui:Foldout text="Translation range" value="true" class="white-foldout componentFoldout">
+            <ui:VisualElement name="properties" />
+            <ui:Instance template="customRangeVector2Field" name="rangeTranslation" style="justify-content: flex-start; align-items: stretch;" />
+        </ui:Foldout>
+        <ui:Foldout text="State up" class="white-foldout componentFoldout" style="-unity-font-style: normal;">
+            <ui:TextField picking-mode="Ignore" label="Operation name" value="filler text" text="filler text" name="upOperation" class="textFieldFloat" style="display: flex; margin-top: 3px; margin-bottom: 3px;" />
+            <ui:TextField picking-mode="Ignore" label="Event name" value="filler text" text="filler text" name="upEvent" class="textFieldFloat" style="margin-top: 3px; margin-bottom: 3px; display: none;" />
+        </ui:Foldout>
+        <ui:Foldout text="State down" class="white-foldout componentFoldout">
+            <ui:TextField picking-mode="Ignore" label="Operation name" value="filler text" text="filler text" name="downOperation" class="textFieldFloat" style="margin-top: 3px; margin-bottom: 3px;" />
+            <ui:TextField picking-mode="Ignore" label="Event name" value="filler text" text="filler text" name="downEvent" class="textFieldFloat" style="margin-top: 3px; margin-bottom: 3px; display: none;" />
+        </ui:Foldout>
+        <ui:VisualElement name="footer" style="margin-left: 0; margin-right: 0; margin-top: 15px; margin-bottom: 0; border-top-width: 1px; border-top-color: rgb(26, 25, 25); padding-left: 5px; padding-right: 5px; padding-top: 5px; padding-bottom: 5px;">
+            <ui:Instance template="dropdownMenu" name="dropdownSwitchState" style="margin-left: 0; margin-top: 0; border-top-width: 0; border-top-color: rgb(0, 0, 0); margin-bottom: 0; margin-right: 0; padding-top: 3px; padding-bottom: 3px;" />
+            <ui:Instance template="dropdownMenu" name="dropdownMode" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-top: 3px; padding-bottom: 3px;" />
+            <ui:VisualElement name="holdDelay" style="flex-direction: row; width: auto; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-top: 6px; padding-bottom: 3px; display: none; visibility: visible;">
+                <ui:TextField picking-mode="Ignore" label="Activation delay" value="0" text="0" name="activationDelay" class="textFieldFloat customInput" style="margin-bottom: 0; width: 80%; margin-left: 0; margin-right: 0; margin-top: 0; min-width: auto;" />
+                <ui:Label text="seconds" style="-unity-text-align: middle-left; margin-left: 3px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="translationSpeed" style="flex-direction: row; width: auto; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-top: 6px; padding-bottom: 3px;">
+                <ui:TextField picking-mode="Ignore" label="Translation speed" value="0" text="0" name="speed" class="textFieldFloat customInput" style="margin-bottom: 0; width: 80%; margin-left: 0; margin-right: 0; margin-top: 0; min-width: auto;" />
+                <ui:Label text="m/sec" focusable="true" style="-unity-text-align: middle-left; margin-left: 3px;" />
+            </ui:VisualElement>
+            <ui:Foldout text="Help" name="helpfoldout" value="false" class="white-foldout componentFoldout">
+                <ui:Label text="Activation Mode :&#10;&lt;b&gt;- Trigger : &lt;/b&gt; Users toggle button state with a simple click interaction&#10;&lt;b&gt;- Delay : &lt;/b&gt; Users need to hold interaction during activation delay (s) to set state to down.&#10;Button goes back to up state with a simple click.&#10;&lt;b&gt;- Hold: &lt;/b&gt; State is set to down once users start holding interaction and set to up when they release the interaction." display-tooltip-when-elided="true" style="white-space: normal;" />
+            </ui:Foldout>
+        </ui:VisualElement>
+        <ui:VisualElement style="height: 21px; margin-top: 0; margin-left: 0; margin-right: 0; margin-bottom: 0; padding-left: 20px; padding-right: 20px; padding-top: 20px; padding-bottom: 20px;">
+            <ui:Button name="remove" style="background-image: url(&apos;project://database/Assets/Sprites/Bin.png?fileID=21300000&amp;guid=3e63d7f4bf0fa8a4f8567e06ed6d2379&amp;type=3#Bin&apos;); -unity-background-scale-mode: scale-to-fit; width: 19px; border-left-color: rgba(93, 93, 93, 0); border-right-color: rgba(93, 93, 93, 0); border-top-color: rgba(93, 93, 93, 0); border-bottom-color: rgba(93, 93, 93, 0); border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; background-color: rgba(76, 76, 76, 0); right: 0; position: absolute; top: 5px; bottom: 0; height: 19px;" />
+        </ui:VisualElement>
+    </ui:Foldout>
+</ui:UXML>

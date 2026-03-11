@@ -1,0 +1,32 @@
+.contextualMenu-buttonContainer {
+    flex-direction: row;
+}
+
+.contexualMenu-button {
+    flex-grow: 1;
+    font-size: 18px;
+    -unity-font: url('/Assets/Fonts/ArialUnicodeMS.ttf');
+    color: rgba(52, 52, 52, 0.95);
+    -unity-text-align: middle-left;
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    background-color: rgba(93, 93, 93, 0);
+}
+
+.contexualMenu-button:hover {
+    color: rgb(255, 170, 42);
+}
+
+.contextualMenu-shortcut {
+    -unity-font: url('/Assets/Fonts/ArialUnicodeMS.ttf');
+    font-size: 18px;
+    color: rgba(56, 56, 56, 0.95);
+    padding-right: 10px;
+}
+
+.contextualMenu-inactiveBtn {
+    flex-grow: 1;
+    color: rgba(130, 126, 126, 0.95);
+}

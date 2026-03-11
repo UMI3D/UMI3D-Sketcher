@@ -1,0 +1,40 @@
+<?xml version="1.0" standalone="no" ?>
+<manifest identifier="com.inetum.formationtest.12" version="1"
+       xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+       xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+                           http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd
+                           http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <!-- There is just one organization that generates a hierarchy of SCOs.-->
+  <organizations default="inetum_com">
+    <organization identifier="inetum_com">
+      <title>Formation Test - CP One File Per SCO</title>
+      <item identifier="xr-stories-course">
+        <title>On commence avec les basiques</title>
+        <item identifier="course_1_01" identifierref="xr-stories-course">
+          <title>Installation</title>
+        </item>
+      </item>
+    </organization>
+  </organizations>
+
+  <!--
+  In this example, every HTML page is a seperate resource. There is a set of common files shared by all resources.
+  These files are contained in an asset that every other resource references as a dependency. Notice that these
+  resources are all market as assets (vs SCOs) because these HTML files do not communicate with the LMS. This is a
+  perfectly valid way of delivering SCORM conformant content.
+  -->
+  <resources>
+
+    <resource identifier="xr-stories-course" type="webcontent" adlcp:scormtype="asset" href="course/index.html">
+      <file href="course/index.html"/>
+    </resource>
+
+  </resources>
+</manifest>

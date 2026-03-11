@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="loadingScreen" picking-mode="Ignore" style="position: relative; flex-grow: 1; width: 100%; height: 100%; align-items: center; justify-content: center; background-color: rgba(0, 0, 0, 0); flex-shrink: 0; overflow: hidden;">
+        <ui:VisualElement style="align-items: center; justify-content: center; flex-shrink: 0; flex-grow: 0;">
+                <ui:VisualElement name="logo" style="background-image: url(&apos;project://database/Assets/Sprites/Intraverse-logo.png?fileID=2800000&amp;guid=5b2b083fdaaf24b45adfb375d6974518&amp;type=3#Intraverse-logo&apos;); width: 80px; height: 80px;">
+                    <ui:VisualElement name="inverted_logo" style="background-image: url(&apos;project://database/Assets/Sprites/Intraverse-logo-inverted.png?fileID=2800000&amp;guid=25a92d07ab427334db7a46e498b57c40&amp;type=3#Intraverse-logo-inverted&apos;); width: 100%; height: 100%; display: flex;" />
+                </ui:VisualElement>
+            <ui:Label text="Label" display-tooltip-when-elided="true" name="label" picking-mode="Ignore" style="align-items: center; -unity-text-align: middle-center; color: rgb(255, 174, 3); font-size: 24px; padding-top: 10px;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

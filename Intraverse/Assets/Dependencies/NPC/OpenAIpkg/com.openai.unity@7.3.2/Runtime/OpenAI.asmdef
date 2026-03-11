@@ -1,0 +1,20 @@
+{
+    "name": "OpenAI",
+    "rootNamespace": "OpenAI",
+    "references": [
+        "GUID:52dae70b6ca3a3640b68d477c5caf174",
+        "GUID:204fc3ed92e96274ba889d4313210681",
+        "GUID:c693087c37079144485748deacd1f5ce",
+        "GUID:713973556286df742894c653a4154d40",
+        "GUID:681ee13d41b75034baf734203b210cb3"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

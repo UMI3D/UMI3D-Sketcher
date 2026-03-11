@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="/Assets/Scripts/UI/UXML/ProcessEditorWindow/node-style.uss" />
+    <ui:VisualElement name="node" style="border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; position: absolute; left: 0; top: 0; width: 150px; height: 83px; align-items: center; background-image: url(&apos;/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/node-bck.png&apos;);">
+        <ui:VisualElement name="node-container" style="overflow: hidden; border-top-left-radius: 3px; border-bottom-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; background-color: rgb(26, 26, 26); width: 140px; height: 74px; align-items: center;">
+            <ui:VisualElement name="node-title" style="height: 2px; background-color: rgb(46, 204, 113); flex-direction: row; align-items: center; justify-content: flex-start; display: flex; width: 100%;" />
+            <ui:VisualElement name="node-content" style="flex-grow: 1; flex-direction: row; align-items: center; justify-content: space-between; width: 80%;">
+                <ui:VisualElement style="flex-direction: row; align-items: center;">
+                    <ui:Label text="Random&#10;Loop" display-tooltip-when-elided="true" name="operation-name-label" style="color: rgb(255, 255, 255); -unity-text-align: upper-center;" />
+                </ui:VisualElement>
+                <ui:VisualElement style="align-items: center; height: 64px; justify-content: flex-start;">
+                    <ui:VisualElement style="background-image: url(&apos;/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/random-dice-icon.png&apos;); width: 25px; height: 25px; -unity-background-scale-mode: scale-to-fit;" />
+                    <ui:Label text="Exit" display-tooltip-when-elided="true" style="color: rgb(255, 255, 255); margin-top: 17px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="port-output" class="node-port node-port-output" style="top: 12px; right: 0;" />
+        <ui:VisualElement name="port-input" class="node-port node-port-input" style="top: 32px; left: 0;" />
+        <ui:VisualElement name="exit-port" class="node-port node-port-output" style="top: 52px; right: 0;" />
+    </ui:VisualElement>
+</ui:UXML>

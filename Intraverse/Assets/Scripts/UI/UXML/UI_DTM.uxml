@@ -1,0 +1,624 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:Template name="AddonView" src="project://database/Assets/Scripts/UI/UXML/AddonView.uxml?fileID=9197481963319205126&amp;guid=878611a0974401a4bb2b4f40a80523b2&amp;type=3#AddonView" />
+    <ui:Template name="Loading" src="project://database/Assets/Scripts/UI/UXML/Resources/Loading.uxml?fileID=9197481963319205126&amp;guid=deba4feee34a6224885759147968f8c7&amp;type=3#Loading" />
+    <ui:Template name="dropAssetEntry" src="project://database/Assets/Scripts/UI/UXML/ImportAssetsPanel/dropAssetEntry.uxml?fileID=9197481963319205126&amp;guid=2b0c405241d0a124486c4e70094dbec0&amp;type=3#dropAssetEntry" />
+    <ui:Template name="toolboxes-maker-popup" src="project://database/Assets/Scripts/UI/UXML/Popup/Toolboxes%20maker/toolboxes-maker-popup.uxml?fileID=9197481963319205126&amp;guid=3848735081e2e6345a979c6732fe018b&amp;type=3#toolboxes-maker-popup" />
+    <ui:Template name="operation-maker-popup" src="project://database/Assets/Scripts/UI/UXML/Popup/OperationMaker/operation-maker-popup.uxml?fileID=9197481963319205126&amp;guid=f8189ed8d48427842a6731ac2117062c&amp;type=3#operation-maker-popup" />
+    <ui:Template name="confirmationPopUp" src="project://database/Assets/Scripts/UI/UXML/Popup/confirmationPopUp.uxml?fileID=9197481963319205126&amp;guid=b6d07e071fbf2c04db4cca5d6e1f2cdd&amp;type=3#confirmationPopUp" />
+    <ui:Template name="contextualMenu" src="project://database/Assets/Scripts/UI/UXML/contextualMenu.uxml?fileID=9197481963319205126&amp;guid=7bdc8aa780f434b4985a03337ec4748a&amp;type=3#contextualMenu" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/Resources/Style/UI_DTM.uss?fileID=7433441132597879392&amp;guid=0230b64f16886934aad943e9966e0854&amp;type=3#UI_DTM" />
+    <Style src="project://database/Assets/Scripts/UI/Inspector/InspectorField/inspector-field-style.uss?fileID=7433441132597879392&amp;guid=ca80918453e77bb48980edfe8dcbdb79&amp;type=3#inspector-field-style" />
+    <Style src="project://database/Assets/Scripts/UI/UXML/Server/server-tool-element-style.uss?fileID=7433441132597879392&amp;guid=b99c78049d65a7b43b63e72a19bbbb0c&amp;type=3#server-tool-element-style" />
+    <ui:VisualElement name="editor" style="flex-grow: 1; height: 100%;">
+        <ui:VisualElement name="screen" style="flex-grow: 1; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); justify-content: space-between;">
+            <ui:VisualElement name="toolbar" style="height: 29px; align-items: center; justify-content: flex-start; background-color: rgb(29, 29, 29); flex-direction: row; position: relative; color: rgba(255, 170, 42, 0.95); min-height: 29px;">
+                <ui:Button text="File" name="file" class="toolbarButton" style="margin-left: 20px; height: 100%;" />
+                <ui:Button text="Settings" name="settings" class="toolbarButton" style="height: 100%;" />
+                <ui:Label text="Untitled*" name="projectPath" picking-mode="Ignore" style="flex-wrap: wrap-reverse; position: absolute; width: 100%; color: rgb(204, 204, 204); -unity-text-align: upper-center; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="windowContainer" style="flex-grow: 1;">
+                <ui:VisualElement name="toolbar2" style="height: 41px; flex-direction: row; flex-grow: 0; -unity-text-align: middle-left; align-items: center; background-color: rgb(35, 35, 35); min-height: 41px;">
+                    <ui:VisualElement name="tools" style="flex-direction: row; flex-grow: 1; justify-content: flex-start; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; padding-top: 1px; padding-bottom: 1px; height: 100%; align-items: center;">
+                        <ui:Button name="select" tooltip="Select" class="toolbarTool toolbarToolSelected" style="padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; flex-direction: column; overflow: hidden;">
+                            <ui:VisualElement tooltip="Select" name="selectImage" style="background-image: url(&apos;project://database/Assets/Sprites/Cursor.png?fileID=21300000&amp;guid=0c41ceaf50f74804ca3080231a8e8bda&amp;type=3#Cursor&apos;); width: 15.5px; height: 25px;" />
+                        </ui:Button>
+                        <ui:Button name="undo" tooltip="Undo" class="toolbarTool" style="padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; display: flex;">
+                            <ui:VisualElement name="orangeUndo" tooltip="Undo" style="background-image: url(&apos;project://database/Assets/Sprites/Undo.png?fileID=21300000&amp;guid=a1be544db1676044d93bd0ed326919f7&amp;type=3#Undo&apos;); width: 25px; height: 25px;">
+                                <ui:Label display-tooltip-when-elided="true" name="countUndo" style="-unity-text-align: lower-left; width: 100%; height: 100%; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; font-size: 7px; color: rgb(255, 170, 42);" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="greyedUndo" tooltip="Undo" style="background-image: url(&apos;project://database/Assets/Sprites/GreyedUndo.png?fileID=21300000&amp;guid=cff88545abe109442a1b65b180f9a18e&amp;type=3#GreyedUndo&apos;); width: 25px; height: 25px; display: none;" />
+                        </ui:Button>
+                        <ui:Button name="redo" tooltip="Redo" class="toolbarTool" style="padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; display: flex;">
+                            <ui:VisualElement name="orangeRedo" tooltip="Redo" style="background-image: url(&apos;project://database/Assets/Sprites/Redo.png?fileID=21300000&amp;guid=fc2a51bb1275f5944b5d26700745747b&amp;type=3#Redo&apos;); width: 25px; height: 25px;">
+                                <ui:Label display-tooltip-when-elided="true" name="countRedo" style="-unity-text-align: lower-right; width: 100%; height: 100%; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; font-size: 7px; color: rgb(255, 170, 42);" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="greyedRedo" tooltip="Redo" style="background-image: url(&apos;project://database/Assets/Sprites/GreyedRedo.png?fileID=21300000&amp;guid=068e28b0f734e4748a3925168fc2371f&amp;type=3#GreyedRedo&apos;); width: 25px; height: 25px; display: none;" />
+                        </ui:Button>
+                        <ui:Button name="move" tooltip="Transform" class="toolbarTool" style="margin-left: 30px; margin-right: 0; margin-top: 1px; margin-bottom: 1px; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; align-items: center; justify-content: center;">
+                            <ui:VisualElement tooltip="Transform" name="moveImage" style="width: 25px; height: 25px; background-image: url(&apos;project://database/Assets/Sprites/multigizmo.png?fileID=21300000&amp;guid=4631631ae1ae9854897dd547ebe44448&amp;type=3#multigizmo&apos;);" />
+                        </ui:Button>
+                        <ui:Button name="rotate" tooltip="Rotate" class="toolbarTool" style="margin-left: 30px; margin-right: 0; margin-top: 0; margin-bottom: 0; background-image: url(&apos;project://database/Assets/Sprites/Rotate.png?fileID=21300000&amp;guid=214eedbf6470a8b4cb62bba839d969f1&amp;type=3#Rotate&apos;); display: none;" />
+                        <ui:Button name="scale" tooltip="Scale" class="toolbarTool" style="margin-left: 30px; margin-right: 0; margin-top: 0; margin-bottom: 0; -unity-slice-left: 0; -unity-slice-top: 0; -unity-slice-right: 0; -unity-slice-bottom: 0; padding-top: 1px; background-image: url(&apos;project://database/Assets/Sprites/Scale.png?fileID=21300000&amp;guid=124d0258d8f954548810f5c8a9ab699b&amp;type=3#Scale&apos;); display: none;" />
+                        <ui:VisualElement name="end-tool-bar-container" style="height: 100%; flex-grow: 1; flex-direction: row-reverse; display: flex; visibility: visible;">
+                            <ui:Button name="openProcessEditorWindowBtn" tooltip="Process Editor" class="toolbarTool" style="margin-left: 0; margin-right: 30px; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0;">
+                                <ui:VisualElement tooltip="Process Editor" name="ProcessImage" style="width: 25px; height: 25px; background-image: url(&apos;project://database/Assets/Scripts/UI/UXML/ProcessEditorWindow/Sprites/process-design-tool-icon.png?fileID=21300000&amp;guid=a672c053001dfd2469878ee8bf3f4328&amp;type=3#process-design-tool-icon&apos;); margin-top: auto; margin-left: auto; margin-right: auto; margin-bottom: auto;" />
+                            </ui:Button>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <DigitalTwinMaker.UI.ServerToolElement name="server-tool-main" />
+                </ui:VisualElement>
+                <ui:VisualElement name="mainDisplay" style="flex-grow: 1; justify-content: space-around;">
+                    <ui:VisualElement name="mainTopDisplay" style="flex-grow: 1; flex-direction: row; justify-content: space-around; align-items: stretch;">
+                        <ui:VisualElement name="hierarchy" style="width: 268px; min-width: 10%; border-left-color: rgb(36, 36, 36); border-right-color: rgb(36, 36, 36); border-top-color: rgb(36, 36, 36); border-bottom-color: rgb(36, 36, 36);">
+                            <ui:VisualElement name="hierarchyContent" style="flex-grow: 1;">
+                                <ui:VisualElement name="hierarchyHeader" class="divisionHeader" style="min-height: 24px; justify-content: flex-end;">
+                                    <ui:Label text="Hierarchy" name="hierarchyLabel" style="-unity-text-align: middle-left; padding-left: 14px; font-size: 14px; color: rgb(255, 255, 255);" />
+                                    <ui:VisualElement name="buttonsHierarchy" style="flex-direction: row; max-height: 24px; min-height: 24px; justify-content: flex-end; min-width: 65px; flex-grow: 1;">
+                                        <ui:TextField picking-mode="Ignore" name="searchHierarchyInput" class="searchInput" style="display: flex; height: 20px; margin-top: auto; margin-bottom: auto; min-width: 20px; flex-grow: 1;" />
+                                        <ui:Button name="searchHierarchy" style="background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Search.png?fileID=21300000&amp;guid=1d6983f4822d2854e872e5373749b2ad&amp;type=3#Search&apos;); padding-right: 6px; margin-top: auto; margin-right: 4px; padding-left: 6px; padding-top: 1px; padding-bottom: 1px; width: 17px; height: 17px; margin-bottom: auto;" />
+                                        <ui:Button name="filterHierarchy" style="background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Filter.png?fileID=21300000&amp;guid=f2c2358229492c4419ef6220a2380aa6&amp;type=3#Filter&apos;); padding-right: 6px; margin-top: auto; margin-right: 4px; padding-left: 6px; padding-top: 1px; padding-bottom: 1px; width: 14px; height: 15px; margin-bottom: auto; max-height: 15px; min-height: 15px; display: none;" />
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
+                                <ui:VisualElement name="currentLayerDisplay" style="height: 24px; background-color: rgb(70, 70, 70); min-height: 24px; flex-direction: row; justify-content: space-between; align-items: center;">
+                                    <ui:Label text="Scene" name="currentLayerDisplayLabel" style="height: 24px; -unity-text-align: middle-left; padding-left: 16px; color: rgb(255, 255, 255); font-size: 14px; min-height: 24px; flex-grow: 1;" />
+                                    <ui:Button name="layersButton" style="border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; background-image: url(&apos;project://database/Assets/Sprites/hamburger-menu-orange.png?fileID=21300000&amp;guid=5d1f46eb5ffbdb94fb2b233d20a76618&amp;type=3#hamburger-menu-orange&apos;); width: 20px; height: 20px; background-color: rgba(93, 93, 93, 0);" />
+                                </ui:VisualElement>
+                                <ui:ListView focusable="True" name="hierarchyListView" item-height="22" fixed-item-height="25" selection-type="None" show-border="true" style="flex-grow: 1; background-color: rgb(56, 56, 56);" />
+                                <ui:ListView focusable="True" name="customHierarchyListView" item-height="20" fixed-item-height="25" selection-type="None" show-border="true" style="flex-grow: 1; background-color: rgb(56, 56, 56); display: none;" />
+                                <ui:ScrollView name="layersSelectionMenu" style="flex-grow: 1; background-color: rgb(56, 56, 56);">
+                                    <ui:VisualElement class="layerSelectionItem">
+                                        <ui:Button text="Scene" name="layerSelectionScene" style="-unity-text-align: middle-left; border-left-color: rgb(93, 93, 93); border-right-color: rgb(93, 93, 93); border-top-color: rgb(93, 93, 93); border-bottom-color: rgb(93, 93, 93); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-color: rgba(93, 93, 93, 0); margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; color: rgb(190, 190, 190);" />
+                                    </ui:VisualElement>
+                                </ui:ScrollView>
+                                <ui:VisualElement name="hierarchyFooter" class="divisionHeader" style="flex-direction: row-reverse; min-height: 24px;">
+                                    <ui:Button name="hierarchyBin" style="background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Bin.png?fileID=21300000&amp;guid=3e63d7f4bf0fa8a4f8567e06ed6d2379&amp;type=3#Bin&apos;); padding-right: 6px; margin-top: auto; margin-right: 6px; padding-left: 6px; padding-top: 1px; padding-bottom: 1px; width: 12px; height: 16px; margin-bottom: auto;" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="hierarchyRightBorder" style="width: 3px; background-color: rgb(36, 36, 36);" />
+                        <ui:VisualElement name="preview" focusable="true" class="preview" style="flex-grow: 1; flex-direction: column; background-color: rgba(111, 111, 112, 0);">
+                            <ui:VisualElement name="previewHeader" class="divisionHeader" style="background-color: rgb(112, 111, 111); flex-direction: row; justify-content: flex-end; height: 24px; min-height: 24px; max-height: 24px;">
+                                <ui:ScrollView mode="Horizontal" name="views">
+                                    <ui:Button name="gridMode" class="viewportButton clickableViewportButton" style="width: 48px; background-image: url(&apos;project://database/Assets/Sprites/grid.png?fileID=21300000&amp;guid=d97638046e1e9f64dba2dc7f27e8481f&amp;type=3#grid&apos;);" />
+                                    <ui:VisualElement name="spacing" style="width: 2px; background-color: rgb(129, 129, 129); height: 80%; border-top-width: 0; border-bottom-width: 0; margin-top: auto; margin-bottom: auto;" />
+                                    <ui:Button text="Left" name="left" class="viewportButton viewButton clickableViewportButton" />
+                                    <ui:Button text="Right" name="right" class="viewportButton viewButton clickableViewportButton" />
+                                    <ui:Button text="Top" name="top" class="viewportButton viewButton clickableViewportButton" />
+                                    <ui:Button text="Bottom" name="bottom" class="viewportButton viewButton clickableViewportButton" />
+                                    <ui:Button text="Front" name="front" class="viewportButton viewButton clickableViewportButton" />
+                                    <ui:Button text="Rear" name="rear" class="viewportButton viewButton clickableViewportButton" />
+                                    <ui:VisualElement name="spacing" style="width: 2px; background-color: rgb(129, 129, 129); height: 80%; border-top-width: 0; border-bottom-width: 0; margin-top: auto; margin-bottom: auto;" />
+                                    <ui:Button text="Focus" name="focus" class="viewportButton clickableViewportButton" style="width: 48px;" />
+                                    <ui:Button text="Local" name="gizmoMode" class="viewportButton clickableViewportButton" style="width: 48px;" />
+                                    <ui:Button text="Center" name="gizmoCenter" class="viewportButton clickableViewportButton" style="width: 48px;" />
+                                </ui:ScrollView>
+                            </ui:VisualElement>
+                            <ui:VisualElement name="previewViewport" focusable="true" style="width: auto; height: auto; border-left-width: 5px; border-right-width: 5px; border-top-width: 5px; border-bottom-width: 5px; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; flex-grow: 1;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="inspector" style="flex-grow: 0; min-width: 10%; width: 231px; border-left-color: rgb(36, 36, 36); border-right-color: rgb(36, 36, 36); border-top-color: rgb(36, 36, 36); border-bottom-color: rgb(36, 36, 36); flex-direction: row;">
+                            <ui:VisualElement name="inspectorLeftBorder" style="width: 3px; background-color: rgb(36, 36, 36);" />
+                            <ui:VisualElement name="inspectorContent" style="flex-grow: 1; border-left-color: rgb(36, 36, 36); border-right-color: rgb(36, 36, 36); border-top-color: rgb(36, 36, 36); border-bottom-color: rgb(36, 36, 36);">
+                                <ui:VisualElement name="inspectorHeader" class="divisionHeader" style="min-height: 24px;">
+                                    <ui:Label text="Inspector" name="inspectorLabel" focusable="false" style="-unity-text-align: middle-left; padding-left: 14px; color: rgb(255, 255, 255); font-size: 14px;" />
+                                </ui:VisualElement>
+                                <ui:ScrollView name="inspectorContainer" style="flex-grow: 1; background-color: rgb(52, 52, 52);">
+                                    <ui:VisualElement name="inspectorInspected" style="height: 21px; background-color: rgb(70, 70, 70); align-items: flex-start; justify-content: center; margin-left: 0; padding-left: 14px; min-height: 21px;">
+                                        <ui:Label text="Label" name="inspectorInspectedLabel" style="padding-left: 0; padding-right: 0; color: rgb(255, 255, 255);" />
+                                    </ui:VisualElement>
+                                    <ui:Foldout text="Properties" name="inspectorProductProperties" value="true" class="white-foldout inspectorSpace">
+                                        <ui:VisualElement name="propertiesSingleObjectProduct">
+                                            <ui:TextField picking-mode="Ignore" label="Label" value="filler text" text="filler text" name="productLabel" />
+                                            <ui:TextField picking-mode="Ignore" label="Model Path" value="filler text" text="filler text" name="modelPath" readonly="true" class="inactiveTextField" />
+                                            <ui:TextField picking-mode="Ignore" label="Connector" value="filler text" text="filler text" readonly="true" name="connector" class="inactiveTextField" />
+                                        </ui:VisualElement>
+                                        <ui:VisualElement name="propertiesMultiObjectProduct">
+                                            <ui:Toggle label="Always visible" name="isIsolableProduct" value="true" class="toggle-on" />
+                                            <ui:Toggle label="VR Only" name="isImmersiveOnlyProduct" value="true" class="toggle-on" />
+                                            <ui:Toggle label="Traversable" name="traversableProduct" value="true" class="toggle-on" />
+                                            <ui:Toggle label="Part of Nav Mesh" name="partOfNavMeshProduct" value="true" class="toggle-on" />
+                                            <ui:Toggle label="Blocking Interaction Behind" name="blockingInteractionProduct" value="true" class="toggle-on" />
+                                        </ui:VisualElement>
+                                    </ui:Foldout>
+                                    <ui:Foldout text="Properties" name="inspectorPartProperties" value="true" class="white-foldout inspectorSpace">
+                                        <ui:VisualElement name="propertiesSingleObjectPart">
+                                            <ui:TextField picking-mode="Ignore" label="Label" value="filler text" text="filler text" readonly="true" name="partLabel" />
+                                            <ui:TextField picking-mode="Ignore" label="Product ID" value="filler text" text="filler text" readonly="true" name="productId" class="inactiveTextField" />
+                                            <ui:TextField picking-mode="Ignore" label="Model Path" value="filler text" text="filler text" readonly="true" name="modelPath" class="inactiveTextField" />
+                                            <ui:TextField picking-mode="Ignore" label="Connector" value="filler text" text="filler text" readonly="true" name="connector" multiline="true" class="inactiveTextField" />
+                                        </ui:VisualElement>
+                                        <ui:VisualElement name="propertiesMultiObjectPart">
+                                            <ui:Toggle label="Is isolable" name="isIsolablePart" value="true" class="toggle-on" />
+                                            <ui:Toggle label="VR Only" name="isImmersiveOnlyPart" value="true" class="toggle-on" />
+                                            <ui:Toggle label="Traversable" name="traversablePart" value="true" class="toggle-on" />
+                                            <ui:Toggle label="Part of Nav Mesh" name="partOfNavMeshPart" value="true" class="toggle-on" />
+                                            <ui:Toggle label="Blocking Interaction behind" name="blockingInteractionPart" value="true" class="toggle-on" />
+                                        </ui:VisualElement>
+                                    </ui:Foldout>
+                                    <ui:Foldout text="Transform" name="inspectorTransformV2" class="white-foldout inspectorSpaceWithVector3">
+                                        <ui:VisualElement name="inspectorTransormPos" class="customVector3Field" style="flex-direction: row;">
+                                            <ui:Label text="Position" name="transportPosLabel" class="textFieldVector3Label" />
+                                            <ui:VisualElement name="inspectorTransformPosInput" class="textFieldVector3" style="flex-direction: row;">
+                                                <ui:TextField picking-mode="Ignore" label="X" value="0" text="0" name="transformPosX" />
+                                                <ui:TextField picking-mode="Ignore" label="Y" value="0" text="0" name="transformPosY" />
+                                                <ui:TextField picking-mode="Ignore" label="Z" value="0" text="0" name="transformPosZ" />
+                                            </ui:VisualElement>
+                                        </ui:VisualElement>
+                                        <ui:VisualElement name="space" style="height: 2px;" />
+                                        <ui:VisualElement name="inspectorTransormRot" class="customVector3Field" style="flex-direction: row;">
+                                            <ui:Label text="Rotation" name="transportRotLabel" class="textFieldVector3Label" />
+                                            <ui:VisualElement name="inspectorTransformRotInput" class="textFieldVector3" style="flex-direction: row;">
+                                                <ui:TextField picking-mode="Ignore" label="X" value="0" text="0" name="transformRotX" />
+                                                <ui:TextField picking-mode="Ignore" label="Y" value="0" text="0" name="transformRotY" />
+                                                <ui:TextField picking-mode="Ignore" label="Z" value="0" text="0" name="transformRotZ" />
+                                            </ui:VisualElement>
+                                        </ui:VisualElement>
+                                        <ui:VisualElement name="space" style="height: 2px;" />
+                                        <ui:VisualElement name="inspectorTransormScale" class="customVector3Field" style="flex-direction: row;">
+                                            <ui:Label text="Scale" name="transportScaleLabel" class="textFieldVector3Label" />
+                                            <ui:VisualElement name="inspectorTransformScaleInput" class="textFieldVector3" style="flex-direction: row;">
+                                                <ui:TextField picking-mode="Ignore" label="X" value="0" text="0" name="transformScaleX" />
+                                                <ui:TextField picking-mode="Ignore" label="Y" value="0" text="0" name="transformScaleY" />
+                                                <ui:TextField picking-mode="Ignore" label="Z" value="0" text="0" name="transformScaleZ" />
+                                            </ui:VisualElement>
+                                        </ui:VisualElement>
+                                        <ui:VisualElement name="transformWarning" style="margin-top: 5px; width: 100%;">
+                                            <ui:Label text="Warning : some values are controlled by a modifier" class="selected-txt" style="white-space: nowrap;" />
+                                        </ui:VisualElement>
+                                    </ui:Foldout>
+                                    <ui:Foldout text="IOT" name="inspectorIOT" value="true" class="inspectorSpace white-foldout">
+                                        <ui:Foldout text="Things" name="inspectorIOTThings" class="grey-foldout" style="margin-left: 16px;" />
+                                        <ui:Foldout text="Displays" name="inspectorIOTDisplays" class="grey-foldout" style="margin-left: 16px; display: none;">
+                                            <ui:Foldout text="Foldout" value="false" class="grey-foldout" />
+                                            <ui:Foldout text="Foldout" class="grey-foldout" />
+                                        </ui:Foldout>
+                                        <ui:Foldout text="Parts" name="inspectorIOTParts" class="grey-foldout" style="margin-left: 16px; display: none;">
+                                            <ui:Foldout text="Foldout" value="false" class="grey-foldout" />
+                                            <ui:Foldout text="Foldout" class="grey-foldout">
+                                                <ui:Button text="Button" />
+                                                <ui:Button text="Button" />
+                                            </ui:Foldout>
+                                        </ui:Foldout>
+                                    </ui:Foldout>
+                                </ui:ScrollView>
+                                <ui:VisualElement name="inspectorFooter" class="divisionHeader" style="flex-direction: row-reverse;">
+                                    <ui:Button name="bin" style="background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Bin.png?fileID=21300000&amp;guid=3e63d7f4bf0fa8a4f8567e06ed6d2379&amp;type=3#Bin&apos;); padding-right: 6px; margin-top: auto; margin-right: 6px; padding-left: 6px; padding-top: 1px; padding-bottom: 1px; width: 12px; height: 16px; margin-bottom: auto;" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="assetsTopBorder" style="border-left-color: rgb(36, 36, 36); border-right-color: rgb(36, 36, 36); border-top-color: rgb(36, 36, 36); border-bottom-color: rgb(36, 36, 36); height: 3px; background-color: rgb(36, 36, 36); min-height: 3px; max-width: 100%;" />
+                    <ui:VisualElement name="assets" style="height: 22%; flex-direction: row; border-left-color: rgb(36, 36, 36); border-right-color: rgb(36, 36, 36); border-top-color: rgb(36, 36, 36); border-bottom-color: rgb(36, 36, 36); min-height: 20%; flex-grow: 0;">
+                        <ui:VisualElement name="assetsLibraries" style="flex-grow: 0; width: 268px; min-width: 10%; min-height: auto; max-width: 65%;">
+                            <ui:VisualElement name="assetsLibrariesHeader" class="divisionHeader" style="min-height: 24px;">
+                                <ui:Label text="Assets" name="assetsLibrariesLabel" style="-unity-text-align: middle-left; padding-left: 14px; font-size: 14px; color: rgb(255, 255, 255); display: flex; margin-right: 2px; padding-right: 6px;" />
+                                <ui:VisualElement name="assetsLibrariesButtons" style="flex-direction: row; align-items: center; min-width: 65px; justify-content: flex-end;">
+                                    <ui:VisualElement name="search" style="flex-direction: row; min-width: 45px; justify-content: flex-end; flex-grow: 1;">
+                                        <ui:TextField picking-mode="Ignore" name="searchAssetsLibrariesInput" class="searchInput" style="display: flex; height: 20px; margin-top: auto; margin-bottom: auto; min-width: 20px; -unity-text-align: middle-left; flex-grow: 1; justify-content: flex-end;" />
+                                        <ui:Button name="searchAssetsLibraries" style="background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Search.png?fileID=21300000&amp;guid=1d6983f4822d2854e872e5373749b2ad&amp;type=3#Search&apos;); padding-right: 6px; margin-top: auto; margin-right: 4px; padding-left: 6px; padding-top: 1px; padding-bottom: 1px; width: 17px; height: 17px; margin-bottom: auto; min-width: 17px; min-height: 17px;" />
+                                    </ui:VisualElement>
+                                    <ui:Button name="filterAssetsLibraries" style="background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Filter.png?fileID=21300000&amp;guid=f2c2358229492c4419ef6220a2380aa6&amp;type=3#Filter&apos;); padding-right: 6px; margin-top: 1px; margin-right: 4px; padding-left: 6px; padding-top: 1px; padding-bottom: 1px; width: 14px; height: 15px; display: none;" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:ScrollView focusable="True" name="assetsLibrariesContainer" mode="VerticalAndHorizontal" style="flex-grow: 1; background-color: rgb(52, 52, 52);">
+                                <ui:VisualElement name="assetsLibrariesHierarchyContainer" />
+                                <ui:VisualElement name="assetsLibrariesResearchContainer" style="display: none;" />
+                                <ui:Foldout text="PLM" name="plmAssetsLibraries" value="true" class="white-foldout" style="display: none;" />
+                                <ui:Foldout text="IOT" name="iotAssetsLibraries" value="false" class="white-foldout" style="display: none;" />
+                                <ui:Foldout text="3D Models" name="modelsAssetsLibraries" value="false" class="white-foldout" style="display: none;" />
+                            </ui:ScrollView>
+                            <ui:ScrollView focusable="True" name="assetsLibrariesContainerOld" style="flex-grow: 1; background-color: rgb(52, 52, 52); display: none;">
+                                <ui:VisualElement name="assetsLibrariesHierarchyContainer" />
+                                <ui:VisualElement name="assetsLibrariesResearchContainer" style="display: none;" />
+                                <ui:Foldout text="PLM" name="plmAssetsLibraries" value="true" class="white-foldout" style="display: none;" />
+                                <ui:Foldout text="IOT" name="iotAssetsLibraries" value="false" class="white-foldout" style="display: none;" />
+                                <ui:Foldout text="3D Models" name="modelsAssetsLibraries" value="false" class="white-foldout" style="display: none;" />
+                            </ui:ScrollView>
+                            <ui:VisualElement name="assetsLibrariesFooter" class="divisionHeader" style="justify-content: flex-start; flex-direction: row-reverse; min-height: 24px;">
+                                <ui:Button name="binLibrary" tooltip="Delete" class="libraryButton">
+                                    <ui:VisualElement name="image" tooltip="Delete" style="background-image: url(&apos;project://database/Assets/Sprites/Bin.png?fileID=21300000&amp;guid=3e63d7f4bf0fa8a4f8567e06ed6d2379&amp;type=3#Bin&apos;);" />
+                                </ui:Button>
+                                <ui:Button name="addLibrary" tooltip="Add connector" class="libraryButton">
+                                    <ui:VisualElement name="image" tooltip="Import add-on" style="background-image: url(&apos;project://database/Assets/Sprites/BtnAddConnector.png?fileID=21300000&amp;guid=59c38ad6c90b68343a16955994386eac&amp;type=3#BtnAddConnector&apos;);" />
+                                </ui:Button>
+                                <ui:Button name="addAddonLibrary" tooltip="Import add-on" class="libraryButton" style="margin-left: 6px; margin-right: 6px;">
+                                    <ui:VisualElement name="image" tooltip="Add connector" style="background-image: url(&apos;project://database/Assets/Sprites/BtnAddOn.png?fileID=21300000&amp;guid=f3d6e195b93d9a34082778e40da3fa1a&amp;type=3#BtnAddOn&apos;);" />
+                                </ui:Button>
+                                <ui:Button name="importAssetLibrary" tooltip="Import resources" class="libraryButton">
+                                    <ui:VisualElement name="image" tooltip="Import resources" style="background-image: url(&apos;project://database/Assets/Sprites/IconBtnImport.png?fileID=21300000&amp;guid=f0637965d34660847b87c9d172bf0e6b&amp;type=3#IconBtnImport&apos;);" />
+                                </ui:Button>
+                                <ui:Button name="modifyLibrary" class="libraryButton" style="display: none;">
+                                    <ui:VisualElement name="image" style="background-image: url(&apos;project://database/Assets/Sprites/Modify.png?fileID=21300000&amp;guid=6f9a0d3e0d1dd644e840b2b2262af891&amp;type=3#Modify&apos;);" />
+                                </ui:Button>
+                                <ui:Button name="addFolderLibrary" tooltip="Add new folder" class="libraryButton">
+                                    <ui:VisualElement name="image" tooltip="Add new folder" style="background-image: url(&apos;project://database/Assets/Sprites/AssetExplorer/asset-library-folder.png?fileID=21300000&amp;guid=4a2c5bdb3088130418a8ce4d106ec499&amp;type=3#asset-library-folder&apos;);" />
+                                </ui:Button>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement name="assetsLibrariesRightBorder" style="width: 3px; background-color: rgb(36, 36, 36);" />
+                        <ui:VisualElement name="assetsTab" style="flex-grow: 1; min-width: 35%;">
+                            <ui:VisualElement name="assetsHeader" class="divisionHeader" style="align-items: center;">
+                                <ui:VisualElement name="assetsExplorerPath" style="color: rgb(255, 255, 255); flex-direction: row; margin-left: 27px; height: 24px; align-items: center; font-size: 14px;">
+                                    <ui:Button text="Project /" class="pathExplorerBtn" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="assetsButtons" style="flex-grow: 0; flex-direction: row;">
+                                    <ui:VisualElement name="search" style="flex-direction: row;">
+                                        <ui:TextField picking-mode="Ignore" name="searchAssetsExplorerInput" class="searchInput" style="width: 100px; display: flex; height: 20px; margin-top: auto; margin-bottom: auto;" />
+                                        <ui:Button name="searchAssetsExplorer" style="background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Search.png?fileID=21300000&amp;guid=1d6983f4822d2854e872e5373749b2ad&amp;type=3#Search&apos;); padding-right: 6px; margin-top: auto; margin-right: 4px; padding-left: 6px; padding-top: 1px; padding-bottom: 1px; width: 17px; height: 17px; margin-bottom: auto;" />
+                                    </ui:VisualElement>
+                                    <ui:Button name="filterAssets" style="background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Filter.png?fileID=21300000&amp;guid=f2c2358229492c4419ef6220a2380aa6&amp;type=3#Filter&apos;); padding-right: 6px; margin-top: auto; margin-right: 4px; padding-left: 6px; padding-top: 1px; padding-bottom: 1px; width: 14px; height: 15px; margin-bottom: auto; display: none;" />
+                                    <ui:Button name="listAssetsDisplay" style="background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/List.png?fileID=21300000&amp;guid=f2663d1b08e51c048b25c8a94c4863dc&amp;type=3#List&apos;); padding-right: 6px; margin-top: auto; margin-right: 4px; padding-left: 6px; padding-top: 1px; padding-bottom: 1px; width: 16px; height: 14px; margin-bottom: auto; display: none;" />
+                                    <ui:Button name="thumbnailAssetsDisplay" style="background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/thumbnails.png?fileID=21300000&amp;guid=429965dbbd7eb4146ba9ac1dc41c85b7&amp;type=3#thumbnails&apos;); padding-right: 6px; margin-top: auto; margin-right: 4px; padding-left: 6px; padding-top: 1px; padding-bottom: 1px; width: 16px; height: 16px; margin-bottom: auto; display: none;" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:VisualElement name="assetsContainer" style="flex-grow: 1; background-color: rgb(91, 91, 91); flex-direction: row; justify-content: space-between;">
+                                <ui:VisualElement name="assetsExplorer" style="flex-grow: 1; min-width: 20%; padding-top: 15px; border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px;">
+                                    <ui:ScrollView name="assetsExplorerContainerViewThumbnails" style="flex-direction: row; flex-wrap: wrap; margin-left: 28px; display: flex; height: 100%;" />
+                                    <ui:ScrollView name="assetsExplorerContainerViewList" style="display: none; flex-wrap: no-wrap; flex-direction: column; width: 97%; margin-left: auto; margin-right: auto; height: 100%;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="assetsProperties" style="width: 25%; display: flex; border-left-color: rgb(111, 111, 112); border-right-color: rgb(111, 111, 112); border-top-color: rgb(111, 111, 112); border-bottom-color: rgb(111, 111, 112); flex-direction: row; min-width: 15%;">
+                                    <ui:VisualElement name="rightAssetsResizeArea" style="width: 40px; min-width: 40px;">
+                                        <ui:VisualElement style="width: 2px; height: 90%; margin-left: auto; margin-right: auto; margin-top: auto; margin-bottom: auto; background-color: rgb(111, 111, 112);" />
+                                    </ui:VisualElement>
+                                    <ui:VisualElement name="assetsProperties" style="width: 95%;">
+                                        <ui:Label text="Properties" name="assetsPropertiesLabel" style="padding-left: 0; padding-right: 0; padding-top: 13px; padding-bottom: 10px; color: rgb(255, 255, 255);" />
+                                        <ui:ScrollView name="assetsPropertiesContainer" style="flex-direction: row; flex-wrap: wrap; margin-left: 28px; border-left-color: rgb(111, 111, 112); border-right-color: rgb(111, 111, 112); border-top-color: rgb(111, 111, 112); border-bottom-color: rgb(111, 111, 112);">
+                                            <ui:VisualElement style="flex-direction: row; justify-content: flex-start; width: 100%;">
+                                                <ui:VisualElement name="propertiesPreview" style="width: 100px; height: 100px; background-color: rgb(56, 56, 56); border-left-color: rgb(111, 111, 112); border-right-color: rgb(111, 111, 112); border-top-color: rgb(111, 111, 112); border-bottom-color: rgb(111, 111, 112); border-left-width: 1px; border-right-width: 1px; border-top-width: 1px; border-bottom-width: 1px; border-top-left-radius: 3px; border-bottom-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px;" />
+                                                <ui:VisualElement name="propertiesText" style="margin-left: 15px;">
+                                                    <ui:Label text="Label" name="propertiesName" style="color: rgb(255, 255, 255);" />
+                                                    <ui:Label text="Label" name="propertiesFileType" style="color: rgb(138, 138, 138);" />
+                                                    <ui:Label text="Label" name="propertiesConnector" style="color: rgb(138, 138, 138);" />
+                                                </ui:VisualElement>
+                                            </ui:VisualElement>
+                                        </ui:ScrollView>
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="errorLog" style="height: 2%; background-color: rgb(36, 36, 36); font-size: 14px; flex-grow: 0; min-height: 20px; flex-direction: row; justify-content: flex-end; align-items: center;">
+                <ui:VisualElement name="errorWarning" style="background-image: url(&apos;project://database/Assets/Sprites/Warning.png?fileID=21300000&amp;guid=844c02c689a9e73449e59ec506316c36&amp;type=3#Warning&apos;); width: 14px; height: 14px;" />
+                <ui:Button text="8" name="errorLoop" style="border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 7px; border-bottom-left-radius: 7px; border-top-right-radius: 7px; border-bottom-right-radius: 7px; background-color: rgb(70, 70, 70); -unity-text-align: middle-center; color: rgb(255, 255, 255); flex-grow: 0; flex-shrink: 1; min-height: 14px; height: 5px; max-width: 90%; margin-left: 5px; margin-right: 0; margin-top: 0; margin-bottom: 0; font-size: 12px; padding-left: 4px; padding-right: 4px; padding-top: 0; padding-bottom: 0;" />
+                <ui:Button text="Error Connector DTM1.0 : Access Denied" name="error" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-color: rgba(255, 255, 255, 0); -unity-text-align: upper-left; color: rgb(255, 255, 255); flex-grow: 0; flex-shrink: 1; min-height: 20px; height: 100%; max-width: 90%;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="addAssetsLibraryPopUp" class="popUp" style="top: -490px; left: 355px; width: 336px; height: auto;">
+            <ui:Button name="closeAddAssetsLibraryPopUp" class="closeButton" style="left: 153px;" />
+            <ui:VisualElement name="logoDTM" style="width: 60px; height: 60px; background-image: url(&apos;project://database/Assets/Sprites/Intraverse-logo.png?fileID=21300000&amp;guid=5b2b083fdaaf24b45adfb375d6974518&amp;type=3#Intraverse-logo&apos;);" />
+            <ui:VisualElement name="spacing" style="height: 30px;" />
+            <ui:Label text="Add Assets Library" name="labelAddAssetsLibraries" style="-unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+            <ui:VisualElement name="spacing" style="height: 18px;" />
+            <ui:VisualElement name="addAssetsLibraryType" style="width: 100%; height: 20px; flex-direction: row; justify-content: center; padding-left: 30px; padding-right: 30px; align-items: stretch;">
+                <ui:Label text="Type" style="-unity-text-align: middle-right; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255); width: 100px; margin-right: 3px; white-space: normal; height: 20px;" />
+                <ui:Label text="Label" name="currentConnectorTypeChoiceLabel" style="background-color: rgb(35, 35, 35); color: rgb(197, 197, 197); flex-grow: 1; -unity-text-align: middle-left;">
+                    <ui:Button name="connectorTypeOpenBtn" style="width: 8px; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-image: url(&apos;project://database/Assets/Sprites/arrow-down.png?fileID=21300000&amp;guid=a4acacf472d68874ca4b2e2c3f4af061&amp;type=3#arrow-down&apos;); -unity-background-scale-mode: scale-to-fit; background-color: rgba(93, 93, 93, 0); height: 4px; top: 8px; position: absolute; right: 5px;" />
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:VisualElement name="spacing" style="height: 18px;" />
+            <ui:VisualElement name="ContextualField" style="align-items: center; justify-content: space-around; width: 100%; padding-left: 30px; padding-right: 30px;" />
+            <ui:VisualElement name="spacing" style="height: 18px;" />
+            <ui:VisualElement name="buttons" style="height: 32px; flex-grow: 0; width: 100%; flex-direction: row; justify-content: center; margin-bottom: 10px;">
+                <ui:Button text="Cancel" name="addAssetsLibraryCancel" class="popUpButton" />
+                <ui:Button text="Clear" name="addAssetsLibraryClear" class="popUpButton" />
+                <ui:Button text="Add" name="addAssetsLibraryAdd" class="popUpButton" style="margin-left: 41px; margin-right: 4px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="addAddonPopUp" class="popUp" style="top: -586px; left: -516px; width: auto; height: auto; padding-left: 12px; padding-right: 12px; padding-top: 12px; padding-bottom: 12px;">
+            <ui:Button name="closeAddAssetsLibraryPopUp" class="closeButton" style="position: absolute; top: 0; right: 0;" />
+            <ui:VisualElement name="spacing" style="height: 12px;" />
+            <ui:VisualElement name="logoDTM" style="width: 60px; height: 60px; background-image: url(&apos;project://database/Assets/Sprites/Intraverse-logo.png?fileID=21300000&amp;guid=5b2b083fdaaf24b45adfb375d6974518&amp;type=3#Intraverse-logo&apos;);" />
+            <ui:VisualElement name="spacing" style="height: 15px;" />
+            <ui:Label text="Addon Manager" name="labelAddAssetsLibraries" style="-unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+            <ui:VisualElement name="spacing" style="height: 18px;" />
+            <ui:Button text="Connect to the Factory" name="ConnectToTheFactory" class="popUpButton" style="width: 150px; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 12px;" />
+            <ui:VisualElement name="factoryAddons" style="flex-shrink: 0; max-height: 75%;">
+                <ui:VisualElement style="flex-direction: row; justify-content: space-between;">
+                    <ui:Label text="Addons" display-tooltip-when-elided="true" style="width: auto; color: rgb(255, 255, 255);" />
+                    <ui:Button text="Browse Local File" name="BrowseLocal" class="popUpButton" style="width: 150px; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0;" />
+                </ui:VisualElement>
+                <ui:Instance template="AddonView" name="FactoryAddonView" />
+                <ui:Instance template="Loading" name="Loading" style="position: absolute; flex-shrink: 0; flex-grow: 1; width: 100%; height: 100%;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="spacing" style="height: 12px;" />
+            <ui:VisualElement name="buttons" style="height: 32px; flex-grow: 0; width: 100%; flex-direction: row; justify-content: center;">
+                <ui:Button text="Cancel" name="addAssetsLibraryCancel" class="popUpButton" />
+                <ui:Button text="Undo Changes" name="addAssetsLibraryClear" class="popUpButton" style="width: 111px;" />
+                <ui:Button text="Update" name="addAssetsLibraryAdd" class="popUpButton" style="margin-left: 41px; margin-right: 4px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="settingsDTMPopUp" class="popUp" style="left: 744px; top: -530px; width: auto; height: auto;">
+            <ui:VisualElement style="flex-grow: 1; flex-direction: row-reverse; width: 360px; flex-shrink: 0; margin-bottom: -24px;">
+                <ui:Button name="closeSettingsDTMPopUp" class="closeButton" style="width: 10px; height: 10px; left: auto; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;);" />
+            </ui:VisualElement>
+            <ui:VisualElement name="logoDTM" style="width: 200px; height: 90px; background-image: url(&apos;project://database/Assets/Dependencies/UMI3D/UMI3D_transparent_white_without_gfi.png?fileID=2800000&amp;guid=d14aab95d9141064289706bc1d8aa145&amp;type=3#UMI3D_transparent_white_without_gfi&apos;);" />
+            <ui:Label text="Server Settings" name="labelSettingsDTM" style="-unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255); padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0;" />
+            <ui:Label text="Incomplete settings" name="warningMessage" class="selected-txt" style="padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0;" />
+            <ui:VisualElement name="spacing" style="height: 5px;" />
+            <ui:VisualElement name="settingsDTMName" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                <ui:Label text="Name" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                <ui:TextField picking-mode="Ignore" name="settingsDTMNameInput" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="settingsDTMHttpPort" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                <ui:Label text="Http Port" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                <ui:TextField picking-mode="Ignore" name="settingsDTMHttpPortInput" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="settingsDTMHttpPort" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                <ui:Label text="Open to lan" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                <ui:VisualElement style="flex-grow: 0; flex-shrink: 0; width: 7px;" />
+                <ui:Toggle value="true" name="settingsDTMOpenToLanInput" style="overflow: visible;" />
+                <ui:VisualElement style="flex-grow: 0; flex-shrink: 0; width: 215px;" />
+            </ui:VisualElement>
+            <ui:Label text="Advanced Settings" style="padding-top: 10px; border-bottom-color: rgb(94, 94, 94); border-bottom-width: 3px; padding-bottom: 2px; width: 251px; -unity-text-align: upper-center; color: rgb(255, 255, 255); padding-right: 0; padding-left: 0;" />
+            <ui:Button name="settingsShowAdvancedSettings" style="width: 25px; height: 22px; margin-left: 0; margin-right: 0; margin-top: 3px; margin-bottom: 5px; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; background-color: rgba(93, 93, 93, 0); border-left-color: rgba(255, 255, 255, 0); border-right-color: rgba(255, 255, 255, 0); border-top-color: rgba(255, 255, 255, 0); border-bottom-color: rgba(255, 255, 255, 0); background-image: url(&apos;project://database/Assets/Sprites/PopUp/FlecheBas.png?fileID=21300000&amp;guid=4ea8da57d01e5a44da40adf78d0f3c76&amp;type=3#FlecheBas&apos;);" />
+            <ui:Button name="settingsHideAdvancedSettings" style="width: 25px; height: 23px; margin-left: 0; margin-right: 0; margin-top: 3px; margin-bottom: 5px; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; background-color: rgba(93, 93, 93, 0); border-left-color: rgba(255, 255, 255, 0); border-right-color: rgba(255, 255, 255, 0); border-top-color: rgba(255, 255, 255, 0); border-bottom-color: rgba(255, 255, 255, 0); background-image: url(&apos;project://database/Assets/Sprites/PopUp/FlecheHaut.png?fileID=21300000&amp;guid=004fe8e9a84edc84dab1efc2385e2c34&amp;type=3#FlecheHaut&apos;);" />
+            <ui:VisualElement name="settingsAdvancedSettings" style="flex-grow: 1; width: 100%;">
+                <ui:VisualElement name="settingsDTMUdpPort" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Udp Port" name="Label" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="settingsDTMUdpPortInput" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="settingsDTMWebsocketPort" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Websocket Port" name="Label" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="settingsDTMWebsocketPortInput" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+                <ui:Label text="Mumble" style="-unity-text-align: upper-center; color: rgb(255, 255, 255); padding-top: 3px; padding-bottom: 3px; -unity-font-style: normal; padding-left: 0; padding-right: 0;" />
+                <ui:VisualElement name="settingsDTMMumbleUseFactory" tooltip="Request a mumble server host on the portal" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Use Portal Mumble" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:VisualElement style="flex-grow: 0; flex-shrink: 0; width: 7px;" />
+                    <ui:Toggle value="true" name="settingsDTMMumbleUseFactoryInput" style="overflow: visible;" />
+                    <ui:VisualElement style="flex-grow: 0; flex-shrink: 0; width: 215px;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="settingsDTMMumbleUrls">
+                    <ui:VisualElement name="settingsDTMMumbleUrl" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                        <ui:Label text="Mumble Url" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                        <ui:TextField picking-mode="Ignore" name="settingsDTMMumbleUrlInput" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="settingsDTMMumbleHttpUrl" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                        <ui:Label text="Mumble Http Url" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                        <ui:TextField picking-mode="Ignore" name="settingsDTMMumbleHttpUrlInput" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="settingsDTMProxyUseFactory" tooltip="Request a proxy server on the portal for AI services" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Use Portal Proxy" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:VisualElement style="flex-grow: 0; flex-shrink: 0; width: 7px;" />
+                    <ui:Toggle value="true" name="settingsDTMProxyUseFactoryInput" style="overflow: visible;" />
+                    <ui:VisualElement style="flex-grow: 0; flex-shrink: 0; width: 215px;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="settingsDTMProxyUrl" tooltip="Proxy server for AI services" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Proxy Url" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="settingsDTMProxyUrlInput" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+                <ui:Label text="Server" style="-unity-text-align: upper-center; color: rgb(255, 255, 255); padding-top: 3px; padding-bottom: 3px; -unity-font-style: normal; padding-left: 0; padding-right: 0;" />
+                <ui:VisualElement name="settingsDTMDomain" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Domain" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="settingsDTMDomainInput" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="settingsDTMNatUrl" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Nat Domain" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="settingsDTMNatUrlInput" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="settingsDTMNatPort" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Nat Port" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="settingsDTMNatPortInput" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="settingsDTMMasterUrl" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Master Domain" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="settingsDTMMasterUrlInput" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="settingsDTMMasterPort" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Master Port" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="settingsDTMMasterPortInput" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="settingsDTMWorldControllerUrl" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="World Controller Url" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="settingsDTMWorldControllerUrlInput" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="spacing" style="height: 10px;" />
+            <ui:VisualElement name="buttons" style="height: 32px; flex-grow: 0; width: 100%; flex-direction: row; justify-content: center; margin-bottom: 12px;">
+                <ui:Button text="Cancel" name="settingsDTMCancel" class="popUpButton" />
+                <ui:Button text="Clear" name="settingsDTMClear" class="popUpButton" />
+                <ui:Button text="Save" name="settingsDTMSave" class="popUpButton" style="margin-left: 41px; margin-right: 4px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="loginPasswordPopUp" class="popUp" style="top: -740px; left: 386px; width: 335px; height: auto;">
+            <ui:Button name="closeLoginPasswordPopUp" class="closeButton" style="width: 10px; height: 10px; left: 152px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;);" />
+            <ui:VisualElement name="loginContainer" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                <ui:Label text="Login" style="-unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                <ui:TextField picking-mode="Ignore" name="loginInputField" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="passwordContainer" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                <ui:Label text="Password" style="-unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                <ui:TextField picking-mode="Ignore" name="passwordInputField" password="true" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="spacing" style="height: 14px;" />
+            <ui:Button text="Ok" name="loginValidatePopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px; margin-bottom: 12px;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="localImportAssetsPopUp" class="popUp" style="top: -1166px; left: 824px; width: 791px; height: 481px;">
+            <ui:Button name="closeLocalImportAssetsPopUp" class="closeButton" style="width: 10px; height: 10px; left: 381px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;);" />
+            <ui:Label text="Import Assets" name="labelAssetsLibraries" style="-unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+            <ui:VisualElement name="spacing" style="height: 50px;" />
+            <ui:VisualElement name="assetsDropContainer" style="width: 691px; height: 300px;">
+                <ui:VisualElement name="assetsDropBundleTypeLabel" style="width: 160px; height: 50px; background-color: rgb(112, 111, 111); position: absolute; right: 214px; top: -50px; align-items: center; border-right-color: rgb(85, 85, 85); border-right-width: 1px; justify-content: center;">
+                    <ui:Label text="Bundle type" name="BundleTypeLabel" style="color: rgb(32, 32, 32); font-size: 11px; flex-wrap: wrap; width: 99px; white-space: normal; -unity-text-align: upper-center; justify-content: space-around;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="assetsDropMaterialLabel" style="width: 60px; height: 50px; background-color: rgb(112, 111, 111); position: absolute; right: 154px; top: -50px; align-items: center; border-right-color: rgb(85, 85, 85); border-right-width: 1px; justify-content: center;">
+                    <ui:Label text="Material asset" name="materialAssetLabel" style="color: rgb(32, 32, 32); font-size: 11px; flex-wrap: wrap; width: 56px; white-space: normal; -unity-text-align: upper-center; justify-content: space-around;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="assetsDropOptionsLabel" style="width: 140px; height: 50px; background-color: rgb(112, 111, 111); position: absolute; right: 14px; top: -50px; align-items: center;">
+                    <ui:Label text="Import as ..." name="importAsProductLabel" style="color: rgb(32, 32, 32); font-size: 11px;" />
+                    <ui:VisualElement style="flex-direction: row; justify-content: space-around; width: 90%;">
+                        <ui:Label text="Simple object" style="color: rgb(32, 32, 32); font-size: 11px; width: 49%; white-space: normal; -unity-text-align: upper-center;" />
+                        <ui:VisualElement style="width: 1px; background-color: rgb(32, 32, 32);" />
+                        <ui:Label text="Hie- rarchical" style="color: rgb(32, 32, 32); font-size: 11px; -unity-text-align: upper-center; width: 49%; white-space: normal;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="assetsDropTitle" style="height: 20px; background-color: rgb(112, 111, 111); flex-direction: row; align-items: center; margin-right: 14px;">
+                    <ui:VisualElement name="importAllAssetsContainer" style="width: 46px; align-items: center; justify-content: center;">
+                        <ui:Toggle value="true" name="importAllAssetsToggle" class="darkToggleActive" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0;" />
+                    </ui:VisualElement>
+                    <ui:Label text="Imported Assets" name="importedAssetsLabel" style="color: rgb(255, 255, 255); margin-left: 0; padding-left: 0; padding-right: 0; flex-grow: 1; height: 100%; border-right-width: 1px; border-right-color: rgb(85, 85, 85);" />
+                    <ui:VisualElement name="importAllAssetsAsBundleTypeContainer" style="width: 160px; align-items: center; justify-content: center; border-right-width: 1px; height: 100%; border-right-color: rgb(85, 85, 85);" />
+                    <ui:VisualElement name="importAllAssetsAsMaterialContainer" style="width: 60px; align-items: center; justify-content: center; border-right-width: 1px; height: 100%; border-right-color: rgb(85, 85, 85);">
+                        <ui:Toggle value="false" name="importAllAssetsAsMaterialToggle" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0;" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="importAllAssetsAsProductContainer" style="width: 140px; align-items: center; padding-right: 0; padding-left: 0; padding-top: 0; padding-bottom: 0;">
+                        <DigitalTwinMaker.Inspector.InspectorToggleRoundedField name="importAllAssetsAsProductToggle" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:ScrollView name="assetsDroppedScrollView" show-horizontal-scroller="false" show-vertical-scroller="true" style="height: 100%; background-color: rgb(32, 32, 32); padding-top: 0;">
+                    <ui:Instance template="dropAssetEntry" />
+                </ui:ScrollView>
+            </ui:VisualElement>
+            <ui:VisualElement name="spacing" style="height: 25px;" />
+            <ui:Button text="Import" name="validateLocalImportAssetsPopUp" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px; left: 310px;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="fileMenu" style="-unity-background-image-tint-color: rgb(0, 0, 0); position: absolute; background-color: rgb(146, 146, 146); top: 29px; display: flex; left: 18px; overflow: visible; visibility: visible; opacity: 1; justify-content: flex-start;">
+            <ui:Button name="open" class="toolbarMenuSubButton" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; height: 20px; flex-grow: 1; max-height: 20px; flex-direction: row; justify-content: space-between;">
+                <ui:Label text="Open.." display-tooltip-when-elided="true" name="label" picking-mode="Ignore" style="flex-shrink: 1;" />
+                <ui:Label display-tooltip-when-elided="true" name="shortcut" picking-mode="Ignore" style="flex-shrink: 1; margin-left: 25px;" />
+            </ui:Button>
+            <ui:Button name="save" class="toolbarMenuSubButton" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; height: 20px; flex-grow: 1; max-height: 20px; flex-direction: row; justify-content: space-between;">
+                <ui:Label text="Save.." display-tooltip-when-elided="true" name="label" picking-mode="Ignore" style="flex-shrink: 1;" />
+                <ui:Label display-tooltip-when-elided="true" name="shortcut" text="Ctrl + S" picking-mode="Ignore" style="flex-shrink: 1; margin-left: 25px;" />
+            </ui:Button>
+            <ui:Button name="saveAs" class="toolbarMenuSubButton" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; height: 20px; flex-grow: 1; max-height: 20px; flex-direction: row; justify-content: space-between;">
+                <ui:Label text="Save As.." display-tooltip-when-elided="true" name="label" picking-mode="Ignore" style="flex-shrink: 1;" />
+                <ui:Label display-tooltip-when-elided="true" name="shortcut" text="Ctrl + Shift + S" picking-mode="Ignore" style="flex-shrink: 1; margin-left: 25px;" />
+            </ui:Button>
+            <ui:Button name="exportToFactory" class="toolbarMenuSubButton" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; height: 20px; flex-grow: 1; max-height: 20px; flex-direction: row; justify-content: space-between;">
+                <ui:Label text="Export To Factory.." display-tooltip-when-elided="true" name="label" picking-mode="Ignore" style="flex-shrink: 1;" />
+                <ui:Label display-tooltip-when-elided="true" name="shortcut" text="Ctrl + E" picking-mode="Ignore" style="flex-shrink: 1; margin-left: 25px;" />
+            </ui:Button>
+            <ui:Button name="saveLocal" class="toolbarMenuSubButton" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; height: 20px; flex-grow: 1; max-height: 20px; flex-direction: row; justify-content: space-between;">
+                <ui:Label text="Local Export.." display-tooltip-when-elided="true" name="label" picking-mode="Ignore" style="flex-shrink: 1;" />
+                <ui:Label display-tooltip-when-elided="true" name="shortcut" text="Ctrl + Shift + E" picking-mode="Ignore" style="flex-shrink: 1; margin-left: 25px;" />
+            </ui:Button>
+            <ui:Button name="closeProject" class="toolbarMenuSubButton" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; height: 20px; flex-grow: 1; max-height: 20px; flex-direction: row; justify-content: space-between;">
+                <ui:Label text="Close Project" display-tooltip-when-elided="true" name="label" picking-mode="Ignore" style="flex-shrink: 1;" />
+                <ui:Label display-tooltip-when-elided="true" name="shortcut" text="Ctrl + W" picking-mode="Ignore" style="flex-shrink: 1; margin-left: 25px;" />
+            </ui:Button>
+        </ui:VisualElement>
+        <ui:VisualElement name="inspectorDeleteModifierPopup" class="popUp" style="top: -950px; left: 388px; width: 335px; height: 146.3333px;">
+            <ui:Button name="closeDeletePopUp" class="closeButton" style="width: 10px; height: 10px; left: 152px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;);" />
+            <ui:Label text="Delete" style="color: rgb(255, 255, 255);" />
+            <ui:Label text="Label" name="deletedLabel" style="color: rgb(255, 255, 255);" />
+            <ui:Label text="from the model ?" style="color: rgb(255, 255, 255);" />
+            <ui:VisualElement name="spacing" style="height: 14px;" />
+            <ui:VisualElement name="buttons" style="flex-direction: row;">
+                <ui:Button text="Yes" name="inspectorDeleteYes" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px;" />
+                <ui:Button text="No" name="inspectorDeleteNo" class="popUpButton" style="margin-left: 40px; margin-right: 0; align-items: flex-start; height: 32px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="inspectorDeleteObjectPopup" class="popUp" style="top: -849px; left: 1682px; width: 335px; padding-bottom: 10px;">
+            <ui:Button name="closeDeleteObjectPopUp" class="closeButton" style="width: 10px; height: 10px; left: 152px; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;);" />
+            <ui:Label text="Delete" style="color: rgb(255, 255, 255);" />
+            <ui:Label text="Label" name="deletedObjectLabel" style="color: rgb(255, 255, 255);" />
+            <ui:Label text="from the scene ?" name="deletedObjectOrigin" style="color: rgb(255, 255, 255);" />
+            <ui:Label text="Warning  : part(s) will not be deleted" name="deleteObjectLabelWarning" class="selected-txt" />
+            <ui:VisualElement name="spacing" style="height: 14px;" />
+            <ui:VisualElement name="buttons" style="flex-direction: row;">
+                <ui:Button text="Yes" name="inspectorDeleteObjectYes" class="popUpButton" style="margin-left: 0; margin-right: 0; align-items: flex-start; height: 32px;" />
+                <ui:Button text="No" name="inspectorDeleteObjectNo" class="popUpButton" style="margin-left: 40px; margin-right: 0; align-items: flex-start; height: 32px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Instance template="toolboxes-maker-popup" name="toolboxes-maker-popup" style="position: absolute; left: 3956px; width: 800px; height: 600px;" />
+        <ui:Instance template="operation-maker-popup" name="operation-maker-popup" style="position: absolute; left: 2416px; top: 799px; width: 900px; height: 550px;" />
+        <ui:Instance template="operation-maker-popup" name="operation-maker-popup" style="position: absolute; left: 4000px; top: 799px; width: 900px; height: 550px;" />
+        <ui:Instance template="confirmationPopUp" name="confirmationToolboxexMakerPopUp" picking-mode="Ignore" style="flex-grow: 1; position: absolute; width: 100%; height: 100%;" />
+        <ui:Instance template="contextualMenu" name="contextualMenu" style="position: absolute; left: 173px; top: 482px;" />
+        <ui:VisualElement name="mousePreview" style="position: absolute; background-image: url(&apos;project://database/Assets/Sprites/previewMouseProduct.png?fileID=2800000&amp;guid=10fe640cb86986f4ba97878b6d5dbad5&amp;type=3#previewMouseProduct&apos;); background-color: rgb(111, 111, 112); width: 15px; height: 14px; top: -100px; left: 32px;" />
+        <ui:VisualElement name="nothingPopUp" class="popUp" style="top: -1212px; left: 1696px; height: auto;">
+            <ui:Button name="closeNothingPopUp" class="closeButton" style="width: 10px; height: 10px; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;); left: 207px;" />
+            <ui:Label text="Label" display-tooltip-when-elided="true" name="nothingScr" style="font-size: 18px; color: rgb(255, 255, 255);" />
+            <ui:VisualElement name="nothingField" style="width: 410px; height: 210px; margin-left: 20px; margin-right: 20px; margin-top: 10px; margin-bottom: 10px; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; border-left-width: 5px; border-right-width: 5px; border-top-width: 5px; border-bottom-width: 5px; border-left-color: rgb(255, 170, 41); border-right-color: rgb(255, 170, 41); border-top-color: rgb(255, 170, 41); border-bottom-color: rgb(255, 170, 41);">
+                <ui:VisualElement name="nothingP1" style="position: absolute; left: 10px; width: 8px; height: 20px; background-color: rgb(21, 255, 0); top: 100px; margin-left: -4px; margin-top: -10px;" />
+                <ui:VisualElement name="nothingP2" style="position: absolute; width: 8px; height: 20px; background-color: rgb(255, 0, 0); right: 10px; top: 100px; margin-left: -4px; margin-top: -10px;" />
+                <ui:VisualElement name="nothingB" style="width: 8px; height: 8px; margin-left: -4px; margin-top: -4px; left: 200px; top: 100px; background-color: rgb(255, 255, 255);" />
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-direction: row; margin-bottom: 20px;">
+                <ui:Label text="Easy" display-tooltip-when-elided="true" style="color: rgb(255, 255, 255); margin-right: 6px;" />
+                <ui:Toggle name="nothingEz" />
+                <ui:Label text="Medium" display-tooltip-when-elided="true" style="color: rgb(255, 255, 255); margin-right: 6px; margin-left: 30px;" />
+                <ui:Toggle name="nothingMed" />
+                <ui:Label text="Hard&#10;" display-tooltip-when-elided="true" style="color: rgb(255, 255, 255); margin-right: 6px; margin-left: 30px;" />
+                <ui:Toggle name="nothingHrd" />
+                <ui:Label text="Julien" display-tooltip-when-elided="true" style="color: rgb(255, 255, 255); margin-right: 6px; margin-left: 30px;" />
+                <ui:Toggle name="nothingXtrm" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="materialEditorPopUp" class="popUp" style="top: -926px; left: -33px; width: 336px; height: auto;">
+            <ui:Button name="closeMaterialEditor" class="closeButton" style="left: 153px;" />
+            <ui:VisualElement name="spacing" style="height: 0;" />
+            <ui:Label text="Material Editor" name="labelMaterialEditor" style="-unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+            <ui:VisualElement name="spacing" style="height: 18px;" />
+            <ui:VisualElement name="materialAssetType" style="width: 100%; height: 20px; flex-direction: row; justify-content: center; padding-left: 30px; padding-right: 30px; align-items: stretch; display: none;">
+                <ui:Label text="Type" style="-unity-text-align: middle-right; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255); width: 100px; margin-right: 3px; white-space: normal; height: 20px;" />
+                <ui:Label text="Label" name="currentMaterialAssetTypeChoiceLabel" style="background-color: rgb(35, 35, 35); color: rgb(197, 197, 197); flex-grow: 1; -unity-text-align: middle-left;">
+                    <ui:Button name="connectorTypeOpenBtn" style="width: 8px; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-image: url(&apos;project://database/Assets/Sprites/arrow-down.png?fileID=21300000&amp;guid=a4acacf472d68874ca4b2e2c3f4af061&amp;type=3#arrow-down&apos;); -unity-background-scale-mode: scale-to-fit; background-color: rgba(93, 93, 93, 0); height: 4px; top: 8px; position: absolute; right: 5px;" />
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:VisualElement name="spacing" style="height: 18px;" />
+            <ui:VisualElement name="ContextualField" style="align-items: center; justify-content: space-around; width: 100%; padding-left: 30px; padding-right: 30px; min-height: 500px;" />
+            <ui:VisualElement name="spacing" style="height: 18px;" />
+            <ui:VisualElement name="buttons" style="height: 32px; flex-grow: 0; width: 100%; flex-direction: row; justify-content: center; margin-bottom: 10px;">
+                <ui:Button text="Cancel" name="EditMaterialCancel" class="popUpButton" />
+                <ui:Button text="Clear" name="EditMaterialClear" class="popUpButton" />
+                <ui:Button text="Validate" name="EditMaterialValidate" class="popUpButton" style="margin-left: 41px; margin-right: 4px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="scriptableObjectEditorPopUp" class="popUp" style="top: -926px; left: -33px; width: 336px; height: auto;">
+            <ui:Button name="closeScriptableObjectEditor" class="closeButton" style="left: 153px;" />
+            <ui:VisualElement name="spacing" style="height: 0;" />
+            <ui:Label text="ScriptableObject Editor" name="labelScriptableObjectEditor" style="-unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+            <ui:VisualElement name="spacing" style="height: 18px;" />
+            <ui:VisualElement name="scriptableObjectAssetType" style="width: 100%; height: 20px; flex-direction: row; justify-content: center; padding-left: 30px; padding-right: 30px; align-items: stretch; display: none;">
+                <ui:Label text="Type" style="-unity-text-align: middle-right; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255); width: 100px; margin-right: 3px; white-space: normal; height: 20px;" />
+                <ui:Label text="Label" name="currentScriptableObjectAssetTypeChoiceLabel" style="background-color: rgb(35, 35, 35); color: rgb(197, 197, 197); flex-grow: 1; -unity-text-align: middle-left;">
+                    <ui:Button name="connectorTypeOpenBtn" style="width: 8px; padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; background-image: url(&apos;project://database/Assets/Sprites/arrow-down.png?fileID=21300000&amp;guid=a4acacf472d68874ca4b2e2c3f4af061&amp;type=3#arrow-down&apos;); -unity-background-scale-mode: scale-to-fit; background-color: rgba(93, 93, 93, 0); height: 4px; top: 8px; position: absolute; right: 5px;" />
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:VisualElement name="spacing" style="height: 18px;" />
+            <ui:VisualElement name="ContextualField" style="align-items: center; justify-content: space-around; width: 100%; padding-left: 30px; padding-right: 30px;" />
+            <ui:VisualElement name="spacing" style="height: 18px;" />
+            <ui:VisualElement name="buttons" style="height: 32px; flex-grow: 0; width: 100%; flex-direction: row; justify-content: center; margin-bottom: 10px;">
+                <ui:Button text="Cancel" name="EditScriptableObjectCancel" class="popUpButton" />
+                <ui:Button text="Clear" name="EditScriptableObjectClear" class="popUpButton" />
+                <ui:Button text="Validate" name="EditScriptableObjectValidate" class="popUpButton" style="margin-left: 41px; margin-right: 4px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="scormExportPopUp" class="popUp" style="left: 2536px; top: -670px; width: auto; height: auto;">
+            <ui:VisualElement style="flex-grow: 1; flex-direction: row-reverse; width: 360px; flex-shrink: 0; margin-bottom: -24px;">
+                <ui:Button name="closeScormPopUp" class="closeButton" style="width: 10px; height: 10px; left: auto; background-color: rgba(255, 255, 255, 0); border-left-width: 0; border-right-width: 0; border-top-width: 0; border-bottom-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; background-image: url(&apos;project://database/Assets/Sprites/Close.png?fileID=21300000&amp;guid=0072de1e01d73ec4dbc3503fef656c53&amp;type=3#Close&apos;);" />
+            </ui:VisualElement>
+            <ui:Label text="Export SCORM Package" name="scormTitleLabel" style="-unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255); padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; height: 40px; -unity-text-align: middle-left;" />
+            <ui:VisualElement name="scormPopUpContainer" style="flex-grow: 1; width: 100%;">
+                <ui:VisualElement name="package-id-container" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Package ID" name="Label" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="package-id-field" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="organization-id-container" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Organization ID" name="Label" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="organization-id-field" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="training-name-container" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 12px;">
+                    <ui:Label text="Training name" name="Label" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="training-name-field" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="course-name-container" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Course name" name="Label" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="course-name-field" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+                <ui:VisualElement name="course-header-container" style="width: 100%; height: 20px; flex-direction: row; justify-content: flex-end; margin-top: 2px;">
+                    <ui:Label text="Course header" name="Label" style="margin-left: 0; -unity-text-align: upper-left; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); color: rgb(255, 255, 255);" />
+                    <ui:TextField picking-mode="Ignore" name="course-header-field" class="popUpInput" style="width: 190px; margin-left: 10px; -unity-font: url(&apos;project://database/Assets/Fonts/ArialUnicodeMS.ttf?fileID=12800000&amp;guid=ea3eb872fd762ad40a8533f0ed326613&amp;type=3#ArialUnicodeMS&apos;); background-color: rgb(35, 35, 35); padding-right: 0; margin-right: 42px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="buttons" style="height: 32px; flex-grow: 0; width: 100%; flex-direction: row; justify-content: center; margin-bottom: 12px; margin-top: 12px;">
+                <ui:Button text="Export" name="scormValidateBtn" class="popUpButton" style="margin-left: 41px; margin-right: 4px;" />
+                <ui:Button text="Cancel" name="scormCancelBtn" class="popUpButton" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,14 @@
+<b>Intraverse 2.5.5.220817.1757  -  <i>17/08/2022 17:57</i></b>
+
++ Update to umi3d sdk 2.5.b.220816
++ Intraverse can use an external resource server
++ ComponentToupie uses UMI3D Animation
++ Process editor : display guides is now a goal parameter, no longer a global one
++ Process editor : GoalErrorEvent added
++ Gate Component : spawn rotation parameter added
++ Add user invitation end point
+
++ Fix : Process goal simulation bugs
++ Fix : Asset Library : double click to open an addon folder as the other folders
++ Fix : conector pop up is correctly reset
++ Fix : Added missing library in automatic save
